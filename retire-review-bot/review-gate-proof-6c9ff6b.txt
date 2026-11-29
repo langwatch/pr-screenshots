@@ -1,0 +1,11 @@
+$ gh api repos/langwatch/langwatch/actions/runs/46272292173 --jq '"\(.name) \(.event) \(.conclusion) \(.head_sha[0:7])"'
+review gate pull_request_review success 6c9ff6b
+
+$ gh api "repos/langwatch/langwatch/commits/6c9ff6b/check-runs?check_name=review" --jq .total_count
+0
+
+$ gh pr checks 10092 --repo langwatch/langwatch | grep -ciE "fail|pending"
+0
+
+$ gh api "repos/langwatch/langwatch/contents/.github/workflows/pr.yml?ref=6c9ff6b" --jq .content | base64 -d | grep -cE "^  review:|pr-review-bot|claude-code-action"
+0
