@@ -1,0 +1,26 @@
+$ gh api repos/langwatch/langwatch/commits/441d413d08b5f63b90d85888ba800e404330bf2b/check-runs --paginate --jq '[.check_runs[] | select(.name=="review" or .name=="review-event")] | length'
+0
+
+$ gh api -X POST repos/langwatch/langwatch/pulls/10092/reviews -f commit_id=441d413d08b5f63b90d85888ba800e404330bf2b -f event=COMMENT -f body="..." --jq '"\(.id) \(.state) \(.commit_id) \(.user.login)"'
+6107102428 COMMENTED 441d413d08b5f63b90d85888ba800e404330bf2b laze-agents[bot]
+
+$ gh run list --repo langwatch/langwatch --workflow review-gate.yml --limit 1 --json databaseId,event,headSha,conclusion,workflowName
+[{"conclusion":"success","databaseId":46356972318,"event":"pull_request_review","headSha":"441d413d08b5f63b90d85888ba800e404330bf2b","workflowName":"review gate"}]
+
+$ gh api repos/langwatch/langwatch/commits/441d413d08b5f63b90d85888ba800e404330bf2b/check-runs --paginate --jq '.check_runs[] | select(.name=="review" or .name=="review-event") | "\(.id) \(.name) \(.status) \(.conclusion) \(.head_sha) \(.app.id)"'
+141643218352 review-event completed success 441d413d08b5f63b90d85888ba800e404330bf2b 15368
+
+$ gh run view 46356972318 --repo langwatch/langwatch --log | cut -f3- | sed -E 's/^[^0-9]*[0-9]{4}-[0-9T:.-]+Z //' | grep -E "^##\[group\]GITHUB_TOKEN Permissions|^Metadata|^A review changed"
+##[group]GITHUB_TOKEN Permissions
+Metadata: read
+A review changed; review-check.yml decides the review check.
+
+$ gh pr checks 10092 --repo langwatch/langwatch | grep -cE "\s(fail|pending)\s"
+0
+
+$ gh pr checks 10092 --repo langwatch/langwatch | grep -E "^(ci-complete|pr conventions|codeql / codeql-complete|app / checks|ci-guards)\s"
+app / checks	pass	5m9s	https://github.com/langwatch/langwatch/actions/runs/46356570808/job/141642063837
+ci-guards	pass	1m1s	https://github.com/langwatch/langwatch/actions/runs/46356570637/job/141641997314
+ci-complete	pass	14s	https://github.com/langwatch/langwatch/actions/runs/46356570808/job/141647328879
+pr conventions	pass	40s	https://github.com/langwatch/langwatch/actions/runs/46356570628/job/141641951381
+codeql / codeql-complete	pass	3s	https://github.com/langwatch/langwatch/actions/runs/46356570808/job/141642361399
