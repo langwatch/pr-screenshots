@@ -1,0 +1,26 @@
+$ gh api repos/langwatch/langwatch/commits/99a5242f5ce9920733d942ed85b3011e8c791dff/check-runs --paginate --jq '[.check_runs[] | select(.name=="review" or .name=="review-event")] | length'
+0
+
+$ gh api -X POST repos/langwatch/langwatch/pulls/10092/reviews -f commit_id=99a5242f5ce9920733d942ed85b3011e8c791dff -f event=COMMENT -f body="..." --jq '"\(.id) \(.state) \(.commit_id) \(.user.login)"'
+6107301958 COMMENTED 99a5242f5ce9920733d942ed85b3011e8c791dff laze-agents[bot]
+
+$ gh run list --repo langwatch/langwatch --workflow review-gate.yml --limit 1 --json databaseId,event,headSha,conclusion,workflowName
+[{"conclusion":"success","databaseId":46360458326,"event":"pull_request_review","headSha":"99a5242f5ce9920733d942ed85b3011e8c791dff","workflowName":"review gate"}]
+
+$ gh api repos/langwatch/langwatch/commits/99a5242f5ce9920733d942ed85b3011e8c791dff/check-runs --paginate --jq '.check_runs[] | select(.name=="review" or .name=="review-event") | "\(.id) \(.name) \(.status) \(.conclusion) \(.head_sha) \(.app.id)"'
+141654212492 review-event completed success 99a5242f5ce9920733d942ed85b3011e8c791dff 15368
+
+$ gh run view 46360458326 --repo langwatch/langwatch --log | cut -f3- | sed -E 's/^[^0-9]*[0-9]{4}-[0-9T:.-]+Z //' | grep -E "^##\[group\]GITHUB_TOKEN Permissions|^Metadata|^A review changed"
+##[group]GITHUB_TOKEN Permissions
+Metadata: read
+A review changed; review-check.yml decides the review check.
+
+$ gh pr checks 10092 --repo langwatch/langwatch | grep -cE "\s(fail|pending)\s"
+0
+
+$ gh pr checks 10092 --repo langwatch/langwatch | grep -E "^(ci-complete|pr conventions|codeql / codeql-complete|app / checks|ci-guards)\s"
+app / checks	pass	6m14s	https://github.com/langwatch/langwatch/actions/runs/46359301474/job/141650705651
+ci-complete	pass	14s	https://github.com/langwatch/langwatch/actions/runs/46359301474/job/141656078979
+ci-guards	pass	55s	https://github.com/langwatch/langwatch/actions/runs/46359301218/job/141650685716
+codeql / codeql-complete	pass	4s	https://github.com/langwatch/langwatch/actions/runs/46359301474/job/141651077139
+pr conventions	pass	36s	https://github.com/langwatch/langwatch/actions/runs/46359301289/job/141650591465
