@@ -1,0 +1,125 @@
+PR #10173 use-proof, 2026-12-01T15:52:01Z
+PR commit: 1c987a6d092 (fix/nurturing-usage-fold-late-events). One checkout; the four changed source files are written per run from 1c987a6d092 or origin/main f485405a28b.
+Harness: production adapters (PrismaProcessStore = ProcessManagerOutbox on local Postgres, Redis Group Queue,
+Prisma usage + trace-day repositories) with nurturing's real usage folds; owner pipelines as stand-ins; event log in memory.
+
+==================================================================
+== after: PR commit 1c987a6d092: all four files from the PR
+==================================================================
+$ LABEL=after node --experimental-transform-types proof.mjs
+[15:52:18.990] after: project p10173-after-mx4vkz4s; queue = Redis Group Queue "pr10173-proof/after-mx4vkz4s/jobs" on redis://localhost:6379; outbox = PrismaProcessStore on Postgres db pr10173_proof
+[15:52:19.001] after: INJECTED FAULT: queue send for nurturing_project_usage.simulationUsage throws "queue unreachable"
+[15:52:19.446] after: scenario run recorded; hand-off row status = pending
+[15:52:19.568] after: after the outbox re-drive: hand-off row status = dispatched
+[15:52:19.573] after: INJECTED FAULT: queue send for nurturing_project_usage.traceDayFailures throws "queue unreachable" (after staging)
+[15:52:19.790] after: trace-1 (reply lost) and trace-2 folded: errorCount = 2; trace-1 hand-off status = pending
+[15:52:19.896] after: after the outbox re-drive: trace-1 hand-off row status = dispatched
+[15:52:20.009] after: trace-3 folded after the re-sent fact: errorCount = 3
+[15:52:20.034] after: 14 Redis keys under this run's queue namespace (removed now)
+
+$ node sql.mjs ...   # SQL reads of the real tables (psql is not installed on this box)
+pr10173_proof=> select o."processName", o."processKey", o.status, o.attempts, o."dispatchedAt" from "ProcessManagerOutbox" o where o."projectId" = 'p10173-after-mx4vkz4s' order by o."createdAt"
+ processName      | processKey                                             | status     | attempts | dispatchedAt            
+------------------+--------------------------------------------------------+------------+----------+--------------------------
+ eventing-handoff | simulation_processing:scenariorun_1_mx4vkz4s           | dispatched | 1        | 2026-12-01T15:52:19.446Z
+ eventing-handoff | trace_project_milestones:p10173-after-mx4vkz4s:trace-1 | dispatched | 1        | 2026-12-01T15:52:19.790Z
+(2 rows)
+
+pr10173_proof=> select a.attempt, a.outcome, a."errorType", a."errorMessage" from "ProcessManagerOutboxAttempt" a where a."projectId" = 'p10173-after-mx4vkz4s' order by a."occurredAt"
+ attempt | outcome | errorType | errorMessage
+---------+---------+-----------+--------------
+(0 rows)
+
+pr10173_proof=> select owner, folded->'hasScenarioRun' as "hasScenarioRun", folded->'activeDays' as "activeDays", "appliedEventIds" from "NurturingProjectUsageView" where "projectId" = 'p10173-after-mx4vkz4s'
+ owner      | hasScenarioRun | activeDays   | appliedEventIds 
+------------+----------------+--------------+------------------
+ simulation | true           | {2026-11-20} | {run-1-mx4vkz4s}
+(1 row)
+
+pr10173_proof=> select day, source, "errorCount", "lastFailedTraceAt", "appliedEventIds" from "NurturingProjectTraceDayCount" where "projectId" = 'p10173-after-mx4vkz4s'
+ day        | source   | errorCount | lastFailedTraceAt        | appliedEventIds                                                                                                                   
+------------+----------+------------+--------------------------+------------------------------------------------------------------------------------------------------------------------------------
+ 2026-11-20 | failures | 3          | 2026-11-20T12:00:02.000Z | {p10173-after-mx4vkz4s:trace_failed:trace-1,p10173-after-mx4vkz4s:trace_failed:trace-2,p10173-after-mx4vkz4s:trace_failed:trace-3}
+(1 row)
+
+
+==================================================================
+== before: origin/main f485405a28b: all four files from main
+==================================================================
+$ LABEL=before node --experimental-transform-types proof.mjs
+[15:52:33.694] before: project p10173-before-mx4vl9zo; queue = Redis Group Queue "pr10173-proof/before-mx4vl9zo/jobs" on redis://localhost:6379; outbox = PrismaProcessStore on Postgres db pr10173_proof
+[15:52:33.721] before: INJECTED FAULT: queue send for nurturing_project_usage.simulationUsage throws "queue unreachable"
+[15:52:34.059] before: scenario run recorded; hand-off row status = pending
+[15:52:34.167] before: after the outbox re-drive: hand-off row status = dead
+[15:52:34.175] before: INJECTED FAULT: queue send for nurturing_project_usage.traceDayFailures throws "queue unreachable" (after staging)
+[15:52:34.773] before: trace-1 (reply lost) and trace-2 folded: errorCount = 2; trace-1 hand-off status = pending
+[15:52:34.877] before: after the outbox re-drive: trace-1 hand-off row status = dead
+[15:52:34.985] before: trace-3 folded after the re-sent fact: errorCount = 3
+[15:52:35.012] before: 13 Redis keys under this run's queue namespace (removed now)
+
+$ node sql.mjs ...   # SQL reads of the real tables (psql is not installed on this box)
+pr10173_proof=> select o."processName", o."processKey", o.status, o.attempts, o."dispatchedAt" from "ProcessManagerOutbox" o where o."projectId" = 'p10173-before-mx4vl9zo' order by o."createdAt"
+ processName      | processKey                                              | status | attempts | dispatchedAt
+------------------+---------------------------------------------------------+--------+----------+--------------
+ eventing-handoff | simulation_processing:scenariorun_1_mx4vl9zo            | dead   | 1        |             
+ eventing-handoff | trace_project_milestones:p10173-before-mx4vl9zo:trace-1 | dead   | 1        |             
+(2 rows)
+
+pr10173_proof=> select a.attempt, a.outcome, a."errorType", a."errorMessage" from "ProcessManagerOutboxAttempt" a where a."projectId" = 'p10173-before-mx4vl9zo' order by a."occurredAt"
+ attempt | outcome | errorType     | errorMessage                                                                                                                                     
+---------+---------+---------------+---------------------------------------------------------------------------------------------------------------------------------------------------
+ 1       | dead    | DispatchError | The fold lane "nurturing_project_usage.simulationUsage" cannot rebuild aggregate scenariorun_1_mx4vl9zo: it keys state across aggregates         
+ 1       | dead    | DispatchError | The fold lane "nurturing_project_usage.traceDayFailures" cannot rebuild aggregate p10173-before-mx4vl9zo:trace-1: it keys state across aggregates
+(2 rows)
+
+pr10173_proof=> select owner, folded->'hasScenarioRun' as "hasScenarioRun", folded->'activeDays' as "activeDays", "appliedEventIds" from "NurturingProjectUsageView" where "projectId" = 'p10173-before-mx4vl9zo'
+ owner | hasScenarioRun | activeDays | appliedEventIds
+-------+----------------+------------+-----------------
+(0 rows)
+
+pr10173_proof=> select day, source, "errorCount", "lastFailedTraceAt", "appliedEventIds" from "NurturingProjectTraceDayCount" where "projectId" = 'p10173-before-mx4vl9zo'
+ day        | source   | errorCount | lastFailedTraceAt        | appliedEventIds                              
+------------+----------+------------+--------------------------+-----------------------------------------------
+ 2026-11-20 | failures | 3          | 2026-11-20T12:00:02.000Z | {p10173-before-mx4vl9zo:trace_failed:trace-3}
+(1 row)
+
+
+==================================================================
+== control: the PR's pipeline (re-send on) over main's trace-day store and rules
+==================================================================
+$ LABEL=control node --experimental-transform-types proof.mjs
+[15:52:43.041] control: project p10173-control-mx4vlho8; queue = Redis Group Queue "pr10173-proof/control-mx4vlho8/jobs" on redis://localhost:6379; outbox = PrismaProcessStore on Postgres db pr10173_proof
+[15:52:43.050] control: INJECTED FAULT: queue send for nurturing_project_usage.simulationUsage throws "queue unreachable"
+[15:52:43.204] control: scenario run recorded; hand-off row status = pending
+[15:52:43.370] control: after the outbox re-drive: hand-off row status = dispatched
+[15:52:43.377] control: INJECTED FAULT: queue send for nurturing_project_usage.traceDayFailures throws "queue unreachable" (after staging)
+[15:52:43.704] control: trace-1 (reply lost) and trace-2 folded: errorCount = 2; trace-1 hand-off status = pending
+[15:52:43.808] control: after the outbox re-drive: trace-1 hand-off row status = dispatched
+[15:52:43.914] control: trace-3 folded after the re-sent fact: errorCount = 4
+[15:52:43.973] control: 14 Redis keys under this run's queue namespace (removed now)
+
+$ node sql.mjs ...   # SQL reads of the real tables (psql is not installed on this box)
+pr10173_proof=> select o."processName", o."processKey", o.status, o.attempts, o."dispatchedAt" from "ProcessManagerOutbox" o where o."projectId" = 'p10173-control-mx4vlho8' order by o."createdAt"
+ processName      | processKey                                               | status     | attempts | dispatchedAt            
+------------------+----------------------------------------------------------+------------+----------+--------------------------
+ eventing-handoff | simulation_processing:scenariorun_1_mx4vlho8             | dispatched | 1        | 2026-12-01T15:52:43.204Z
+ eventing-handoff | trace_project_milestones:p10173-control-mx4vlho8:trace-1 | dispatched | 1        | 2026-12-01T15:52:43.704Z
+(2 rows)
+
+pr10173_proof=> select a.attempt, a.outcome, a."errorType", a."errorMessage" from "ProcessManagerOutboxAttempt" a where a."projectId" = 'p10173-control-mx4vlho8' order by a."occurredAt"
+ attempt | outcome | errorType | errorMessage
+---------+---------+-----------+--------------
+(0 rows)
+
+pr10173_proof=> select owner, folded->'hasScenarioRun' as "hasScenarioRun", folded->'activeDays' as "activeDays", "appliedEventIds" from "NurturingProjectUsageView" where "projectId" = 'p10173-control-mx4vlho8'
+ owner      | hasScenarioRun | activeDays   | appliedEventIds 
+------------+----------------+--------------+------------------
+ simulation | true           | {2026-11-20} | {run-1-mx4vlho8}
+(1 row)
+
+pr10173_proof=> select day, source, "errorCount", "lastFailedTraceAt", "appliedEventIds" from "NurturingProjectTraceDayCount" where "projectId" = 'p10173-control-mx4vlho8'
+ day        | source   | errorCount | lastFailedTraceAt        | appliedEventIds                               
+------------+----------+------------+--------------------------+------------------------------------------------
+ 2026-11-20 | failures | 4          | 2026-11-20T12:00:02.000Z | {p10173-control-mx4vlho8:trace_failed:trace-3}
+(1 row)
+
