@@ -2,7 +2,7 @@
 $ select config->'runParameters' from mydb."Agent" where id='agent_000000DS8cjgwGYgih8QLrGFU6BhS'
 [{"name":"trace_count","type":"number","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5},{"name":"newest_trace_age_hours","type":"number","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7}]
 [equals original full config] true
-$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://drew-sweatshop.tailf32ef6.ts.net:8447/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://<preview-host>/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
 HTTP/2 200 
 (response headers omitted; body piped through jq -c '.config.runParameters // {code, message, meta}')
 [{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"}]
@@ -12,7 +12,7 @@ updated 1
 $ select config->'runParameters' from mydb."Agent" where id='agent_000000DS8cjgwGYgih8QLrGFU6BhS'
 [{"name":"trace_count","type":"number","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5},{"name":"newest_trace_age_hours","type":"number","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7},{"name":"region","type":"string","options":["eu",{"zone":"west"},null,"us"],"defaultValue":"eu"}]
 [equals original full config] false
-$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://drew-sweatshop.tailf32ef6.ts.net:8447/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://<preview-host>/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
 HTTP/2 422 
 (response headers omitted; body piped through jq -c '.config.runParameters // {code, message, meta}')
 {"code":"validation_error","message":"[\n  {\n    \"code\": \"invalid_union\",\n    \"errors\": [\n      [\n        {\n          \"expected\": \"string\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected string, received object\"\n        }\n      ],\n      [\n        {\n          \"expected\": \"number\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected number, received object\"\n        }\n      ],\n      [\n        {\n          \"expected\": \"boolean\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected boolean, received object\"\n        }\n      ]\n    ],\n    \"path\": [\n      \"runParameters\",\n      2,\n      \"options\",\n      1\n    ],\n    \"message\": \"Invalid input\"\n  },\n  {\n    \"code\": \"invalid_union\",\n    \"errors\": [\n      [\n        {\n          \"expected\": \"string\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected string, received null\"\n        }\n      ],\n      [\n        {\n          \"expected\": \"number\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected number, received null\"\n        }\n      ],\n      [\n        {\n          \"expected\": \"boolean\",\n          \"code\": \"invalid_type\",\n          \"path\": [],\n          \"message\": \"Invalid input: expected boolean, received null\"\n        }\n      ]\n    ],\n    \"path\": [\n      \"runParameters\",\n      2,\n      \"options\",\n      2\n    ],\n    \"message\": \"Invalid input\"\n  }\n]","meta":{"fieldErrors":{"runParameters":["Invalid input","Invalid input"]},"formErrors":[]}}
@@ -27,7 +27,7 @@ updated 1
 $ select config->'runParameters' from mydb."Agent" where id='agent_000000DS8cjgwGYgih8QLrGFU6BhS'
 [{"name":"trace_count","type":"number","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5},{"name":"newest_trace_age_hours","type":"number","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7}]
 [equals original full config] true
-$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://drew-sweatshop.tailf32ef6.ts.net:8447/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+$ curl -si --suppress-connect-headers -H 'X-Auth-Token: <redacted>' -H 'X-Project-Id: local-dev-project' https://<preview-host>/api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
 HTTP/2 200 
 (response headers omitted; body piped through jq -c '.config.runParameters // {code, message, meta}')
 [{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"}]
