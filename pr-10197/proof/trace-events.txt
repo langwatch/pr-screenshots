@@ -1,0 +1,80 @@
+PR 10197 head 8f8ba4d8 - span events in ClickHouse stored_spans (TenantId local-dev-project), local stack of this branch
+
+## Run scenariorun_b828eedcc860273ecf2804ca0405294c: every span between 22:12:30 and 22:14:00 UTC
+TraceId	SpanId	ParentSpanId	SpanName	StartTime	Events.Name	Events.Attributes
+28d8851ced779cbce45f74430d341a08	3d5179e79bf1836c	\N	Scenario Run	2026-12-01 22:13:08.226	[]	[]
+28d8851ced779cbce45f74430d341a08	3ef11faf2fcd1e38	3d5179e79bf1836c	Scenario Turn	2026-12-01 22:13:08.227	[]	[]
+28d8851ced779cbce45f74430d341a08	b9aced5198879e1d	3ef11faf2fcd1e38	StateAwareUserSimulatorAgent.call	2026-12-01 22:13:08.243	[]	[]
+28d8851ced779cbce45f74430d341a08	cc26addaf6ea8d44	b9aced5198879e1d	ai.generateText	2026-12-01 22:13:08.259	[]	[]
+28d8851ced779cbce45f74430d341a08	cbde47e2e22c31be	cc26addaf6ea8d44	ai.generateText.doGenerate	2026-12-01 22:13:08.262	[]	[]
+28d8851ced779cbce45f74430d341a08	02a09c56851dbecb	3ef11faf2fcd1e38	_HttpSerializedConnectorAgentChannel.call	2026-12-01 22:13:08.482	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 1)'}]
+28d8851ced779cbce45f74430d341a08	4316d389f4c99065	3ef11faf2fcd1e38	StateAwareJudgeAgent.call	2026-12-01 22:13:08.729	[]	[]
+28d8851ced779cbce45f74430d341a08	0fffc97031cc3195	4316d389f4c99065	ai.generateText	2026-12-01 22:13:08.737	[]	[]
+28d8851ced779cbce45f74430d341a08	f2a1d999f6dbf86b	0fffc97031cc3195	ai.generateText.doGenerate	2026-12-01 22:13:08.740	[]	[]
+28d8851ced779cbce45f74430d341a08	3c81c1838a3b7d5f	e428afc019168c17	StateAwareUserSimulatorAgent.call	2026-12-01 22:13:08.766	[]	[]
+28d8851ced779cbce45f74430d341a08	e428afc019168c17	3d5179e79bf1836c	Scenario Turn	2026-12-01 22:13:08.766	[]	[]
+28d8851ced779cbce45f74430d341a08	a8e0de3c9ab2bb70	3c81c1838a3b7d5f	ai.generateText	2026-12-01 22:13:08.767	[]	[]
+28d8851ced779cbce45f74430d341a08	bfe04b1b43bfeecd	a8e0de3c9ab2bb70	ai.generateText.doGenerate	2026-12-01 22:13:08.768	[]	[]
+28d8851ced779cbce45f74430d341a08	6fe9a72788676d48	e428afc019168c17	_HttpSerializedConnectorAgentChannel.call	2026-12-01 22:13:08.779	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 2)'}]
+28d8851ced779cbce45f74430d341a08	9135f8edfbb0dfc5	e428afc019168c17	StateAwareJudgeAgent.call	2026-12-01 22:13:08.923	[]	[]
+28d8851ced779cbce45f74430d341a08	e326db1387faf53e	9135f8edfbb0dfc5	ai.generateText	2026-12-01 22:13:08.929	[]	[]
+28d8851ced779cbce45f74430d341a08	25d9ae8221ded907	e326db1387faf53e	ai.generateText.doGenerate	2026-12-01 22:13:08.936	[]	[]
+8c64ad9d0d78b1edd0aa74a3a7ee88f4	350fac6277cf80c6	\N	scenario.teardown	2026-12-01 22:13:09.080	['scenario.change']	[{'summary':'Deleted acct_1'}]
+
+## Every span named scenario.% since 22:00 UTC (3 runs on this stack: new-style, old-style, 51-line setup)
+8c64ad9d0d78b1edd0aa74a3a7ee88f4	scenario.teardown	2026-12-01 22:13:09.080	['scenario.change']	[{'summary':'Deleted acct_1'}]
+01c0e5268ea23baaf99054ed7e576a12	scenario.teardown	2026-12-01 22:16:25.522	['scenario.change']	[{'summary':'Deleted acct_1'}]
+
+No scenario.setup span exists for any run. The run's hooks record (GET /api/v1/simulation-runs?batchRunId=...) has no setup traceId:
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 320,
+  "state": {
+   "accountId": "acct_1"
+  },
+  "changes": [
+   "Created account acct_1 with 3 orders"
+  ]
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 104,
+  "traceId": "8c64ad9d0d78b1edd0aa74a3a7ee88f4",
+  "state": {
+   "accountId": "acct_1",
+   "turns": 2
+  },
+  "changes": [
+   "Deleted acct_1"
+  ]
+ },
+ "calls": [
+  {
+   "turn": 0,
+   "changes": [
+    "Refunded order ord_3 (turn 1)"
+   ]
+  },
+  {
+   "turn": 1,
+   "changes": [
+    "Refunded order ord_3 (turn 2)"
+   ]
+  }
+ ]
+}
+
+## Judge prompt as stored on the trace: flags over SpanAttributes of the judge/simulator LLM spans in trace 28d8851ced779cbce45f74430d341a08
+    ┌─SpanId───────────┬─SpanName───────────────────┬─has_setup_changed─┬─has_params─┬─has_state_key─┬─has_state_note─┬─has_call_change─┐
+ 1. │ cc26addaf6ea8d44 │ ai.generateText            │                 1 │          1 │             0 │              0 │               0 │
+ 2. │ cbde47e2e22c31be │ ai.generateText.doGenerate │                 1 │          1 │             0 │              0 │               0 │
+ 3. │ 4316d389f4c99065 │ StateAwareJudgeAgent.call  │                 0 │          0 │             0 │              0 │               0 │
+ 4. │ 0fffc97031cc3195 │ ai.generateText            │                 1 │          1 │             0 │              0 │               1 │
+ 5. │ f2a1d999f6dbf86b │ ai.generateText.doGenerate │                 1 │          1 │             0 │              0 │               1 │
+ 6. │ a8e0de3c9ab2bb70 │ ai.generateText            │                 1 │          1 │             0 │              0 │               0 │
+ 7. │ bfe04b1b43bfeecd │ ai.generateText.doGenerate │                 1 │          1 │             0 │              0 │               0 │
+ 8. │ 9135f8edfbb0dfc5 │ StateAwareJudgeAgent.call  │                 0 │          0 │             0 │              0 │               0 │
+ 9. │ e326db1387faf53e │ ai.generateText            │                 1 │          1 │             0 │              0 │               1 │
+10. │ 25d9ae8221ded907 │ ai.generateText.doGenerate │                 1 │          1 │             0 │              0 │               1 │
+    └──────────────────┴────────────────────────────┴───────────────────┴────────────┴───────────────┴────────────────┴─────────────────┘
