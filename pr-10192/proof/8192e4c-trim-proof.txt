@@ -1,0 +1,24 @@
+
+### connector, before (original)
+$ GET /api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+HTTP 200
+config.runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"}]
+[row 2 input values, typed, before save] {"name":"shop","type":"string","options":"","default":"  shop  ","description":""}
+[shot] 8192e4c-1-typed-padded-default.png
+[save request body] runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"},{"name":"shop","defaultValue":"shop","type":"string"}]
+
+### connector, after saving default "  shop  "
+$ GET /api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+HTTP 200
+config.runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"},{"name":"shop","defaultValue":"shop","type":"string"}]
+[tRPC read on reopen] /api/trpc/agents.getAll -> runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"},{"name":"shop","defaultValue":"shop","type":"string"}]
+[tRPC read on reopen] /api/trpc/agents.getById -> runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"},{"name":"shop","defaultValue":"shop","type":"string"}]
+[row 2 input values, reopened] {"name":"shop","type":"string","options":"","default":"shop","description":""}
+[shot] 8192e4c-2-reopened-trimmed.png
+[save request body] runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"}]
+
+### connector, after removing the shop row in the UI (restore)
+$ GET /api/v1/agents/agent_000000DS8cjgwGYgih8QLrGFU6BhS
+HTTP 200
+config.runParameters=[{"name":"trace_count","description":"How many traces setup seeds, one hour apart. 1 to 100.","defaultValue":5,"type":"number"},{"name":"newest_trace_age_hours","description":"How many hours old the newest seeded trace is. 0 to 2160.","defaultValue":7,"type":"number"}]
+[restore check] runParameters same=true config same=true name same=true
