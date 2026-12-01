@@ -1,0 +1,15 @@
+# private-clickhouse-0
+$ clickhouse-client -q "SELECT cluster AS cluster_name, toString(uniqExact(host_name)) AS host_count FROM system.clusters WHERE cluster IN (SELECT cluster FROM system.clusters WHERE is_local = 1) GROUP BY cluster ORDER BY uniqExact(host_name) DESC, cluster ASC LIMIT 1"
+cluster_name	host_count
+langwatch	2
+# private-clickhouse-0
+$ clickhouse-client -q "SELECT count() FROM clusterAllReplicas('langwatch', postgresql(lwql_postgres, table = 'lwql_project_keys', schema = 'lwql_scoped')) WHERE TenantId = ''"
+count()
+0
+exit=0
+# private-clickhouse-0
+$ clickhouse-client -q "SELECT hostName() AS replica, count() AS keys FROM clusterAllReplicas('langwatch', postgresql(lwql_postgres, table = 'lwql_project_keys', schema = 'lwql_scoped')) GROUP BY replica ORDER BY replica"
+replica	keys
+private-clickhouse-0	13
+private-clickhouse-1	13
+exit=0
