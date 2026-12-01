@@ -1,0 +1,25 @@
+PR 10197 head 8f8ba4d8 - live run scenariorun_b828eedcc860273ecf2804ca0405294c (new-style connector agent)
+Source: llmsim request log (GET /_sim/api/calls/{id}) on a local stack of this branch; judge model openai/gpt-5-mini routed to llmsim.
+
+=== llmsim call 2: judge, turn 1 check
+system prompt <scenario>: <scenario> A gold tier customer asks the assistant to refund their latest order. </scenario>
+user message <transcript>:
+    user: "The cost view adds up every reply stayed close to the system answering. The river runs past the answers quickly, costs nothing, and records the schema, and replied politely."
+assistant: "Your account has 3 orders. I refunded the most recent one, ord_3."
+system: "Parameters: loyaltyTier=gold\nSetup changed: Created account acct_1 with 3 orders"
+checks over the whole request body: 'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'accountId (state key)' present=False; 'Current test state' present=False
+'acct_1' occurrences: 2, all inside 'Created account acct_1 with 3 orders': True
+call-block changes found in the judge's <opentelemetry_traces> section: 1 -> ['Refunded order ord_3 (turn 1)']
+
+=== llmsim call 4: judge, final verdict
+system prompt <scenario>: <scenario> A gold tier customer asks the assistant to refund their latest order. </scenario>
+user message <transcript>:
+    user: "The cost view adds up every reply stayed close to the system answering. The river runs past the answers quickly, costs nothing, and records the schema, and replied politely."
+assistant: "Your account has 3 orders. I refunded the most recent one, ord_3."
+user: "The cost view adds up every word before it writes. The cost view adds up every reply stayed close to the subject. The prompt was quiet except for the provider, counts the tokens and each step the status, and replied politely."
+assistant: "Your account has 3 orders. I refunded the most recent one, ord_3."
+system: "Parameters: loyaltyTier=gold\nSetup changed: Created account acct_1 with 3 orders"
+checks over the whole request body: 'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'accountId (state key)' present=False; 'Current test state' present=False
+'acct_1' occurrences: 4, all inside 'Created account acct_1 with 3 orders': True
+call-block changes found in the judge's <opentelemetry_traces> section: 3 -> ['Refunded order ord_3 (turn 1)', 'Refunded order ord_3 (turn 1)', 'Refunded order ord_3 (turn 2)']
+
