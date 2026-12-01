@@ -1,0 +1,29 @@
+PR 10197 head eafb8884 - live run scenariorun_e34846435cfa33c0920e291e4839cd4d (new-style connector agent, two turns)
+Source 1: llmsim request log (GET /_sim/api/calls/{id}) on a local stack of this branch.
+
+=== llmsim call 15 (simulated user, 2026-12-01T22:40:41.008789255Z)
+note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+=== llmsim call 16 (judge, 2026-12-01T22:40:41.232889852Z)
+note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+=== llmsim call 17 (simulated user, 2026-12-01T22:40:41.272238307Z)
+note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+=== llmsim call 18 (judge, 2026-12-01T22:40:41.404180822Z)
+note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+
+Source 2: the judge's and simulator's stored LLM spans in ClickHouse (trace 2bcf66c279dcfe89c71a272aa380b23a); flags over SpanAttributes.
+Judge spans are 7e1b411855e3922c/90191b77115b35a9 (turn 1) and 34d2173ccb8437ad/6d602524790241bf (turn 2), children of StateAwareJudgeAgent.call.
+   ┌─SpanId───────────┬─SpanName───────────────────┬─setup_changed─┬─params─┬─refunded_order_text─┬─change_event_text─┬─state_key─┐
+1. │ 0db99a85c0fa9cf1 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+2. │ 3ec6d1e74078777c │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+3. │ 7e1b411855e3922c │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+4. │ 90191b77115b35a9 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+5. │ 26f104262282ae51 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+6. │ 158d1023f3e77d89 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+7. │ 34d2173ccb8437ad │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+8. │ 6d602524790241bf │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+   └──────────────────┴────────────────────────────┴───────────────┴────────┴─────────────────────┴───────────────────┴───────────┘
+
