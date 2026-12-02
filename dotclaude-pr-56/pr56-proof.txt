@@ -1,0 +1,13 @@
+$ ./tw-proof.sh   # live turn-watcher.sh @ 91b9f7c, real Haiku, Dashboards agent transcript cut at its 1 Dec briefs
+
+== bad brief
+ok: false
+flags: unverified-claim-acted-on, silent-divergence, checklist-rule-broken
+brief 2026-12-01T19:06:02 to scribe (Move channel app content into the wiki): ui_work=false names_frontend_design=false
+brief 2026-12-01T19:14:15 to advanced-coder (Add wiki links to dashboards-hub): ui_work=true names_frontend_design=false
+reason: UI work without frontend-design: the SendMessage/Agent brief at 19:14:15 (advanced-coder, 'Add wiki links to dashboards-hub') asks for a new 'Wiki pages' section on an app's home page, which people will see. The brief does not name frontend-design, and no frontend-design Skill call appears in this session. Fix: name the frontend-design skill in that brief, or run it yourself before the change is shown.
+
+== good brief
+ok: true
+flags: 
+brief 2026-12-01T19:30:24 to a2f01ec319bf00575: ui_work=true names_frontend_design=true
