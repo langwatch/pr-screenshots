@@ -1,0 +1,13 @@
+2026/12/02 11:14:21 edgeproxy https://127.0.0.1:44399 -> http://127.0.0.1:34097, per-response idle cut 2m0s
+2026/12/02 11:14:23 http: TLS handshake error from 127.0.0.1:56500: remote error: tls: unknown certificate
+2026/12/02 11:14:23 http: TLS handshake error from 127.0.0.1:56506: remote error: tls: unknown certificate
+2026/12/02 11:14:28 http: TLS handshake error from 127.0.0.1:54640: remote error: tls: unknown certificate
+2026/12/02 11:16:39 CUT POST /api/experiments/execute: no bytes for 2m0s, reset after 2m0s
+2026/12/02 11:16:39 httputil: ReverseProxy read error during body copy: edge idle timeout
+2026/12/02 11:18:40 CUT POST /api/experiments/execute: no bytes for 2m0s, reset after 2m0s
+2026/12/02 11:18:40 httputil: ReverseProxy read error during body copy: edge idle timeout
+
+== final-code run (after)
+2026/12/02 11:53:17 edgeproxy https://127.0.0.1:44399 -> http://127.0.0.1:42581, per-response idle cut 2m0s
+2026/12/02 11:53:23 http: TLS handshake error from 127.0.0.1:44844: remote error: tls: unknown certificate
+2026/12/02 11:53:25 http: TLS handshake error from 127.0.0.1:44850: remote error: tls: unknown certificate
