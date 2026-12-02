@@ -1,0 +1,9 @@
+# R1 after-proof, final code (commit 4ec792a210, keep-alive frame ": ping\n")
+same stack, same edge stand-in (HTTPS, HTTP/2, resets a response after 120 s with no bytes), page on assets/fetch-sse-CXT4-aSB.js
+1) wire, direct to the API: ": ping" at +25.1, +50.1, +75.1, +100.1, +125.1 s; target_result x3 at +131.1..131.4 s; done at +131.6 s; curl exit 0, http 200
+2) browser, 130 s row through the edge stand-in: output "slept 130s: <redacted>" shown at +135 s; no toast
+   network: one POST /api/experiments/execute (#298), closed by the client after "done" at 131509 ms; no re-send
+   edge: 0 cuts (proof/final/edgeproxy.log)
+   server: one workbench run, sharp-swift-delta, results written 11:55:49
+tests: browser-host fetch-sse 11/11, api rest + trpc 329/329; typecheck api + browser-host exit 0; lint:changed 0 problems; feature parity exit 0
+note: an earlier rerun on a fresh, unmigrated ClickHouse database ran no cells at all (event_log missing); a stack setup error, logs kept apart
