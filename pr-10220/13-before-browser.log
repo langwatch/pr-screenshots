@@ -1,0 +1,20 @@
+== r1-before-toast start 11:14:39 (edge proxy: HTTP/2, resets a response after 120s with no bytes)
+{"title":"LangWatch - Local Dev Project","url":"https://app.skills-route-https-github-com-langwatch.langwatch.localhost:44399/local-dev-project/experiments/workbench/<experiment>"}
+clicked Run at +0s
++15s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++30s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++45s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++60s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++75s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++90s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++105s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT."],"row1":"<redacted>"}
++120s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++120s screenshot proof/r1-before-toast-toast.png
++135s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++150s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++165s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++180s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++196s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
++211s {"toasts":["Evaluations and workflows are off: environment variables are missing. Set LANGEVALS_ENDPOINT.","Couldn't run the evaluation We've been notified. Try again in a moment."],"row1":"<redacted>"}
+{"entries":["#432 POST app.skills-route-https-github-com-langwatch.langwatch.localhost:44399/api/experiments/execute failed net::ERR_ABORTED 130542ms","#632 POST app.skills-route-https-github-com-langwatch.langwatch.localhost:44399/api/experiments/execute failed net::ERR_HTTP2_PROTOCOL_ERROR 120065ms","#650 POST app.skills-route-https-github-com-langwatch.langwatch.localhost:44399/api/experiments/execute 200"]}
+== end 11:18:10
