@@ -1,0 +1,45 @@
+PR 10197 head 842a7be - connected agents through the TypeScript SDK built from this worktree (sdks/typescript, transport http)
+
+## Check 6: setup returns { changes: [51 items], state: { id: 'x', marker: 'state-marker-6' } }
+What the agent process's hooks saw (written by the hooks themselves):
+{"at":"2026-12-02T00:12:41.098Z","hook":"setup","returned":"51 changes + state"}
+{"at":"2026-12-02T00:12:41.179Z","hook":"teardown","stateReceived":{"id":"x","marker":"state-marker-6"}}
+
+Run record (GET /api/v1/simulation-runs?batchRunId=...):
+scenariorun_332d83add1ee5a9f36334192b68249e7
+{
+ "setup": {
+  "status": "failed",
+  "durationMs": 190,
+  "traceId": "9c09cee062b92aa50da9efe685fb41d5",
+  "error": "The setup hook's changes break a limit: At most 50 changes."
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 56,
+  "traceId": "b0ba578d4f80df0688b6e4efd7bde421",
+  "state": {
+   "id": "x",
+   "marker": "state-marker-6"
+  },
+  "changes": [
+   "Deleted record set x"
+  ]
+ }
+}
+
+## Check 7: setup returns only { state: { id: 'y' } }
+{"at":"2026-12-02T00:13:11.306Z","hook":"setup","returned":"{state:{id:'y'}}"}
+{"at":"2026-12-02T00:14:12.029Z","hook":"teardown","stateReceived":{"id":"y"}}
+
+Run record: scenariorun_6114cbcdf81743ca95979e330e0c3311, setup.state {"id":"y"}, teardown.state {"id":"y"}, teardown.changes ["Deleted y"]
+
+## Check 6 log scan: grep -c 'state-marker-6' over every stack log (api, worker, ui, go, launcher)
+feat-hook-changes-contract.log: 0
+api.log: 1
+go.log: 0
+ui.log: 0
+worker.log: 1
+api.log and worker.log carry the same line from the same process id (the dev runtime runs api and worker in one process), so this is one log line, written by logger langwatch:scenarios:child-process at level info at 2026-12-02T00:12:41.240Z. It is the child's result line, echoed by modules/scenario/process/src/channels/scenario-child.supervisor.channel.ts (child.stdout -> logChildChunk at info). The marker sits in hooks.teardown.state. Excerpt:
+  msg: ,"hooks":{"setup":{"status":"failed","durationMs":190,"traceId":"9c09cee062b92aa50da9efe685fb41d5","error":"The setup hook's changes break a limit: At most 50 changes."},"teardown":{"status":"ok","durationMs":56,"traceId":"b0ba578d4f80df0688b6e4efd7bde421","state":{"id":"x","marker":"state-marker-6"},"changes":["Deleted record set x"]}}}
+No other log line holds the marker, including none from the agent relay.
