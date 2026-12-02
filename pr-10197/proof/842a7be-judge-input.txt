@@ -1,0 +1,27 @@
+PR 10197 head 842a7be - live run scenariorun_69b57bcf606c835e5278b8c252246b09 (new-style connector agent, two turns)
+Source 1: llmsim request log (GET /_sim/api/calls/{id}) on a local stack of this branch.
+
+=== llmsim call 10 (simulated user, 2026-12-02T00:10:10.836568414Z)
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+  note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+=== llmsim call 11 (judge, 2026-12-02T00:10:11.042495201Z)
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+  note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+=== llmsim call 12 (simulated user, 2026-12-02T00:10:11.060692143Z)
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+  note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+=== llmsim call 13 (judge, 2026-12-02T00:10:11.268332351Z)
+  'Setup changed:' present=True; 'Parameters: loyaltyTier=gold' present=True; 'Refunded order' present=False; 'scenario.change' present=False; 'accountId' present=False; 'Current test state' present=False
+  note: Parameters: loyaltyTier=gold / Setup changed: Created account acct_1 with 3 orders
+
+Source 2: stored LLM spans in ClickHouse (trace 7cf02a3b3cab2883ccfd9b19e3ff6e27); flags over SpanAttributes. Judge spans are the children of StateAwareJudgeAgent.call (rows 3-4 and 7-8).
+   ┌─SpanId───────────┬─SpanName───────────────────┬─setup_changed─┬─params─┬─refunded_order_text─┬─change_event_text─┬─state_key─┐
+1. │ bb761f2fcaf84a23 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+2. │ 9be887d492e42b87 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+3. │ 0b9209eee480a135 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+4. │ bba7d8a9bb4c17c8 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+5. │ 045262d62e3cd634 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+6. │ 22f1ec111f251827 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+7. │ 63a3f209000bebc7 │ ai.generateText            │             1 │      1 │                   0 │                 0 │         0 │
+8. │ 2f115c995d55d0e4 │ ai.generateText.doGenerate │             1 │      1 │                   0 │                 0 │         0 │
+   └──────────────────┴────────────────────────────┴───────────────┴────────┴─────────────────────┴───────────────────┴───────────┘
