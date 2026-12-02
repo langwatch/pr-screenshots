@@ -1,0 +1,17 @@
+14:09:41 signin 200
+HIST replaceState from=/dashboards to=undefined t=7488
+14:09:59 library https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards product: Dashboards
+org checked true
+HIST pushState from=/dashboards to=/dashboards/new t=27081
+14:10:08 draft https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new
+HIST pushState from=/dashboards/new to=/dashboards/new?addBlock=open t=29574
+HIST pushState from=/dashboards/new?addBlock=open to=/dashboards/new?editWidget=new t=32517
+REQ boards.createAtScope
+HIST replaceState from=/dashboards/new?editWidget=new to=/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new t=32901
+14:10:14 stored https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new
+14:10:16 t+ 300 https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new product: Dashboards dialogs: 1
+14:10:19 t+ 1500 https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new product: Dashboards dialogs: 1
+14:10:26 t+ 5000 https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new product: Dashboards dialogs: 1
+14:10:26 navs ["https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new?addBlock=open","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new?editWidget=new","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new"]
+14:10:30 after 4s https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new product: Dashboards editor tabs: 1
+14:10:31 navs ["https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new?addBlock=open","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/new?editWidget=new","https://app.dashboards-draft-stays-in-area.langwatch.localhost/dashboards/dashboard_000000DSARPvJDAAZ63Oe6pDrle1g?editWidget=new"]
