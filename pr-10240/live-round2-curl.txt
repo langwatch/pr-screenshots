@@ -1,0 +1,41 @@
+Keys that always fail (site 2x...AB, secret 2x...AA), head c5403f0e36
+POST {"email":"new-fail-notoken@example.com"}                                                   HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"new-fail-badtoken@example.com","captchaToken":"not-a-real-token"}                HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"proof-pass@example.com"}                                                         HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"proof-pass@example.com","captchaToken":"not-a-real-token"}                       HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"s1-startup-1.u1@seed.test"}                                                      HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"s1-startup-1.u1@seed.test","captchaToken":"not-a-real-token"}                    HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+Normalised response bodies (trace ids blanked), sha256 prefix per request above:
+9efaa9c301115796
+9efaa9c301115796
+9efaa9c301115796
+9efaa9c301115796
+9efaa9c301115796
+9efaa9c301115796
+
+Keys that always pass (site 1x...AA, secret 1x...AA), head c5403f0e36
+POST {"email":"new-pass-token@example.com","captchaToken":"XXXX.DUMMY.TOKEN.XXXX"}              HTTP 200  "sent":true 
+POST {"email":"new-pass-notoken@example.com"}                                                   HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+POST {"email":"proof-pass@example.com","captchaToken":"XXXX.DUMMY.TOKEN.XXXX"}                  HTTP 409 "code":"email_already_registered"  "message":"email_already_registered"
+POST {"email":"s1-startup-1.u1@seed.test","captchaToken":"XXXX.DUMMY.TOKEN.XXXX"}               HTTP 200  "sent":true 
+POST {"email":"proof-pass@example.com"}                                                         HTTP 403 "code":"auth_sign_up_challenge_failed"  "message":"auth_sign_up_challenge_failed"
+
+Keys that always pass, HTTPS egress of the api pointed at a closed local port (NODE_USE_ENV_PROXY=1, HTTPS_PROXY=http://127.0.0.1:9), head c5403f0e36
+POST {"email":"new-outage-token@example.com","captchaToken":"XXXX.DUMMY.TOKEN.XXXX"}            HTTP 503 "code":"auth_sign_up_challenge_unavailable"  "message":"auth_sign_up_challenge_unavailable"
+POST {"email":"proof-pass@example.com","captchaToken":"XXXX.DUMMY.TOKEN.XXXX"}                  HTTP 503 "code":"auth_sign_up_challenge_unavailable"  "message":"auth_sign_up_challenge_unavailable"
+Full 503 body:
+{"error":{"message":"auth_sign_up_challenge_unavailable","code":-32603,"data":{"code":"SERVICE_UNAVAILABLE","httpStatus":503,"path":"auth.requestSignUpVerification","cause":null,"error":{"code":"auth_sign_up_challenge_unavailable","kind":"auth_sign_up_challenge_unavailable","meta":{},"traceId":"…","spanId":"…","httpStatus":503,"fault":"provider","retryable":true,"tips":["Wait a minute, then complete the check and press the button again","Signing in to an account you already have is not affected"],"reasons":[]},"authored":false,"traceId":"…"}}}
+api log line:
+{"level":"error","time":"2026-12-02T20:53:33.965Z","pid":571103,"hostname":"…","name":"langwatch:auth:sign-up-challenge","service":"langwatch-app","traceId":"…","spanId":"…","code":"auth_sign_up_challenge_unavailable","pluginCode":"UNKNOWN_ERROR","status":500,"msg":"sign-up challenge unavailable: Turnstile siteverify did not answer"}
+
+No Turnstile keys, head c5403f0e36
+POST {"email":"new-nokeys-notoken@example.com"}                                                 HTTP 200  "sent":true 
+POST {"email":"proof-pass@example.com"}                                                         HTTP 409 "code":"email_already_registered"  "message":"email_already_registered"
+POST {"email":"s1-startup-1.u1@seed.test"}                                                      HTTP 200  "sent":true 
+
+Mail sink, sign-up links received (no mail for any new-fail-* or new-outage-* address):
+2026-12-02T20:57:03 s1-startup-1.u1@seed.test | Confirm your email address for LangWatch
+2026-12-02T20:57:03 new-nokeys-notoken@example.com | Confirm your email address for LangWatch
+2026-12-02T20:51:48 s1-startup-1.u1@seed.test | Confirm your email address for LangWatch
+2026-12-02T20:51:48 new-pass-token@example.com | Confirm your email address for LangWatch
+2026-12-02T17:25:40 proof-pass@example.com | Confirm your email address for LangWatch
