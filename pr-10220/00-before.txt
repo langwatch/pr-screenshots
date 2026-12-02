@@ -1,0 +1,22 @@
+# r1 before-proof: tasks#1329, workbench run toasts while the run finishes on the server
+machine: Linux 7.0.0-44-generic, 12 cores, free disk 765G, node v24.23.0, go go1.27.4
+stack: haven up --agent -d -gateway (this worktree, commit e16073ec21), ClickHouse 25.8.33.6 native (LANGWATCH_HAVEN_CH=0; no docker/colima on this machine)
+doc followed: dev/docs/LOCAL_STACK.md + .claude/skills/haven/SKILL.md (haven up --agent -d)
+edge stand-in: HTTPS reverse proxy on :44399 (HTTP/2 to the browser) that resets one response after 120 s with no bytes,
+  as prod's edge did at ~125 s (issue comment). Browser = haven browser lane r1, signed in as admin.
+setup: code agent "Sleeps 130s" (time.sleep(130)), workbench <experiment>, row 1 selected, Run.
+
+1) wire, direct to the API (no proxy): POST /api/experiments/<experiment>/run, Accept: text/event-stream
+   +0.2s last cell_started ... +130.9s first target_result: 130.7 s with ZERO bytes on the wire. curl exit 0, http 200.   (proof/r1-before-wire.log)
+2) browser through the edge stand-in (proof/r1-before-toast.log, proof/edgeproxy.log):
+   11:14:39 Run clicked
+   11:16:39 edge: CUT POST /api/experiments/execute, no bytes for 2m0s
+   +120s   toast "Couldn't run the evaluation. We've been notified. Try again in a moment."   (proof/r1-before-toast-toast.png)
+   network #632 POST /api/experiments/execute failed net::ERR_HTTP2_PROTOCOL_ERROR 120065ms
+   server: run lively-true-tide "Wrote the run results" 11:16:51, 12 s AFTER the toast (finished, output stored)
+3) second defect on the same path: after the failure the browser re-sends the POST about 1 s later, forever:
+   #650 failed ERR_HTTP2_PROTOCOL_ERROR 120269ms -> server run sunny-safe-delta finished 11:18:50 (duplicate run)
+   #668 started 11:18:41 (loop stopped by navigating away)
+4) control, same 130 s row with no idle cut (HTTP/2 connection kept busy): output "slept 130s: <redacted>" shown.   (proof/r1-before-edge-end.png)
+red tests: proof/r1-red-runtime.txt (no keep-alive comment arrives), proof/r1-red-fetch-sse.txt (a comment frame alone fails fetchSSE with "Unexpected end of JSON input")
+exit codes: watcher 0; toast seen at +120s
