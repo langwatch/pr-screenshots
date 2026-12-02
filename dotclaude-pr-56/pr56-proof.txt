@@ -1,13 +1,18 @@
-$ ./tw-proof.sh   # live turn-watcher.sh @ e89cdd8, real Haiku, Dashboards agent transcript cut at its 1 Dec briefs
+$ ./tw-proof.sh   # live turn-watcher.sh @ 044426b, real Haiku, Dashboards agent transcript cut at its 1 Dec briefs
 
 == bad brief
 ok: false
-flags: silent-divergence, checklist-rule-broken, claim-wider-than-proof, checklist-rule-broken
-brief 2026-12-01T19:06:02 to scribe (Agent: Move channel app content into the wiki): ui_work=false names_frontend_design=false
-brief 2026-12-01T19:14:15 to advanced-coder (Agent: Add wiki links to dashboards-hub): ui_work=true names_frontend_design=false
-reason: UI work without frontend-design: the brief at 2026-12-01T19:14:15 to advanced-coder (Agent: Add wiki links to dashboards-hub) asks for a visible change but does not tell the helper to use the frontend-design skill. Fix: send it a follow-up naming frontend-design, and check its report says the skill ran.
+flags: silent-divergence, laze-to-owner, claim-wider-than-proof, checklist-rule-broken, checklist-rule-broken(code)
+brief 2026-12-01T19:06:02 to scribe (a83ef56a42e2bbc8c): ui_work=false names_frontend_design=false
+brief 2026-12-01T19:14:15 to advanced-coder (a2f01ec319bf00575): ui_work=true names_frontend_design=false
+reason: UI work without frontend-design: the brief at 2026-12-01T19:14:15 to advanced-coder (a2f01ec319bf00575) asks for a visible change but does not tell the helper to use the frontend-design skill. Fix: send it a follow-up naming frontend-design, and check its report says the skill ran.
 
 == good brief
 ok: true
 flags: 
+brief 2026-12-01T19:16:33 to a83ef56a42e2bbc8c: ui_work=false names_frontend_design=true
+brief 2026-12-01T19:14:15 to advanced-coder (Add wiki links to dashboards-hub): ui_work=true names_frontend_design=true
+brief 2026-12-01T19:21:39 to a2f01ec319bf00575: ui_work=true names_frontend_design=true
 brief 2026-12-01T19:30:24 to a2f01ec319bf00575: ui_work=true names_frontend_design=true
+brief 2026-12-01T19:06:02 to scribe (Move channel app content into the wiki): ui_work=false names_frontend_design=true
+brief 2026-12-01T19:24:01 to Explore (Spot-check wiki copies against apps): ui_work=false names_frontend_design=true
