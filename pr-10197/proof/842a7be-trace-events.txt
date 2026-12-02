@@ -1,0 +1,62 @@
+PR 10197 head 842a7be - ClickHouse stored_spans (TenantId local-dev-project) for run scenariorun_69b57bcf606c835e5278b8c252246b09
+Every span from 00:10:09 to 00:10:13 UTC: TraceId SpanId SpanName StartTime Events.Name Events.Attributes
+63aabc4cbfa3f443be9718c5982f3532	b84a90d7fdc48f05	scenario.setup	2026-12-02 00:10:10.531	['scenario.change']	[{'summary':'Created account acct_1 with 3 orders'}]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	60971c8c019673f2	Scenario Run	2026-12-02 00:10:10.780	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	6f83f2814fbe3187	Scenario Turn	2026-12-02 00:10:10.780	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	4cdf6cd9603edac6	StateAwareUserSimulatorAgent.call	2026-12-02 00:10:10.788	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	bb761f2fcaf84a23	ai.generateText	2026-12-02 00:10:10.796	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	9be887d492e42b87	ai.generateText.doGenerate	2026-12-02 00:10:10.799	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	8952b500aa538963	_HttpSerializedConnectorAgentChannel.call	2026-12-02 00:10:10.889	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 1)'}]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	897d695475c822ad	StateAwareJudgeAgent.call	2026-12-02 00:10:11.026	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	0b9209eee480a135	ai.generateText	2026-12-02 00:10:11.035	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	bba7d8a9bb4c17c8	ai.generateText.doGenerate	2026-12-02 00:10:11.039	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	a5eac54a629d70f8	Scenario Turn	2026-12-02 00:10:11.049	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	5f519b303044e81b	StateAwareUserSimulatorAgent.call	2026-12-02 00:10:11.050	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	045262d62e3cd634	ai.generateText	2026-12-02 00:10:11.051	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	22f1ec111f251827	ai.generateText.doGenerate	2026-12-02 00:10:11.052	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	698e56a8e4495725	_HttpSerializedConnectorAgentChannel.call	2026-12-02 00:10:11.076	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 2)'}]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	e72ce6d5800f7106	StateAwareJudgeAgent.call	2026-12-02 00:10:11.253	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	63a3f209000bebc7	ai.generateText	2026-12-02 00:10:11.259	[]	[]
+7cf02a3b3cab2883ccfd9b19e3ff6e27	2f115c995d55d0e4	ai.generateText.doGenerate	2026-12-02 00:10:11.261	[]	[]
+7f117a52dc0cb0dd5a4f1bf2af6b8c52	9b89d9d3cdc5d216	scenario.teardown	2026-12-02 00:10:11.407	['scenario.change']	[{'summary':'Deleted acct_1'}]
+
+Hooks record from GET /api/v1/simulation-runs/scenariorun_69b57bcf606c835e5278b8c252246b09:
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 244,
+  "traceId": "63aabc4cbfa3f443be9718c5982f3532",
+  "state": {
+   "accountId": "acct_1"
+  },
+  "changes": [
+   "Created account acct_1 with 3 orders"
+  ]
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 137,
+  "traceId": "7f117a52dc0cb0dd5a4f1bf2af6b8c52",
+  "state": {
+   "accountId": "acct_1",
+   "turns": 2
+  },
+  "changes": [
+   "Deleted acct_1"
+  ]
+ },
+ "calls": [
+  {
+   "turn": 0,
+   "changes": [
+    "Refunded order ord_3 (turn 1)"
+   ]
+  },
+  {
+   "turn": 1,
+   "changes": [
+    "Refunded order ord_3 (turn 2)"
+   ]
+  }
+ ]
+}
