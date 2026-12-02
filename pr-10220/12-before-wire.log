@@ -1,0 +1,25 @@
+== wire capture before fix: POST /api/experiments/<experiment>/run, Accept text/event-stream, direct to API :34097 (no hop), start 11:05:21
++   0.1s data: {"type":"execution_started","runId":"vivid-silver-peak","total":3}
++   0.1s 
++   0.1s data: {"type":"cell_started","rowIndex":1,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.1s 
++   0.1s data: {"type":"cell_started","rowIndex":2,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.1s 
++   0.1s data: {"type":"cell_started","rowIndex":0,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.2s 
++ 130.9s data: {"type":"target_result","rowIndex":2,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","duration":130
++ 131.0s 
++ 131.0s data: {"type":"target_result","rowIndex":0,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","dur
++ 131.0s 
++ 131.0s data: {"type":"progress","completed":1,"total":3}
++ 131.0s 
++ 131.0s data: {"type":"progress","completed":2,"total":3}
++ 131.1s 
++ 131.1s data: {"type":"target_result","rowIndex":1,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","
++ 131.1s 
++ 131.1s data: {"type":"progress","completed":3,"total":3}
++ 131.1s 
++ 131.4s data: {"type":"done","summary":{"runId":"vivid-silver-peak","totalCells":3,"completedCells":3,"failedCells":0,"duration":131076,"timestamps":{"startedAt":179620
++ 131.4s 
++ 131.4s 
++ 131.4s [curl exit, http 200, total 131.344301s]
