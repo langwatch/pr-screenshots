@@ -1,0 +1,71 @@
+// edgeproxy: an HTTPS reverse proxy that resets one response after IDLE with no
+// bytes from upstream, the way an edge proxy times out a silent request.
+package main
+
+import (
+	"errors"
+	"flag"
+	"io"
+	"log"
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"time"
+)
+
+type idleBody struct {
+	rc    io.ReadCloser
+	idle  time.Duration
+	path  string
+	start time.Time
+}
+
+type result struct {
+	n   int
+	err error
+}
+
+func (b *idleBody) Read(p []byte) (int, error) {
+	ch := make(chan result, 1)
+	buf := make([]byte, len(p))
+	go func() { n, err := b.rc.Read(buf); ch <- result{n, err} }()
+	select {
+	case r := <-ch:
+		copy(p, buf[:r.n])
+		return r.n, r.err
+	case <-time.After(b.idle):
+		log.Printf("CUT %s: no bytes for %s, reset after %s", b.path, b.idle, time.Since(b.start).Round(time.Second))
+		b.rc.Close()
+		return 0, errors.New("edge idle timeout")
+	}
+}
+
+func (b *idleBody) Close() error { return b.rc.Close() }
+
+func main() {
+	listen := flag.String("listen", "127.0.0.1:44399", "")
+	target := flag.String("target", "http://127.0.0.1:34097", "")
+	cert := flag.String("cert", "", "")
+	key := flag.String("key", "", "")
+	idle := flag.Duration("idle", 120*time.Second, "")
+	flag.Parse()
+	u, err := url.Parse(*target)
+	if err != nil {
+		log.Fatal(err)
+	}
+	proxy := httputil.NewSingleHostReverseProxy(u)
+	base := proxy.Director
+	proxy.Director = func(r *http.Request) {
+		host := r.Host
+		base(r)
+		r.Host = host
+		r.Header.Set("X-Forwarded-Proto", "https")
+	}
+	proxy.FlushInterval = -1
+	proxy.ModifyResponse = func(resp *http.Response) error {
+		resp.Body = &idleBody{rc: resp.Body, idle: *idle, path: resp.Request.Method + " " + resp.Request.URL.Path, start: time.Now()}
+		return nil
+	}
+	log.Printf("edgeproxy https://%s -> %s, per-response idle cut %s", *listen, *target, *idle)
+	log.Fatal(http.ListenAndServeTLS(*listen, *cert, *key, proxy))
+}
