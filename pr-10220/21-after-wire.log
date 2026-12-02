@@ -1,0 +1,30 @@
+== wire capture, final code (frame ': ping\n'): POST /api/experiments/<experiment>/run, Accept text/event-stream, direct to API, start 11:53:38
++   0.2s data: {"type":"execution_started","runId":"swift-dense-wave","total":3}
++   0.2s 
++   0.2s data: {"type":"cell_started","rowIndex":2,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.2s 
++   0.2s data: {"type":"cell_started","rowIndex":0,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.3s 
++   0.3s data: {"type":"cell_started","rowIndex":1,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO"}
++   0.3s 
++  25.1s : ping
++  50.1s : ping
++  75.1s : ping
++ 100.1s : ping
++ 125.1s : ping
++ 131.1s data: {"type":"target_result","rowIndex":1,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","
++ 131.1s 
++ 131.1s data: {"type":"target_result","rowIndex":2,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","duration":130
++ 131.1s 
++ 131.2s data: {"type":"progress","completed":1,"total":3}
++ 131.2s 
++ 131.3s data: {"type":"progress","completed":2,"total":3}
++ 131.3s 
++ 131.4s data: {"type":"target_result","rowIndex":0,"targetId":"target_000000DSA7QJ8Ry4rf68DdgnvuQOO","output":"slept 130s: <redacted>","dur
++ 131.4s 
++ 131.4s data: {"type":"progress","completed":3,"total":3}
++ 131.4s 
++ 131.6s data: {"type":"done","summary":{"runId":"swift-dense-wave","totalCells":3,"completedCells":3,"failedCells":0,"duration":131380,"timestamps":{"startedAt":1796212
++ 131.6s 
++ 131.6s 
++ 131.6s [curl exit, http 200, total 131.543030s]
