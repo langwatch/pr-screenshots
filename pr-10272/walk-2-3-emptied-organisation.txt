@@ -1,0 +1,122 @@
+# Walk 2 and 3: an emptied organisation (2026-12-03T18:49:48Z)
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/organizations -H 'Authorization: Bearer <instance admin key, redacted>' -d '{"name":"Emptied demo three","slug":"emptied-demo-three"}'
+HTTP 201
+{
+  "organization": {
+    "id": "organization_000000DSDPbKe7XC96m5exFNGZlWy",
+    "name": "Emptied demo three",
+    "slug": "emptied-demo-three"
+  },
+  "team": {
+    "id": "team_000000DSDPbKe7XC96m5exFNGZlWz",
+    "name": "Emptied demo three",
+    "slug": "emptied-demo-three-NGZlWz"
+  },
+  "adminApiKey": {
+    "id": "OiNnPeIniC-1BQXNfjuaR",
+    "token": "<redacted>"
+  }
+}
+
+## A person joins (rows as an admission writes them: this stack has no enterprise licence, so the management API routes that add and remove members answer 402 enterprise_plan_required, and an organisation with a signed-in administrator cannot be emptied, since its last administrator cannot be removed)
+$ members of the organisation: 1
+
+## Before: the organisation has a member, so it stands
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <the organisation's bootstrap admin key, no person behind it, redacted>' -d '{"name":"Before demo","language":"python","framework":"openai","teamId":"team_000000DSDPbKe7XC96m5exFNGZlWz"}'
+HTTP 201
+{
+  "id": "project_000000DSDPbKe7XC96m5exFNGZlXL",
+  "name": "Before demo",
+  "slug": "before-demo-NGZlXL",
+  "language": "python",
+  "framework": "openai",
+  "teamId": "team_000000DSDPbKe7XC96m5exFNGZlWz",
+  "createdAt": "2026-12-03T18:49:49.666Z",
+  "updatedAt": "2026-12-03T18:49:49.666Z",
+  "serviceApiKey": "<redacted>",
+  "serviceApiKeyId": "fr3-Yo4ThH8a4Xu2006ZW"
+}
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/api-keys -H 'Authorization: Bearer <the organisation's bootstrap admin key, no person behind it, redacted>' -d '{"name":"Before demo key","keyType":"service","bindings":[{"role":"MEMBER","scopeType":"ORGANIZATION","scopeId":"organization_000000DSDPbKe7XC96m5exFNGZlWy"}]}'
+HTTP 201
+{
+  "token": "<redacted>",
+  "apiKey": {
+    "id": "U-fbhO2zy0gpB-bPuUcj5",
+    "name": "Before demo key",
+    "createdAt": "2026-12-03T18:49:49.982Z"
+  }
+}
+
+## The member leaves (rows as directory offboarding leaves them: membership deleted, grant revoked)
+$ members of the organisation: 0
+
+## After: nobody is left, so the organisation creates nothing
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/api-keys -H 'Authorization: Bearer <the organisation's bootstrap admin key, no person behind it, redacted>' -d '{"name":"After demo key","keyType":"service","bindings":[{"role":"MEMBER","scopeType":"ORGANIZATION","scopeId":"organization_000000DSDPbKe7XC96m5exFNGZlWy"}]}'
+HTTP 403
+{
+  "type": "permission_denied",
+  "code": "organization_suspended",
+  "message": "This organisation is suspended and cannot create credentials",
+  "retryable": false,
+  "trace_id": "5558239c530e6c49780f76fcd6d64bfb",
+  "span_id": "b9db5719228b2ed3",
+  "trace": {
+    "traceId": "5558239c530e6c49780f76fcd6d64bfb",
+    "spanId": "b9db5719228b2ed3"
+  },
+  "tips": [
+    "Re-enable a member, or reactivate a member's account, then create the credential again",
+    "Keys and virtual keys made before stay as they are; revoke the ones you no longer need"
+  ],
+  "fault": "customer"
+}
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <the organisation's bootstrap admin key, no person behind it, redacted>' -d '{"name":"Refused demo","language":"python","framework":"openai","teamId":"team_000000DSDPbKe7XC96m5exFNGZlWz"}'
+HTTP 403
+{
+  "type": "permission_denied",
+  "code": "organization_suspended",
+  "message": "This organisation is suspended and cannot create credentials",
+  "retryable": false,
+  "trace_id": "c88e162dc0889d3260af0ad13d10b13a",
+  "span_id": "4f7503a5914c8fba",
+  "trace": {
+    "traceId": "c88e162dc0889d3260af0ad13d10b13a",
+    "spanId": "4f7503a5914c8fba"
+  },
+  "tips": [
+    "Re-enable a member, or reactivate a member's account, then create the credential again",
+    "Keys and virtual keys made before stay as they are; revoke the ones you no longer need"
+  ],
+  "fault": "customer"
+}
+
+## No project was left behind
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <the organisation's bootstrap admin key, no person behind it, redacted>'
+HTTP 200
+{
+  "data": [
+    {
+      "id": "project_000000DSDPbKe7XC96m5exFNGZlXL",
+      "name": "Before demo",
+      "slug": "before-demo-NGZlXL",
+      "language": "python",
+      "framework": "openai",
+      "teamId": "team_000000DSDPbKe7XC96m5exFNGZlWz",
+      "createdAt": "2026-12-03T18:49:49.666Z",
+      "updatedAt": "2026-12-03T18:49:49.666Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 1
+  }
+}
+$ projects named like 'Refused demo' in Postgres: 0
+$ keys in the organisation: Provisioning admin, Before demo Service Key, Before demo key
