@@ -1,0 +1,130 @@
+# Walk 1: removal stops the member's key (2026-12-03T18:47:05Z)
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/trpc/apiKey.create -H 'Cookie: <session of standing-demo.u2@seed.test, redacted>' -d '{"organizationId":"local_organization_000000DSDOnIxh1nP4WvoMxg1lsjl","name":"u2 demo key","keyType":"personal","permissionMode":"all","bindings":[{"role":"MEMBER","scopeType":"ORGANIZATION","scopeId":"local_organization_000000DSDOnIxh1nP4WvoMxg1lsjl"}]}'
+HTTP 200
+{
+  "result": {
+    "data": {
+      "token": "<redacted>",
+      "apiKey": {
+        "id": "yWcKJyXJWg3brciQK5Es8",
+        "name": "u2 demo key",
+        "createdAt": "2026-12-03T18:47:06.123Z"
+      }
+    }
+  }
+}
+
+$ curl -X POST https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/trpc/apiKey.create -H 'Cookie: <session of standing-demo.u1@seed.test, redacted>' -d '{"organizationId":"local_organization_000000DSDOnIxh1nP4WvoMxg1lsjl","name":"u1 demo key","keyType":"personal","permissionMode":"all","bindings":[{"role":"MEMBER","scopeType":"ORGANIZATION","scopeId":"local_organization_000000DSDOnIxh1nP4WvoMxg1lsjl"}]}'
+HTTP 200
+{
+  "result": {
+    "data": {
+      "token": "<redacted>",
+      "apiKey": {
+        "id": "8ANOmiBlh64W5A9baMr_L",
+        "name": "u1 demo key",
+        "createdAt": "2026-12-03T18:47:06.587Z"
+      }
+    }
+  }
+}
+
+## Before the removal
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <u2's key, redacted>'
+HTTP 200
+{
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 0
+  }
+}
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <u1's key, redacted>'
+HTTP 200
+{
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 0
+  }
+}
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/auth/get-session -H 'Cookie: <u2's browser session, redacted>'
+HTTP 200
+{
+  "session": {
+    "expiresAt": "2027-01-02T18:47:07.002Z",
+    "token": "<redacted>",
+    "createdAt": "2026-12-03T18:47:07.002Z",
+    "updatedAt": "2026-12-03T18:47:07.002Z",
+    "ipAddress": "127.0.0.1",
+    "userAgent": "curl/8.18.0",
+    "userId": "0ZXueZA1VmdlTao-I5Lku",
+    "amr": [
+      "pwd"
+    ],
+    "identifierId": null,
+    "id": "y2ra1fRqDwUXRJnVjoh6ByzJ6W09vfk1"
+  },
+  "user": {
+    "name": "standing-demo.u2",
+    "email": "standing-demo.u2@seed.test",
+    "emailVerified": false,
+    "image": null,
+    "createdAt": "2026-12-03T18:42:18.326Z",
+    "updatedAt": "2026-12-03T18:47:06.081Z",
+    "pendingSsoSetup": false,
+    "deactivatedAt": null,
+    "lastLoginAt": "2026-12-03T18:47:06.081Z",
+    "id": "0ZXueZA1VmdlTao-I5Lku"
+  }
+}
+
+## Waiting for an administrator to remove standing-demo.u2 in Settings > Users (18:47:07)
+membership row gone at 18:47:55; waiting 8 s, past the key answer cache (5 s) and for the worker to fold the removal
+
+## After the removal
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <u2's key, redacted>'
+HTTP 401
+{
+  "type": "unauthenticated",
+  "code": "invalid_credentials",
+  "message": "Invalid credentials.",
+  "retryable": false,
+  "trace_id": "e741e361e2f483461cc700328cddc2e5",
+  "span_id": "f1030b90a6f3e610",
+  "trace": {
+    "traceId": "e741e361e2f483461cc700328cddc2e5",
+    "spanId": "f1030b90a6f3e610"
+  },
+  "fault": "customer"
+}
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/projects -H 'Authorization: Bearer <u1's key, redacted>'
+HTTP 200
+{
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 0
+  }
+}
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/auth/get-session -H 'Cookie: <u2's browser session, redacted>'
+HTTP 200
+null
+
+## Rows behind it
+$ grants of u2 in the organisation (revoked or not):
+member|ORGANIZATION|t
+member|TEAM|t
+$ u2's demo key row (stopped by standing, not revoked):
+u2 demo key|f|t
+u1 demo key|f|f
