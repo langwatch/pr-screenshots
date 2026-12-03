@@ -1,0 +1,35 @@
+# Walk 4: erasure clears the person's cached sessions (2026-12-03T18:50:48Z)
+
+## Before the erasure
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/auth/get-session -H 'Cookie: <standing-demo.u2@seed.test's session, redacted>'
+HTTP 200
+{
+  "session": {
+    "expiresAt": "2027-01-02T18:50:48.250Z",
+    "token": "<redacted>",
+    "createdAt": "2026-12-03T18:50:48.250Z",
+    "updatedAt": "2026-12-03T18:50:48.250Z",
+    "ipAddress": "127.0.0.1",
+    "userAgent": "curl/8.18.0",
+    "userId": "0ZXueZA1VmdlTao-I5Lku",
+    "amr": [
+      "pwd"
+    ],
+    "identifierId": null,
+    "id": "74hP5bL4F7S9xmFTW5kO6ZiKXymS1ZRw"
+$ Redis (this stack's db 8), Better Auth keys for the person: index key present, 2 session(s) listed, 2 cached copy(ies) present
+$ Postgres: user rows 1, session rows 2
+
+## Erasure: pnpm --filter @langwatch/tasks task user-data-erase -- standing-demo.u2@seed.test --execute
+fatal boot failure: The findMany action on the Team model requires an 'organizationId', row id, or model-specific tenancy key in the where clause
+
+Not shown on this stack. The erase task stops at the Prisma tenancy guard on its first team read, before
+it writes anything, both with and without --execute. That read is unchanged by this pull request, so no
+erased fact was recorded and the session above stayed as it was. Covered instead by CI:
+
+- modules/auth/process/src/eventing/__tests__/auth-lifecycle.departed-sessions.unit.test.ts
+  (user's erased fact reaches auth's clearErasedPersonSessions lane, which revokes the person's sessions
+  and walks the cache's own session index)
+- walk-4b-removal-clears-cached-sessions.txt shows that same revoke clearing the cached copies on this
+  stack when an administrator removes a member.
