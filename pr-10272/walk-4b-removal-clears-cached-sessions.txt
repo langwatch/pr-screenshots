@@ -1,0 +1,25 @@
+# Walk 4b: removal clears the person's cached sessions (2026-12-03T18:54:36Z)
+
+## Before the removal
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/auth/get-session -H 'Cookie: <standing-demo.u1@seed.test's session, redacted>'
+HTTP 200
+{
+  "session": {
+    "expiresAt": "2027-01-02T18:54:36.341Z",
+    "token": "<redacted>",
+    "createdAt": "2026-12-03T18:54:36.341Z",
+    "updatedAt": "2026-12-03T18:54:36.341Z",
+    "ipAddress": "127.0.0.1",
+    "userAgent": "curl/8.18.0",
+$ Redis (this stack's db 8), Better Auth keys for the person: index key present, 2 session(s) listed, 2 cached copy(ies) present
+
+## Waiting for an administrator to remove standing-demo.u1@seed.test in Settings > Users (18:54:36)
+membership row gone at 18:55:09; waiting for the worker to fold the removal
+
+## After the removal (18:55:09)
+$ Redis (this stack's db 8), Better Auth keys for the person: index key absent, 0 cached sessions
+
+$ curl -X GET https://app.fix-credential-standing-membership-removal.langwatch.localhost/api/auth/get-session -H 'Cookie: <standing-demo.u1@seed.test's old session, redacted>'
+HTTP 200
+null
