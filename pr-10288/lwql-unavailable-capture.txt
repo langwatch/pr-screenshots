@@ -1,0 +1,109 @@
+# PR 10288 head 8020218b8f5: live lwql_unavailable captures from a local haven stack built from this head
+# Captured 2026-12-04T06:37:46Z. Organisations and projects are test data made for this proof.
+
+## 1. Passing cause (retryable): organisation 'LWQL Proof 10288'
+# Trigger: CLICKHOUSE_URL__proof__organization_000000DSEbAmpqSD7BY6YVz7nANrk=http://127.0.0.1:59997/langwatch (nothing listens on that port)
+
+POST /api/v1/query
+Authorization: Bearer <redacted>
+Content-Type: application/json
+
+{"sql":"SELECT count() AS n FROM traces","projectId":"project_000000DSEbDRWjrw1VTmClqNaVZtx"}
+
+--- response ---
+HTTP/2 503 
+x-portless: 1
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-17bbda8e2e314294ff104b8d0f4fdbbc-235ecaf073bafbb5-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 770
+date: Fri, 04 Dec 2026 06:31:23 GMT
+
+{
+    "type": "internal_error",
+    "code": "lwql_unavailable",
+    "message": "The LangWatchQL analytics SQL API is not available on this deployment.",
+    "retryable": true,
+    "meta": {
+        "reasons": [
+            {
+                "code": "clickhouse_unavailable",
+                "message": "Database temporarily unavailable",
+                "retryable": false,
+                "meta": {
+                    "message": "Database temporarily unavailable"
+                }
+            }
+        ]
+    },
+    "trace_id": "17bbda8e2e314294ff104b8d0f4fdbbc",
+    "span_id": "235ecaf073bafbb5",
+    "trace": {
+        "traceId": "17bbda8e2e314294ff104b8d0f4fdbbc",
+        "spanId": "235ecaf073bafbb5"
+    },
+    "tips": [
+        "This usually clears within a few minutes, so try again shortly",
+        "If your organisation uses its own ClickHouse, its key map may still be filling in or the server may not be answering",
+        "If it keeps happening, ask your workspace administrator or contact support"
+    ],
+    "fault": "platform"
+}
+
+## 2. Lasting cause (not retryable): organisation 'LWQL Proof 10288 lasting'
+# Trigger: CLICKHOUSE_URL__proofnodb__organization_000000DSEcNpNuTuN2DU8BYBL8Ak5=http://127.0.0.1:59997 (route URL names no database)
+
+POST /api/v1/query
+Authorization: Bearer <redacted>
+Content-Type: application/json
+
+{"sql":"SELECT count() AS n FROM traces","projectId":"project_000000DSEcQU4ntdHM99mRPR8TMmG"}
+
+--- response ---
+HTTP/2 503 
+x-portless: 1
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-32ed2290881e6b20c38dc2f209724285-50707bc12ae12fac-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 804
+date: Fri, 04 Dec 2026 06:31:12 GMT
+
+{
+    "type": "internal_error",
+    "code": "lwql_unavailable",
+    "message": "The LangWatchQL analytics SQL API is not available on this deployment.",
+    "retryable": false,
+    "meta": {
+        "reasons": [
+            {
+                "code": "lwql_unavailable",
+                "message": "LangWatchQL is not available for this organization's ClickHouse.",
+                "retryable": false,
+                "meta": {
+                    "message": "LangWatchQL is not available for this organization's ClickHouse."
+                }
+            }
+        ]
+    },
+    "trace_id": "32ed2290881e6b20c38dc2f209724285",
+    "span_id": "50707bc12ae12fac",
+    "trace": {
+        "traceId": "32ed2290881e6b20c38dc2f209724285",
+        "spanId": "50707bc12ae12fac"
+    },
+    "tips": [
+        "Analytics SQL isn't set up on the server that holds this workspace's data, or its set-up needs a fix only an administrator can make",
+        "Ask your workspace administrator to check how analytics SQL is set up, or contact LangWatch support"
+    ],
+    "fault": "platform"
+}
