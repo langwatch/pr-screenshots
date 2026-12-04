@@ -1,0 +1,26 @@
+[
+  {
+    "receivedAt": "2026-12-04T18:31:56.062973931Z",
+    "status": 503,
+    "text": "⚠️ New sign-up under review · Outage Test · zvbqkwxt@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFrtYN4dlyaFSZUWRZiTTN",
+    "colour": "#ECB22E"
+  },
+  {
+    "receivedAt": "2026-12-04T18:31:59.092714067Z",
+    "status": 503,
+    "text": "⚠️ New sign-up under review · Outage Test · zvbqkwxt@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFrtYN4dlyaFSZUWRZiTTN",
+    "colour": "#ECB22E"
+  },
+  {
+    "receivedAt": "2026-12-04T18:32:02.12196705Z",
+    "status": 503,
+    "text": "⚠️ New sign-up under review · Outage Test · zvbqkwxt@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFrtYN4dlyaFSZUWRZiTTN",
+    "colour": "#ECB22E"
+  },
+  {
+    "receivedAt": "2026-12-04T18:32:06.142998589Z",
+    "status": 200,
+    "text": "⚠️ New sign-up under review · Outage Test · zvbqkwxt@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFrtYN4dlyaFSZUWRZiTTN",
+    "colour": "#ECB22E"
+  }
+]
