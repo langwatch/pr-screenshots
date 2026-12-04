@@ -1,0 +1,12 @@
+ current_database 
+------------------
+ pr10316
+(1 row)
+
+            id             | status  |       revokedAt        
+---------------------------+---------+------------------------
+ vk_ZpCh2rJquB-KJOiUe-cypw | REVOKED | 2026-12-04 23:32:11.66
+ vk_7a2l-fNw2BQI1t4sskgDHA | REVOKED | 2026-12-04 23:32:11.66
+(2 rows)
+
+UPDATE 2

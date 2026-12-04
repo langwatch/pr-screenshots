@@ -1,0 +1,12 @@
+            id             | name  | purpose | status  |       revokedAt        |        createdAt        |      scopeId      
+---------------------------+-------+---------+---------+------------------------+-------------------------+-------------------
+ vk_ZpCh2rJquB-KJOiUe-cypw | Langy | LANGY   | REVOKED | 2026-12-04 23:32:11.66 | 2026-12-04 23:22:19.58  | local-dev-project
+ vk_7a2l-fNw2BQI1t4sskgDHA | Langy | LANGY   | REVOKED | 2026-12-04 23:32:11.66 | 2026-12-04 23:22:19.585 | local-dev-project
+ vk_SrrYyCnNg1RrOdIMjO3G9g | Langy | LANGY   | ACTIVE  |                        | 2026-12-04 23:32:24.825 | local-dev-project
+(3 rows)
+
+          id           |     projectId     |      name       | len |    sha256_16     |        updatedAt        
+-----------------------+-------------------+-----------------+-----+------------------+-------------------------
+ 4Ei0AJ_qYEqYbU-s8S5bE | local-dev-project | langy_vk_secret | 122 | ee1738a06f27cf3d | 2026-12-04 23:32:24.855
+(1 row)
+
