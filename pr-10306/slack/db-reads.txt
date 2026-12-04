@@ -1,0 +1,62 @@
+# SignUpAttempt rows (ids and enums only; address and name left out), newest flood last
+                  screeningId                  | decision | decidedBy |            signalIds             | underReview | announcement |    review    |        userId         |    at    
+-----------------------------------------------+----------+-----------+----------------------------------+-------------+--------------+--------------+-----------------------+----------
+ signupscreening_000000DSFr8jg4S8DPykFjVZvJg6C | allow    | score     | {}                               | f           | card         |              | IFCnOofh5q-MayiV6SM-f | 18:24:37
+ signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U | unsure   | model     | {random_address}                 | f           | card         | accepted     | XHVQrJlhFL48RJDjSWewU | 18:24:42
+ signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z | refuse   | score     | {random_address,numbered_suffix} | f           | card         | switched_off | 6tnd1kjsJSZC0fJwrEE28 | 18:24:42
+ signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFI | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 09ezzVR99s_iM-UdW0qam | 18:25:20
+ signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFM | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | inBtkoZyzicKFNdqvEk-a | 18:25:20
+ signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFS | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | OJjqS70BfUfui72eVbj78 | 18:25:20
+ signupscreening_000000DSFrF2owYycgJSv5foBklQu | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 2OdUTbWNAIqRwS9teDzLs | 18:25:34
+ signupscreening_000000DSFrF2owYycgJSv5foBklR2 | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 74-DKuYYR4hvDYZAUTpMd | 18:25:34
+ signupscreening_000000DSFrF2owYycgJSv5foBklR6 | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | IBYggX7qScmlpBXvwn_mo | 18:25:34
+ signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3M | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 4aRzZAKbrRh3do4g5V6vK | 18:25:58
+ signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3Q | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | i0OPPuIuOS-CktPevuRHZ | 18:25:59
+ signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3U | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 978fcQzSVGrYPLSevkoxW | 18:25:59
+ signupscreening_000000DSFrMZRoErWvRrvTwMbt9CS | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | fEqTesUHRaVPkN0uwQMI6 | 18:26:42
+ signupscreening_000000DSFrNEcX5nG0Qmq2uB3iwi3 | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | R_FGejnc8ZnoZUuyj8819 | 18:26:48
+ signupscreening_000000DSFrNEcX5nG0Qmq2uB3iwiC | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | geFjmoslF13LGkz-3yddG | 18:26:48
+ signupscreening_000000DSFrtYN4dlyaFSZUWRZiTTN | unsure   | model     | {random_address}                 | t           | card         |              | mSod-Srd-OMWKhW-l2vmO | 18:31:40
+ signupscreening_000000DSFwAPVsBsfSHlIiLEOr4VN | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | TCurv2ODMaoQek9V-8vIQ | 19:11:33
+ signupscreening_000000DSFwB4gb2oOXGgDHJ2qgs0u | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | mo1poHfpygiyrc0NmE54a | 19:11:39
+ signupscreening_000000DSFwB4gb2oOXGgDHJ2qgs0y | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | -AESdH9yuRrhbw3Hb6B1d | 19:11:39
+ signupscreening_000000DSFwC4RgKCz9k3a7klWRZHF | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 81VBB0VRgMvxejmWlQmTv | 19:11:48
+ signupscreening_000000DSFwCBJ8T1wKuD4Da4GPrrX | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | BnOPUXoEncJ8AOsW9RNJx | 19:11:49
+ signupscreening_000000DSFwCBJ8T1wKuD4Da4GPrrb | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | EE3VsIQbesa2K5JFJXKPQ | 19:11:49
+ signupscreening_000000DSFwDcW2JiLg2CNRKzu3lSs | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | gbVrjkYQL9HrGCNpV7P4k | 19:12:02
+ signupscreening_000000DSFwEHglAe4l17I0IoLtYyP | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | w3zilnlppTSLgoVL6o-OP | 19:12:08
+ signupscreening_000000DSFwEwrU1Znq02CZGcnjMTx | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | _XvFpw1MiyjnyeSG5TB63 | 19:12:14
+ signupscreening_000000DSFwFitf1KU696bE3jzXSZk | refuse   | score     | {random_address,numbered_suffix} | f           | card         |              | 3HX4G5V06565q6eDnkeGR | 19:12:21
+ signupscreening_000000DSFwGO4NsGDB81Vn1YRNG5I | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | 9x6q4B5bZxXL5X8EFs9CD | 19:12:27
+ signupscreening_000000DSFwH3F6jBwG6wQLzMtD3ar | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | nJKk5KCJZRfx4b4GTwOwy | 19:12:33
+ signupscreening_000000DSFwHiPpa7fL5rKuxBL2r6O | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | 3n_h5keRdH05DZqZEi_mg | 19:12:39
+ signupscreening_000000DSFwINaYR3OQ4mFTuzmsebx | refuse   | score     | {random_address,numbered_suffix} | f           | digest       |              | LR7WBoEkiFam0wDXEz6Mh | 19:12:45
+(30 rows)
+
+
+# The flood: refusals since 19:11 by announcement (10 own cards, 4 folded into one digest)
+ announcement | count 
+--------------+-------
+ card         |    10
+ digest       |     4
+(2 rows)
+
+# signup_screening facts other than screened, from the event log (ClickHouse)
+Row 1:
+──────
+EventType:    lw.organization.sign_up_screening_accepted
+AggregateId:  signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U
+EventPayload: {"screeningId":"signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U","userId":"XHVQrJlhFL48RJDjSWewU","operatorId":"local-dev-admin-user","occurredAt":1796408993923}
+
+Row 2:
+──────
+EventType:    lw.organization.sign_up_screening_switched_off
+AggregateId:  signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z
+EventPayload: {"screeningId":"signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z","userId":"6tnd1kjsJSZC0fJwrEE28","occurredAt":1796409060432}
+
+# screened facts: count by decision
+   ┌─d──────┬─count()─┐
+1. │ allow  │       1 │
+2. │ refuse │      27 │
+3. │ unsure │       2 │
+   └────────┴─────────┘
