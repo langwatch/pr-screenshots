@@ -1,18 +1,18 @@
-$ cd apps/tasks && env -i PATH HOME DATABASE_URL CLICKHOUSE_URL REDIS_URL NODE_ENV BASE_HOST CLICKHOUSE_URL__live__organization000000T290abc node --experimental-transform-types --disable-warning=ExperimentalWarning src/main.ts upgrade   # step e: shared target ok, private route down
+$ cd apps/tasks && env -i PATH HOME DATABASE_URL CLICKHOUSE_URL REDIS_URL NODE_ENV BASE_HOST CLICKHOUSE_URL__live__organization000000T291abc node --experimental-transform-types --disable-warning=ExperimentalWarning src/main.ts upgrade   # step e: shared target ok, private route down
 
-09:04:18.362Z INFO  ledger    upgrade ledger ready in Postgres schema public_upgrade_ledger after 18 ms
-09:04:18.525Z INFO  plan      upgrade planned: nothing to apply, the ledger is current
-09:04:18.532Z INFO  preflight phase preflight started: waiting on the ledger and _prisma_migrations (DATABASE_URL)
-09:04:18.589Z INFO  preflight phase preflight succeeded in 57 ms
-09:04:19.806Z INFO  -         Waiting for ClickHouse at http://127.0.0.1:25604/ to accept connections (0s of 5s): connect ECONNREFUSED 127.0.0.1:25604
-09:04:24.802Z ERROR preflight ClickHouse migration failed in preflight phase: Cannot connect to ClickHouse at http://127.0.0.1:25604/ after waiting 5s (CLICKHOUSE_MIGRATE_WAIT_SECONDS): connect ECONNREFUSED 127
-09:04:25.244Z WARN  schema    ClickHouse target private:organization000000T290abc failed and is held: only its organizations wait, the rest of the release goes on
-09:04:25.245Z INFO  reconcile phase reconcile started: waiting on the reconcilers: ClickHouse TTL, LangWatchQL and the system-migrations pass request
-09:04:25.273Z INFO  -         TTL reconciliation complete
-09:04:25.273Z WARN  reconcile reconciler clickhouse-ttl:private:organization000000T290abc skipped: its target is held
-09:05:04.600Z INFO  reconcile phase reconcile succeeded in 39355 ms
-09:05:04.634Z INFO  finished  upgrade finished in 46348 ms: upgraded to this image
-09:05:04.634Z INFO  finished  upgraded to this image
-09:05:04.634Z INFO  finished  upgrade complete; the UI is at http://localhost:5560 (Upgrades, for platform operators); `pnpm task upgrade status` shows every step and run
+09:33:48.933Z INFO  ledger    upgrade ledger ready in Postgres schema public_upgrade_ledger after 19 ms
+09:33:49.071Z INFO  plan      upgrade planned: nothing to apply, the ledger is current
+09:33:49.072Z INFO  preflight phase preflight started: waiting on the ledger and _prisma_migrations (DATABASE_URL)
+09:33:49.106Z INFO  preflight phase preflight succeeded in 33 ms
+09:33:50.363Z INFO  -         Waiting for ClickHouse at http://127.0.0.1:25704/ to accept connections (0s of 5s): connect ECONNREFUSED 127.0.0.1:25704
+09:33:55.359Z ERROR preflight ClickHouse migration failed in preflight phase: Cannot connect to ClickHouse at http://127.0.0.1:25704/ after waiting 5s (CLICKHOUSE_MIGRATE_WAIT_SECONDS): connect ECONNREFUSED 127
+09:33:55.681Z WARN  schema    ClickHouse target private:organization000000T291abc failed and is held: only its organizations wait, the rest of the release goes on
+09:33:55.682Z INFO  reconcile phase reconcile started: waiting on the reconcilers: ClickHouse TTL, LangWatchQL and the system-migrations pass request
+09:33:55.709Z INFO  -         TTL reconciliation complete
+09:33:55.709Z WARN  reconcile reconciler clickhouse-ttl:private:organization000000T291abc skipped: its target is held
+09:34:36.537Z INFO  reconcile phase reconcile succeeded in 40855 ms
+09:34:36.574Z INFO  finished  upgrade finished in 47719 ms: upgraded to this image
+09:34:36.575Z INFO  finished  upgraded to this image
+09:34:36.575Z INFO  finished  upgrade complete; the UI is at http://localhost:5560 (Upgrades, for platform operators); `pnpm task upgrade status` shows every step and run
 
-[2026-12-04T09:05:07Z] end e exit=0 duration=116s
+[2026-12-04T09:34:39Z] end e exit=0 duration=125s
