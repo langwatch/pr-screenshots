@@ -1,0 +1,15 @@
+== screening off: before the sign-up  (14:34:50Z)
+-- Postgres "SignUpAttempt" (address and name left out)
+                  screeningId                  |  door   | decision | decidedBy |            signalIds             | underReview | linked |        createdAt        
+-----------------------------------------------+---------+----------+-----------+----------------------------------+-------------+--------+-------------------------
+ signupscreening_000000DSFQx3n4qytONJNearUef1U | passkey | allow    | score     | {}                               | f           | t      | 2026-12-04 14:20:07.649
+ signupscreening_000000DSFRFzDhBW7BNTNj5YHxv1e | passkey | refuse   | score     | {random_address,numbered_suffix} | f           | t      | 2026-12-04 14:22:58.914
+ signupscreening_000000DSFRRUstyzNuPNrV8zP75rN | passkey | unsure   | hard_rule | {throwaway_domain,invited}       | t           | t      | 2026-12-04 14:24:42.821
+(3 rows)
+
+-- ClickHouse event_log, lw.organization.sign_up_screened
+   ┌─AggregateId───────────────────────────────────┬─TenantId─┬─door────┬─decision─┬─decidedBy─┬─signalIds────────────────────────────┬─underReview─┬─payloadKeys──────────────────────────────────────────────────────────────────────────┐
+1. │ signupscreening_000000DSFQx3n4qytONJNearUef1U │ platform │ passkey │ allow    │ score     │ []                                   │           0 │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview'] │
+2. │ signupscreening_000000DSFRFzDhBW7BNTNj5YHxv1e │ platform │ passkey │ refuse   │ score     │ ["random_address","numbered_suffix"] │           0 │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview'] │
+3. │ signupscreening_000000DSFRRUstyzNuPNrV8zP75rN │ platform │ passkey │ unsure   │ hard_rule │ ["throwaway_domain","invited"]       │           1 │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview'] │
+   └───────────────────────────────────────────────┴──────────┴─────────┴──────────┴───────────┴──────────────────────────────────────┴─────────────┴──────────────────────────────────────────────────────────────────────────────────────┘
