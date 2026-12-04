@@ -1,0 +1,7 @@
+== before any sign-up  (14:19:15Z)
+-- Postgres "SignUpAttempt" (address and name left out)
+ screeningId | door | decision | decidedBy | signalIds | underReview | linked | createdAt 
+-------------+------+----------+-----------+-----------+-------------+--------+-----------
+(0 rows)
+
+-- ClickHouse event_log, lw.organization.sign_up_screened
