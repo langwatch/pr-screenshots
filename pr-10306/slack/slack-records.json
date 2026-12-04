@@ -1,0 +1,964 @@
+[
+  {
+    "receivedAt": "2026-12-04T18:24:52.141871813Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "👋 New sign-up allowed",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Sam Jones* · sam.jones@acme-robotics.example",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nNo warning signs",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFr8jg4S8DPykFjVZvJg6C`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "text": {
+                    "text": "User in ops",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=IFCnOofh5q-MayiV6SM-f"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408692^{date_short_pretty} at {time}|2026-12-04T18:24Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#2EB67D",
+          "fallback": "👋 New sign-up allowed · Sam Jones · sam.jones@acme-robotics.example · Why: No warning signs · Door: Email · Screening: signupscreening_000000DSFr8jg4S8DPykFjVZvJg6C"
+        }
+      ],
+      "text": "👋 New sign-up allowed · Sam Jones · sam.jones@acme-robotics.example · Why: No warning signs · Door: Email · Screening: signupscreening_000000DSFr8jg4S8DPykFjVZvJg6C"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:24:57.502457597Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "⚠️ New sign-up under review",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Xk Qz* · xkqzvbtw@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=XHVQrJlhFL48RJDjSWewU&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=XHVQrJlhFL48RJDjSWewU"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408697^{date_short_pretty} at {time}|2026-12-04T18:24Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#ECB22E",
+          "fallback": "⚠️ New sign-up under review · Xk Qz · xkqzvbtw@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U"
+        }
+      ],
+      "text": "⚠️ New sign-up under review · Xk Qz · xkqzvbtw@gmail.com · Why: Random-looking address · Door: Email · Screening: signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1U"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:24:57.698617235Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 4471* · xkqzvbt4471@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=6tnd1kjsJSZC0fJwrEE28&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=6tnd1kjsJSZC0fJwrEE28"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408697^{date_short_pretty} at {time}|2026-12-04T18:24Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 4471 · xkqzvbt4471@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 4471 · xkqzvbt4471@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFr9HzLAEzJnVgCe5dBB1Z"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:35.164158729Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1001* · xkqzvbt1001@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFI`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=09ezzVR99s_iM-UdW0qam&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=09ezzVR99s_iM-UdW0qam"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408735^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1001 · xkqzvbt1001@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFI"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1001 · xkqzvbt1001@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFI"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:35.388124263Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1002* · xkqzvbt1002@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFM`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=inBtkoZyzicKFNdqvEk-a&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=inBtkoZyzicKFNdqvEk-a"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408735^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1002 · xkqzvbt1002@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFM"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1002 · xkqzvbt1002@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFM"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:35.59135643Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1003* · xkqzvbt1003@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFS`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=OJjqS70BfUfui72eVbj78&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=OJjqS70BfUfui72eVbj78"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408735^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1003 · xkqzvbt1003@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFS"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1003 · xkqzvbt1003@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrDUkaZTGA1K7m5Zo8ZFS"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:49.447117489Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1004* · xkqzvbt1004@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrF2owYycgJSv5foBklQu`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=2OdUTbWNAIqRwS9teDzLs&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=2OdUTbWNAIqRwS9teDzLs"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408749^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1004 · xkqzvbt1004@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklQu"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1004 · xkqzvbt1004@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklQu"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:49.647010236Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1005* · xkqzvbt1005@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrF2owYycgJSv5foBklR2`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=74-DKuYYR4hvDYZAUTpMd&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=74-DKuYYR4hvDYZAUTpMd"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408749^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1005 · xkqzvbt1005@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklR2"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1005 · xkqzvbt1005@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklR2"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:25:49.878876423Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1006* · xkqzvbt1006@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrF2owYycgJSv5foBklR6`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=IBYggX7qScmlpBXvwn_mo&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=IBYggX7qScmlpBXvwn_mo"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408749^{date_short_pretty} at {time}|2026-12-04T18:25Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1006 · xkqzvbt1006@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklR6"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1006 · xkqzvbt1006@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrF2owYycgJSv5foBklR6"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:26:14.033386515Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1007* · xkqzvbt1007@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3M`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=4aRzZAKbrRh3do4g5V6vK&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=4aRzZAKbrRh3do4g5V6vK"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408774^{date_short_pretty} at {time}|2026-12-04T18:26Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1007 · xkqzvbt1007@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3M"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1007 · xkqzvbt1007@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3M"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:26:14.220160171Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1008* · xkqzvbt1008@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3Q`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=i0OPPuIuOS-CktPevuRHZ&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=i0OPPuIuOS-CktPevuRHZ"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408774^{date_short_pretty} at {time}|2026-12-04T18:26Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1008 · xkqzvbt1008@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3Q"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1008 · xkqzvbt1008@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3Q"
+    }
+  },
+  {
+    "receivedAt": "2026-12-04T18:26:14.437995205Z",
+    "target": "/services/T0SIM/B0SIGNUPS/x",
+    "status": 200,
+    "body": {
+      "attachments": [
+        {
+          "blocks": [
+            {
+              "text": {
+                "emoji": true,
+                "text": "🚨 New sign-up would be refused",
+                "type": "plain_text"
+              },
+              "type": "header"
+            },
+            {
+              "text": {
+                "text": "*Bot 1009* · xkqzvbt1009@gmail.com",
+                "type": "mrkdwn"
+              },
+              "type": "section"
+            },
+            {
+              "fields": [
+                {
+                  "text": "*Why*\nRandom-looking address · Numbered suffix",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Door*\nEmail",
+                  "type": "mrkdwn"
+                },
+                {
+                  "text": "*Screening*\n`signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3U`",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "section"
+            },
+            {
+              "elements": [
+                {
+                  "action_id": "sign-up-screened_0",
+                  "style": "primary",
+                  "text": {
+                    "text": "Accept",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/users?q=978fcQzSVGrYPLSevkoxW&review=accept"
+                },
+                {
+                  "action_id": "sign-up-screened_1",
+                  "text": {
+                    "text": "Switch off",
+                    "type": "plain_text"
+                  },
+                  "type": "button",
+                  "url": "https://app.signup-screening-slack.langwatch.localhost/ops/suspensions?suspend=978fcQzSVGrYPLSevkoxW"
+                }
+              ],
+              "type": "actions"
+            },
+            {
+              "elements": [
+                {
+                  "text": "app.signup-screening-slack.langwatch.localhost · <!date^1796408774^{date_short_pretty} at {time}|2026-12-04T18:26Z>",
+                  "type": "mrkdwn"
+                }
+              ],
+              "type": "context"
+            }
+          ],
+          "color": "#E01E5A",
+          "fallback": "🚨 New sign-up would be refused · Bot 1009 · xkqzvbt1009@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3U"
+        }
+      ],
+      "text": "🚨 New sign-up would be refused · Bot 1009 · xkqzvbt1009@gmail.com · Why: Random-looking address · Numbered suffix · Door: Email · Screening: signupscreening_000000DSFrHoNI7WUBPI3RMMj4G3U"
+    }
+  }
+]
