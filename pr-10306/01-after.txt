@@ -1,0 +1,11 @@
+== after the ordinary passkey sign-up  (14:20:17Z)
+-- Postgres "SignUpAttempt" (address and name left out)
+                  screeningId                  |  door   | decision | decidedBy | signalIds | underReview | linked |        createdAt        
+-----------------------------------------------+---------+----------+-----------+-----------+-------------+--------+-------------------------
+ signupscreening_000000DSFQx3n4qytONJNearUef1U | passkey | allow    | score     | {}        | f           | t      | 2026-12-04 14:20:07.649
+(1 row)
+
+-- ClickHouse event_log, lw.organization.sign_up_screened
+   ┌─AggregateId───────────────────────────────────┬─TenantId─┬─door────┬─decision─┬─decidedBy─┬─signalIds─┬─underReview─┬─payloadKeys──────────────────────────────────────────────────────────────────────────┐
+1. │ signupscreening_000000DSFQx3n4qytONJNearUef1U │ platform │ passkey │ allow    │ score     │ []        │           0 │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview'] │
+   └───────────────────────────────────────────────┴──────────┴─────────┴──────────┴───────────┴───────────┴─────────────┴──────────────────────────────────────────────────────────────────────────────────────┘
