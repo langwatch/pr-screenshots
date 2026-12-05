@@ -1,0 +1,6 @@
+{"t":"2026-12-05T19:15:57.759Z","event":"listening","url":"https://127.0.0.1:28443/v1/systemone","model":"gemini-flash-latest"}
+{"t":"2026-12-05T19:16:55.624Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":32,"textHead":"User: what is 2+2? Assistant: 4.","geminiRaw":"{\"probability\": 1.0}","probability":1}
+{"t":"2026-12-05T19:28:31.116Z","event":"error","error":"gemini 503 UNAVAILABLE"}
+{"t":"2026-12-05T19:28:57.133Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":328,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[5a8dcab4] 2026-12-05T19:21:06.839Z chat (500m","geminiRaw":"{\"probability\": 0}","probability":0}
+{"t":"2026-12-05T19:28:59.800Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":359,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[0032d632] 2026-12-05T19:21:06.840Z chat (500m","geminiRaw":"{\"probability\": 1.0}","probability":1}
+{"t":"2026-12-05T19:29:09.058Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":350,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[fb728adc] 2026-12-05T19:21:06.838Z chat (500m","geminiRaw":"{\n  \"probability\": 1.0\n}","probability":1}
