@@ -1,0 +1,3 @@
+== llmsim calls during steps 1 to 3 (the decision model; prompt and reply bodies left out)
+#2 11:26:14Z anthropic /v1/messages claude-haiku-5-5 status=200 in=99 out=8 tokens
+queued answer (nextJson): {"decision":"unsure","reason":"not_enough_evidence"}
