@@ -1,0 +1,19 @@
+$ clickhouse (127.0.0.1:28123/langwatch, own container): SELECT EventTimestamp, EventType, substring(EventPayload,1,260) FROM event_log WHERE TenantId='local-dev-project' AND AggregateId='local_instanteval_000000DSISDVE1zkSrXSWfUneu09o' ORDER BY EventTimestamp FORMAT TSV
+1796498908443	lw.obs.instant_eval.requested	{"runId":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","name":"proof-1344 booted","sql":"SELECT\\n  TraceId,\\n  Attributes[\'gen_ai.conversation.id\'] AS ThreadId,\\n  OccurredAt,\\n  eval(llm_readable_trace(TraceId, 8000), \'Is the assistant answer factually co
+1796498908836	lw.obs.instant_eval.planned	{"runId":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","total":3,"pageSize":500,"isCapped":false,"keyColumns":["ThreadId","OccurredAt"]}
+1796498949127	lw.obs.instant_eval.page_judged	{"runId":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","page":1,"rows":3,"matched":2,"matchedByQuestion":{"q1":2},"failed":0,"skipped":0,"inputTokens":607,"requests":3,"costNanoUsd":0,"routedInputTokens":0,"cursor":"e0c47da662a5a08938c7b7fa2bcafcba","curso
+1796498949375	lw.obs.instant_eval.finished	{"runId":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","outcome":"finished","errorCode":null,"inputTokens":607,"requests":3,"costNanoUsd":0,"costUsd":0.000025494,"priceUsd":0.000033142}
+
+$ clickhouse (127.0.0.1:28123/langwatch, own container): SELECT ProcessName, MessageKey, IntentType, Status, Attempts FROM process_manager_outboxes FINAL WHERE ProcessKey='local_instanteval_000000DSISDVE1zkSrXSWfUneu09o' FORMAT TSV
+Code: 47. DB::Exception: Unknown expression identifier `MessageKey` in scope SELECT ProcessName, MessageKey, IntentType, Status, Attempts FROM process_manager_outboxes FINAL WHERE ProcessKey = 'local_instanteval_000000DSISDVE1zkSrXSWfUneu09o'. (UNKNOWN_IDENTIFIER) (version 25.10.2.65 (official build))
+
+$ clickhouse (127.0.0.1:28123/langwatch, own container): SELECT RunId, Status, Total, Progress, Matched FROM instant_eval_runs FINAL WHERE TenantId='local-dev-project' AND RunId='local_instanteval_000000DSISDVE1zkSrXSWfUneu09o' FORMAT TSV
+local_instanteval_000000DSISDVE1zkSrXSWfUneu09o	FINISHED	3	3	2
+$ psql (127.0.0.1:25432/proofdb, own container): select "processName", "messageKey", "intentType", status, attempts, "createdAt", "dispatchedAt" from langwatch_db."ProcessManagerOutbox" where "processKey"='local_instanteval_000000DSISDVE1zkSrXSWfUneu09o' order by "createdAt"
+ processName |                                                     messageKey                                                      | intentType |   status   | attempts |         createdAt          |        dispatchedAt        
+-------------+---------------------------------------------------------------------------------------------------------------------+------------+------------+----------+----------------------------+----------------------------
+ instantEval | process:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o:plan:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o        | plan       | dispatched |        1 | 2026-12-05 19:28:28.471+00 | 2026-12-05 19:28:28.522+00
+ instantEval | process:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o:page:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o:1      | judgePage  | dispatched |        1 | 2026-12-05 19:28:29.089+00 | 2026-12-05 19:28:29.103+00
+ instantEval | process:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o:finish:local_instanteval_000000DSISDVE1zkSrXSWfUneu09o:done | finish     | dispatched |        1 | 2026-12-05 19:29:09.348+00 | 2026-12-05 19:29:09.363+00
+(3 rows)
+
