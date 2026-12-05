@@ -1,0 +1,37 @@
+== Steps 1 to 3 (SIGN_UP_SCREENING=watch): ids-only read after the three sign-ups
+-- SignUpAttempt + SignUpReview (no address, no name)
+   account   | screening  |  door   | decision |  by   | signals | attempt_held | card | held_now | settled 
+-------------+------------+---------+----------+-------+---------+--------------+------+----------+---------
+ S1 ordinary | AjSovlRBUO | passkey | allow    | score |         | f            | card | f        | -
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact─────────────┬─screening──┬─door────┬─decision─┬─model─┬─model_reason─┬─other_keys─┐
+1. │ sign_up_screened │ AjSovlRBUO │ passkey │ allow    │       │              │          0 │
+   └──────────────────┴────────────┴─────────┴──────────┴───────┴──────────────┴────────────┘
+
+-- SignUpAttempt + SignUpReview (no address, no name)
+  account  | screening  |  door   | decision |  by   |    signals     | attempt_held | card | held_now | settled 
+-----------+------------+---------+----------+-------+----------------+--------------+------+----------+---------
+ S2 unsure | lz3t4MyHQm | passkey | unsure   | score | random_address | t            | card | t        | -
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact─────────────┬─screening──┬─door────┬─decision─┬─model──┬─model_reason────────┬─other_keys─┐
+1. │ sign_up_screened │ lz3t4MyHQm │ passkey │ unsure   │ unsure │ not_enough_evidence │          0 │
+   └──────────────────┴────────────┴─────────┴──────────┴────────┴─────────────────────┴────────────┘
+
+-- SignUpAttempt + SignUpReview (no address, no name)
+  account  | screening  |  door   | decision |  by   |            signals             | attempt_held | card | held_now | settled 
+-----------+------------+---------+----------+-------+--------------------------------+--------------+------+----------+---------
+ S3 refuse | NEexCyVNNA | passkey | refuse   | score | random_address,numbered_suffix | f            | card | t        | -
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact─────────────┬─screening──┬─door────┬─decision─┬─model─┬─model_reason─┬─other_keys─┐
+1. │ sign_up_screened │ NEexCyVNNA │ passkey │ refuse   │       │              │          0 │
+   └──────────────────┴────────────┴─────────┴──────────┴───────┴──────────────┴────────────┘
+
+== llmsim calls during steps 1 to 3 (the decision model; prompt and reply bodies left out)
+#2 11:26:14Z anthropic /v1/messages claude-haiku-5-5 status=200 in=99 out=8 tokens
+queued answer (nextJson): {"decision":"unsure","reason":"not_enough_evidence"}
