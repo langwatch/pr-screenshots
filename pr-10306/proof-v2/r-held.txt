@@ -1,0 +1,19 @@
+== Step 4 (SIGN_UP_SCREENING=enforce): the unsure account at the held doors
+-- browser lane signed in as the unsure account; each door answered:
+API key        POST /api/trpc/apiKey.create              HTTP 403 account_under_review
+Provider key   POST /api/trpc/modelProvider.validateApiKey HTTP 403 account_under_review
+Provider save  POST /api/trpc/modelProvider.update        HTTP 403 account_under_review
+Webhook test   POST /api/trpc/automation.testFireTemplate HTTP 403 account_under_review (outboundsim received nothing)
+AI trace search  POST /api/trpc/traces.aiQuery: HTTP 403 account_under_review
+MCP approval     POST /api/mcp/authorize: HTTP 403 account_under_review
+Voice session    POST /api/voice/session: HTTP 403 account_under_review
+
+-- the attempt and review rows at that moment (ids only)
+            account            |        userId         | created  
+ S4 unsure (enforce)           | ZNpwT3F4aioJ2OpxDsqEN | 11:32:16
+-- Postgres "SignUpAttempt" (address and name left out)
+            account            |                  screeningId                  |  door   | decision | decidedBy |            signalIds             | underReview | announcement | review |    at    
+ S4 unsure (enforce)           | signupscreening_000000DSHdD9ZdqHfTo8BUSkt5Dsm | passkey | unsure   | score     | {random_address}                 | t           | card         |        | 11:32:16
+-- Postgres "SignUpReview" (ids only)
+       account       |                  screeningId                  | underReview | settled 
+ S4 unsure (enforce) | signupscreening_000000DSHdD9ZdqHfTo8BUSkt5Dsm | t           | 
