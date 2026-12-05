@@ -1,0 +1,47 @@
+== watch: after the three sign-ups  (11:26:59Z)
+-- accounts in this run (label stands in for the address)
+            account            |        userId         | created  
+-------------------------------+-----------------------+----------
+ S8 off                        | rmlGfWZm_NsGQTv6n2uWd | 11:16:45
+ S6 paying                     | havNZuydgrz23agPd_N83 | 11:18:55
+ S7 parallel                   | _tjEiqiQFXdmhyjM_e9Yc | 11:19:09
+ first try (stale local table) | ASp06a1bWMEI2Re8yBfOY | 11:22:24
+ discarded try 2 (table owner) | C5wnMYENSoKIGUz95fcik | 11:24:08
+ discarded try 2 (table owner) | eFzowpUZy_AacvpnfagdN | 11:24:24
+ discarded try 2 (table owner) | GlZmtTKkmtlcXYiDatlzz | 11:24:40
+ S1 ordinary                   | nfD_DtXIpj_QIgWgj86R5 | 11:25:57
+ S2 unsure                     | gqsdEaoIfs49XXQgC0syH | 11:26:14
+ S3 refuse                     | MgMjuSR-BNOeJ9S_QmeiT | 11:26:31
+(10 rows)
+
+-- Postgres "SignUpAttempt" (address and name left out)
+            account            |                  screeningId                  |  door   | decision | decidedBy |            signalIds             | underReview | announcement | review |    at    
+-------------------------------+-----------------------------------------------+---------+----------+-----------+----------------------------------+-------------+--------------+--------+----------
+ first try (stale local table) | signupscreening_000000DSHc9dCNDVLkiaLRZXpHKvQ | passkey | allow    | score     | {}                               | f           | card         |        | 11:22:24
+ discarded try 2 (table owner) | signupscreening_000000DSHcL8ra0ycTkUpDcywQVkG | passkey | allow    | score     | {}                               | f           | card         |        | 11:24:08
+ discarded try 2 (table owner) | signupscreening_000000DSHcMueqI7tMMwaironzJ6O | passkey | unsure   | score     | {random_address}                 | t           | card         |        | 11:24:24
+ discarded try 2 (table owner) | signupscreening_000000DSHcOgS6ZHAEzOME6efY6SY | passkey | refuse   | score     | {random_address,numbered_suffix} | f           | card         |        | 11:24:40
+ S1 ordinary                   | signupscreening_000000DSHcXCq3WYf6bAjSovlRBUO | passkey | allow    | score     | {}                               | f           | card         |        | 11:25:57
+ S2 unsure                     | signupscreening_000000DSHcZ5UlwWtANlz3t4MyHQm | passkey | unsure   | score     | {random_address}                 | t           | card         |        | 11:26:14
+ S3 refuse                     | signupscreening_000000DSHcay9UMV7EANEexCyVNNA | passkey | refuse   | score     | {random_address,numbered_suffix} | f           | card         |        | 11:26:31
+(7 rows)
+
+-- Postgres "SignUpReview" (ids only)
+   account   |                  screeningId                  | underReview | settled 
+-------------+-----------------------------------------------+-------------+---------
+ S1 ordinary | signupscreening_000000DSHcXCq3WYf6bAjSovlRBUO | f           | 
+ S2 unsure   | signupscreening_000000DSHcZ5UlwWtANlz3t4MyHQm | t           | 
+ S3 refuse   | signupscreening_000000DSHcay9UMV7EANEexCyVNNA | t           | 
+(3 rows)
+
+-- ClickHouse event_log, sign-up facts (payload keys and enums only)
+   ┌─fact─────────────┬─AggregateId───────────────────────────────────┬─door────┬─decision─┬─by────┬─model──┬─review─┬─keys─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+1. │ sign_up_screened │ signupscreening_000000DSHc9dCNDVLkiaLRZXpHKvQ │ passkey │ allow    │ score │        │ false  │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview']                             │
+2. │ sign_up_screened │ signupscreening_000000DSHcL8ra0ycTkUpDcywQVkG │ passkey │ allow    │ score │        │ false  │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview']                             │
+3. │ sign_up_screened │ signupscreening_000000DSHcMueqI7tMMwaironzJ6O │ passkey │ unsure   │ score │ unsure │ true   │ ['decidedBy','decision','door','modelAnswer','modelReason','occurredAt','screeningId','signalIds','underReview'] │
+4. │ sign_up_screened │ signupscreening_000000DSHcOgS6ZHAEzOME6efY6SY │ passkey │ refuse   │ score │        │ false  │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview']                             │
+5. │ sign_up_screened │ signupscreening_000000DSHcXCq3WYf6bAjSovlRBUO │ passkey │ allow    │ score │        │ false  │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview']                             │
+6. │ sign_up_screened │ signupscreening_000000DSHcZ5UlwWtANlz3t4MyHQm │ passkey │ unsure   │ score │ unsure │ true   │ ['decidedBy','decision','door','modelAnswer','modelReason','occurredAt','screeningId','signalIds','underReview'] │
+7. │ sign_up_screened │ signupscreening_000000DSHcay9UMV7EANEexCyVNNA │ passkey │ refuse   │ score │        │ false  │ ['decidedBy','decision','door','occurredAt','screeningId','signalIds','underReview']                             │
+   └──────────────────┴───────────────────────────────────────────────┴─────────┴──────────┴───────┴────────┴────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+(7 sign-up facts since the run started)
