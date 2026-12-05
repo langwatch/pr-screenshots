@@ -1,0 +1,57 @@
+### 2026-12-05T19:28:28Z HEAD=534dad1433bb5967394591b6e49d755a341a82b8
+### Goal 1: create a run (target=trace, one yes/no question)
+$ curl -sS -i -X POST http://127.0.0.1:7590/api/v1/instant-evals -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project' -H 'Content-Type: application/json' -d '{"name":"proof-1344 booted","target":"traces","start":"2026-12-04T00:00:00Z","questions":[{"instructions":"Is the assistant answer factually correct?"}]}'
+HTTP/1.1 202 Accepted
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 862
+
+{"id":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","name":"proof-1344 booted","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-04 00:00:00.000","end_at":"2026-12-05 19:28:28.322"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"queued","total":null,"progress":0,"matched":null,"matchedByQuestion":{},"failed":0,"skipped":0,"tokens":0,"priceUsd":0,"error":null,"createdAt":"2026-12-05T19:28:28.424Z","updatedAt":"2026-12-05T19:28:28.424Z","startedAt":null,"finishedAt":null}
+### run id = local_instanteval_000000DSISDVE1zkSrXSWfUneu09o
+### Poll GET /api/v1/instant-evals/local_instanteval_000000DSISDVE1zkSrXSWfUneu09o until terminal (status transitions only)
+[19:28:28] {"status":"queued","found":null,"judged":null,"matched":null,"error":null}
+[19:28:30] {"status":"running","found":null,"judged":null,"matched":null,"error":null}
+[19:29:11] {"status":"finished","found":null,"judged":null,"matched":2,"error":null}
+### Goal 2a: GET known id
+$ curl -sS -i -X GET http://127.0.0.1:7590/api/v1/instant-evals/local_instanteval_000000DSISDVE1zkSrXSWfUneu09o -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 920
+
+{"id":"local_instanteval_000000DSISDVE1zkSrXSWfUneu09o","name":"proof-1344 booted","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-04 00:00:00.000","end_at":"2026-12-05 19:28:28.322"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"finished","total":3,"progress":3,"matched":2,"matchedByQuestion":{"q1":2},"failed":0,"skipped":0,"tokens":607,"priceUsd":0.000033142,"error":null,"createdAt":"2026-12-05T19:28:28.424Z","updatedAt":"2026-12-05T19:29:09.372Z","startedAt":"2026-12-05T19:28:28.833Z","finishedAt":"2026-12-05T19:29:09.372Z"}
+
+### Goal 2b: GET unknown id
+$ curl -sS -i -X GET http://127.0.0.1:7590/api/v1/instant-evals/instant_eval_doesnotexist0000000000 -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 404 Not Found
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 352
+
+{"type":"not_found","code":"instant_eval_not_found","message":"That Instant Eval run does not exist.","retryable":false,"meta":{"runId":"instant_eval_doesnotexist0000000000"},"trace_id":"9cd1a8556b5d2813eb4e3439f50b42ea","span_id":"48130e46fe4a20a6","trace":{"traceId":"9cd1a8556b5d2813eb4e3439f50b42ea","spanId":"48130e46fe4a20a6"},"fault":"customer"}
+
+### results of the run
+$ curl -sS -i -X GET http://127.0.0.1:7590/api/v1/instant-evals/local_instanteval_000000DSISDVE1zkSrXSWfUneu09o/results -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 781
+
+{"judgments":[{"traceId":"159ad2ca63a7cbb0e4936f44464d1b99","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":true,"score":null,"label":null,"probability":1,"probabilities":null,"error":null,"occurredAt":"2026-12-05 19:21:06.838"},{"traceId":"381f8feffd9e75f2fd9df3e61bfb3c8f","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":false,"score":null,"label":null,"probability":0,"probabilities":null,"error":null,"occurredAt":"2026-12-05 19:21:06.839"},{"traceId":"e0c47da662a5a08938c7b7fa2bcafcba","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":true,"score":null,"label":null,"probability":1,"probabilities":null,"error":null,"occurredAt":"2026-12-05 19:21:06.840"}]}
+
