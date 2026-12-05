@@ -1,0 +1,31 @@
+== Steps 6 and 7 (enforce): accounts made before screening, at their first gated door
+-- S6: a member of an organisation with an ACTIVE paid subscription creates an API key: HTTP 200
+-- S7: two parallel first requests from a free account:
+two parallel first requests, started together at 2026-12-05T11:40:49.819Z
+request 1: HTTP 403 account_under_review (47 ms)
+request 2: HTTP 403 account_under_review (47 ms)
+
+-- SignUpAttempt + SignUpReview (no address, no name)
+          account          | screening  |   door   | decision |    by     |     signals      | attempt_held | card | held_now | settled 
+---------------------------+------------+----------+----------+-----------+------------------+--------------+------+----------+---------
+ S6 paying member (seeded) | s8nISHrhlD | existing | refuse   | hard_rule | throwaway_domain | f            | -    | f        | -
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact─────────────┬─screening──┬─door─────┬─decision─┬─model─┬─model_reason─┬─other_keys─┐
+1. │ sign_up_screened │ s8nISHrhlD │ existing │ refuse   │       │              │          0 │
+   └──────────────────┴────────────┴──────────┴──────────┴───────┴──────────────┴────────────┘
+
+-- SignUpAttempt + SignUpReview (no address, no name)
+       account        | screening  |   door   | decision |    by     |     signals      | attempt_held | card | held_now | settled 
+----------------------+------------+----------+----------+-----------+------------------+--------------+------+----------+---------
+ S7 parallel (seeded) | cBhwpH0ztA | existing | refuse   | hard_rule | throwaway_domain | t            | card | t        | -
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact─────────────┬─screening──┬─door─────┬─decision─┬─model─┬─model_reason─┬─other_keys─┐
+1. │ sign_up_screened │ cBhwpH0ztA │ existing │ refuse   │       │              │          0 │
+   └──────────────────┴────────────┴──────────┴──────────┴───────┴──────────────┴────────────┘
+
+-- #new-signups screening cards since step 6 began: 1
+   11:41:04Z #E01E5A 🚨 Existing account under review · Screening: signupscreening_000000DSHe7vrUptKqocBhwpH0ztA
