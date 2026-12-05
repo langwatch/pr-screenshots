@@ -1,0 +1,20 @@
+== Step 5: after Accept in Ops, the same account at the same doors
+API key        POST /api/trpc/apiKey.create              HTTP 200 (key created, shown masked)
+Provider key   POST /api/trpc/modelProvider.validateApiKey HTTP 200
+Provider save  POST /api/trpc/modelProvider.update        HTTP 200 (Model Provider Updated)
+Webhook test   POST /api/trpc/automation.testFireTemplate HTTP 400 test_fire_unavailable: past the hold; the cloud URL guard refuses a local address
+AI trace search  POST /api/trpc/traces.aiQuery: HTTP 200 
+MCP approval     POST /api/mcp/authorize: HTTP 400 Unknown or unregistered client_id
+Voice session    POST /api/voice/session: HTTP 400 voice_key_missing
+
+-- SignUpAttempt + SignUpReview (no address, no name)
+       account       | screening  |  door   | decision |  by   |    signals     | attempt_held | card | held_now | settled  
+---------------------+------------+---------+----------+-------+----------------+--------------+------+----------+----------
+ S4 unsure (enforce) | 8BUSkt5Dsm | passkey | unsure   | score | random_address | f            | card | f        | 11:38:39
+(1 row)
+
+-- ClickHouse event_log facts for those screenings (enums; payload keys checked against the ids-and-enums list)
+   ┌─fact───────────────────────┬─screening──┬─door────┬─decision─┬─model──┬─model_reason────────┬─other_keys─┐
+1. │ sign_up_screened           │ 8BUSkt5Dsm │ passkey │ unsure   │ refuse │ not_enough_evidence │          0 │
+2. │ sign_up_screening_accepted │ 8BUSkt5Dsm │         │          │        │                     │          0 │
+   └────────────────────────────┴────────────┴─────────┴──────────┴────────┴─────────────────────┴────────────┘
