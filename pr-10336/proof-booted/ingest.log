@@ -1,0 +1,47 @@
+$ curl -sS -i -X POST http://127.0.0.1:7590/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace 159ad2ca63a7cbb0e4936f44464d1b99: input="What is the capital of France?" output="The capital of France is Paris.">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-35987134c2e70b0e61159b2c21ae3f04-dfaaa89670607f03-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+
+$ curl -sS -i -X POST http://127.0.0.1:7590/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace 381f8feffd9e75f2fd9df3e61bfb3c8f: input="What is 12 times 12?" output="12 times 12 is 150.">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-fda9fc465485b2656c6a858a79831482-452def479b98ad44-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+
+$ curl -sS -i -X POST http://127.0.0.1:7590/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace e0c47da662a5a08938c7b7fa2bcafcba: input="Translate "thank you" to Spanish." output=""Thank you" in Spanish is "gracias".">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-6fbfb0276ad22e111e9624376e76bec2-71f6face0df18629-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
