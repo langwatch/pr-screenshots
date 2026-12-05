@@ -1,0 +1,3 @@
+AI trace search  POST /api/trpc/traces.aiQuery: HTTP 403 account_under_review
+MCP approval     POST /api/mcp/authorize: HTTP 403 account_under_review
+Voice session    POST /api/voice/session: HTTP 403 account_under_review
