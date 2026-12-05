@@ -1,0 +1,8 @@
+== Step 8 (SIGN_UP_SCREENING=off): a new sign-up, then an API key
+accounts in this run:        before 13  after 14   (+1: the new account)
+SignUpAttempt rows:          before 10  after 10
+SignUpReview rows:           before 6  after 6
+sign-up facts in event_log:  before (11 sign-up facts since the run started)
+                             after  (11 sign-up facts since the run started)
+-- #new-signups screening cards since step 8 began: 0
+API key: POST /api/trpc/apiKey.create HTTP 200
