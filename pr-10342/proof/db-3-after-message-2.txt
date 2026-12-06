@@ -1,0 +1,31 @@
+## step 3: after message 2 (reply arrived, key2)  (captured 2026-12-06T02:52:29Z, database pr1363_final9, commit f4dbc85d03eee1405c8a7013d924e429ccaee1c8)
+ current_database 
+------------------
+ pr1363_final9
+(1 row)
+
+      name       |    sha256_16     |        updatedAt        
+-----------------+------------------+-------------------------
+ langy_vk_secret | secret-B | 2026-12-06 02:51:06.518
+(1 row)
+
+            id             | purpose | status  |        createdAt        |        revokedAt        
+---------------------------+---------+---------+-------------------------+-------------------------
+ vk_12O8sXuj5qEaIx1PoLWbxg | LANGY   | REVOKED | 2026-12-06 02:46:49.802 | 2026-12-06 02:51:06.565
+ vk_yIeRIgzIr0PVmNOGh3wH_Q | LANGY   | ACTIVE  | 2026-12-06 02:51:06.479 | 
+(2 rows)
+
+     projectId     |       apiKeyId        | token_sha256_16  |        createdAt        
+-------------------+-----------------------+------------------+-------------------------
+ local-dev-project | nCQ2kPVDodEIYV8xxeCJf | token-B | 2026-12-06 02:46:52.166
+(1 row)
+
+          id           |         name         | isSystemManaged |        createdAt        |        revokedAt        | revocationCause 
+-----------------------+----------------------+-----------------+-------------------------+-------------------------+-----------------
+ 3yyFGMn8lOgmtYx9GZ_Pv | Langy session        | t               | 2026-12-06 02:46:50.035 |                         | 
+ 1XV5gHJMYalEGWZ50_K7b | Gateway trace export | t               | 2026-12-06 02:46:51.635 | 2026-12-06 02:52:02.741 | user
+ 6raahq62yJzy6gDRuJkCE | Langy session        | t               | 2026-12-06 02:51:06.725 |                         | 
+ D3W3q6OM-HSOZoU8EqJJP | Langy session        | t               | 2026-12-06 02:51:50.407 |                         | 
+ nCQ2kPVDodEIYV8xxeCJf | Gateway trace export | t               | 2026-12-06 02:52:02.208 |                         | 
+(5 rows)
+
