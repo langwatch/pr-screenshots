@@ -1,0 +1,11 @@
+Stack: local haven stack, SIGN_UP_SCREENING=enforce, decision model off (the score's bands decide), synthetic addresses.
+Columns: address | door | verdict | decided by | accounts written | account under review
+
+Before (origin/main 3c52f86ad6):
+bkqzxvt6631@gmail.com | email  | refuse | score | 1 | true
+zqxkvbt7714@gmail.com | social | refuse | score | 1 | true
+
+After (feat/enforce-sign-up-refusal 7f066e19cb):
+vkqzxbt5529@gmail.com | email  | refuse | score | 0 | -
+qzxkvbt8812@gmail.com | social | refuse | score | 0 | -
+xkqzvbtw@gmail.com    | email  | unsure | score | 1 | true
