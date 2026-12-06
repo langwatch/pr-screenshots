@@ -1,0 +1,70 @@
+# AFTER — direct to the API origin (http://127.0.0.1:34717), LANGWATCH_CONNECT_PUBLIC_URL=http://connect.localhost
+# 2026-12-06T11:07:19Z, code: fix/connect-host-only-serves-v1 (this branch, with the fix)
+
+## 1. Dot segments on the connect host
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/v1/../api/auth/sign-up/confirm-address' -H content-type: application/json -d {}
+HTTP 400  content-length=0
+
+
+## 2. An app route on the connect host
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/api/auth/session' 
+HTTP 404  content-length=0
+
+
+## 3. Encoded dot segments on the connect host
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/v1/%2e%2e/api/auth/session' 
+HTTP 400  content-length=0
+
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/api/connect/v1/..%2f..%2fauth/session' 
+HTTP 400  content-length=0
+
+
+## 4. A real connect route (the edge maps connect /v1/* to /api/connect/v1/*)
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
+HTTP 401  content-length=305
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"54f12529634fa5d54a1fa6fbba5fe326","span_id":"1d1b46b5dd15dc90","trace":{"traceId":"54f12529634fa5d54
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/stats' -H content-type: application/json -d {}
+HTTP 422  content-length=1076
+{"type":"unprocessable_entity","code":"validation_error","message":"The request body didn't match the expected shape.","retryable":false,"meta":{"target":"json","fields":["event","instance_id"],"reasons":[{"code":"schema_failure","message":
+
+## 5. The app host is unaffected
+
+$ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/api/auth/session' 
+HTTP 200  content-length=4
+null
+
+$ curl --path-as-is -X POST -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
+HTTP 401  content-length=305
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"541640f814d391e63ad806f44cd4a6c5","span_id":"9bf2adffb3e4f53e","trace":{"traceId":"541640f814d391e63
+
+## 6. Dot segments on the app host
+
+$ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/v1/../api/auth/session' 
+HTTP 400  content-length=0
+
+
+## 7. Probes and the app page
+
+$ curl -H 'Host: connect.localhost' '/api/health'
+HTTP 204  content-type=  content-length=0
+
+$ curl -H 'Host: connect.localhost' '/'
+HTTP 404  content-type=  content-length=0
+
+$ curl -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/'
+HTTP 200  content-type=text/html  content-length=87261
+
+## 8. The API's log lines for the refusals (pid, hostname and user agent dropped)
+{"level": "warn", "time": "2026-12-06T11:07:19.638Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "POST", "host": "connect.localhost", "path": "/v1/../api/auth/sign-up/confirm-address", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T11:07:19.651Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
+{"level": "warn", "time": "2026-12-06T11:07:19.662Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%2e%2e/api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T11:07:19.673Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/api/connect/v1/..%2f..%2fauth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T11:07:19.793Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "app.fix-connect-host-only-serves-v1.langwatch.localhost", "path": "/v1/../api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T11:07:26.712Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/", "msg": "request target refused: outside_connect_routes"}
+{"level": "warn", "time": "2026-12-06T11:07:37.161Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
