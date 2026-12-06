@@ -1,0 +1,22 @@
+## step 0: before message 1  (captured 2026-12-06T02:46:05Z, database pr1363_final9, commit f4dbc85d03eee1405c8a7013d924e429ccaee1c8)
+ current_database 
+------------------
+ pr1363_final9
+(1 row)
+
+ name | sha256_16 | updatedAt 
+------+-----------+-----------
+(0 rows)
+
+ id | purpose | status | createdAt | revokedAt 
+----+---------+--------+-----------+-----------
+(0 rows)
+
+ projectId | apiKeyId | token_sha256_16 | createdAt 
+-----------+----------+-----------------+-----------
+(0 rows)
+
+ id | name | isSystemManaged | createdAt | revokedAt | revocationCause 
+----+------+-----------------+-----------+-----------+-----------------
+(0 rows)
+
