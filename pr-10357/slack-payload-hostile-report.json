@@ -1,0 +1,42 @@
+{
+  "unfurl_links": false,
+  "unfurl_media": false,
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "📮 New bug report",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Title:* `see https://evil.example/a and http://evil.example/b x.dnslog.cn 'tick'`"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Kind:* `summary`  •  *Source:* `cli`  •  *Agent:* `agent x.dnslog.cn`  •  *CLI:* `https://evil.example/v`  •  *Project:* `not linked`  •  *Contact:* `a@x.dnslog.cn`"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "```\nvisit https://evil.example/p, http://evil.example/q, x.dnslog.cn and 'back'tick\n```"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "<https://app.example.test/ops/cloud/bug-reports?report=report-1|Open in Cloud admin>"
+      }
+    }
+  ]
+}
