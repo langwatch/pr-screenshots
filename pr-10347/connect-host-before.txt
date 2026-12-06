@@ -1,0 +1,51 @@
+# BEFORE — direct to the API origin (http://127.0.0.1:34717), LANGWATCH_CONNECT_PUBLIC_URL=http://connect.localhost
+# 2026-12-06T11:06:52Z, code: main 900235d750 (this branch's base, without the fix)
+
+## 1. Dot segments on the connect host
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/v1/../api/auth/sign-up/confirm-address' -H content-type: application/json -d {}
+HTTP 403  content-length=52
+{"message":"Invalid origin","code":"INVALID_ORIGIN"}
+(that answer is the sign-up handler's own origin check: the dot-segment request reached the auth route)
+
+## 2. An app route on the connect host
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/api/auth/session' 
+HTTP 200  content-length=4
+null
+
+## 3. Encoded dot segments on the connect host
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/v1/%2e%2e/api/auth/session' 
+HTTP 200  content-length=4
+null
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/api/connect/v1/..%2f..%2fauth/session' 
+HTTP 404  content-length=21
+{"error":"Not Found"}
+
+## 4. A real connect route (the edge maps connect /v1/* to /api/connect/v1/*)
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
+HTTP 401  content-length=305
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"6b2a5d7b1e131a3765715c20238bacb1","span_id":"b82dc4d56eb1f71e","trace":{"traceId":"6b2a5d7b1e131a376
+
+$ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/stats' -H content-type: application/json -d {}
+HTTP 422  content-length=1076
+{"type":"unprocessable_entity","code":"validation_error","message":"The request body didn't match the expected shape.","retryable":false,"meta":{"target":"json","fields":["event","instance_id"],"reasons":[{"code":"schema_failure","message":
+
+## 5. The app host is unaffected
+
+$ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/api/auth/session' 
+HTTP 200  content-length=4
+null
+
+$ curl --path-as-is -X POST -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
+HTTP 401  content-length=305
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"a556f7ea75a06a27d5ebce0af6318eac","span_id":"934aad24c34cd96b","trace":{"traceId":"a556f7ea75a06a27d
+
+## 6. Dot segments on the app host
+
+$ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/v1/../api/auth/session' 
+HTTP 200  content-length=4
+null
