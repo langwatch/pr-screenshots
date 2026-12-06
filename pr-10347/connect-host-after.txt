@@ -1,5 +1,5 @@
-# AFTER — direct to the API origin (http://127.0.0.1:34717), LANGWATCH_CONNECT_PUBLIC_URL=http://connect.localhost
-# 2026-12-06T11:07:19Z, code: fix/connect-host-only-serves-v1 (this branch, with the fix)
+# AFTER — direct to the API origin (http://127.0.0.1:35813), LANGWATCH_CONNECT_PUBLIC_URL=http://connect.localhost
+# 2026-12-06T12:46:49Z, code: fix/connect-host-only-serves-v1 at 7dfc6a4342 (this branch, with the fix)
 
 ## 1. Dot segments on the connect host
 
@@ -27,7 +27,7 @@ HTTP 400  content-length=0
 
 $ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
 HTTP 401  content-length=305
-{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"54f12529634fa5d54a1fa6fbba5fe326","span_id":"1d1b46b5dd15dc90","trace":{"traceId":"54f12529634fa5d54
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"53640f592172c4352e0502b846256199","span_id":"972055a868921a6d","trace":{"traceId":"53640f592172c4352
 
 $ curl --path-as-is -X POST -H 'Host: connect.localhost' '/api/connect/v1/stats' -H content-type: application/json -d {}
 HTTP 422  content-length=1076
@@ -41,7 +41,7 @@ null
 
 $ curl --path-as-is -X POST -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/api/connect/v1/license/sync' -H content-type: application/json -d {}
 HTTP 401  content-length=305
-{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"541640f814d391e63ad806f44cd4a6c5","span_id":"9bf2adffb3e4f53e","trace":{"traceId":"541640f814d391e63
+{"type":"unauthenticated","code":"connect_license_token_malformed","message":"The license token is malformed","retryable":false,"trace_id":"5464785c07a26977423bce23e49a1f42","span_id":"923f83c2e82238e6","trace":{"traceId":"5464785c07a269774
 
 ## 6. Dot segments on the app host
 
@@ -49,22 +49,42 @@ $ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwat
 HTTP 400  content-length=0
 
 
-## 7. Probes and the app page
+## 7. Spellings the review raised
 
-$ curl -H 'Host: connect.localhost' '/api/health'
-HTTP 204  content-type=  content-length=0
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/v1/%25%32%65%25%32%65/api/auth/session' 
+HTTP 400  content-length=0
 
-$ curl -H 'Host: connect.localhost' '/'
-HTTP 404  content-type=  content-length=0
 
-$ curl -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/'
-HTTP 200  content-type=text/html  content-length=87261
+$ curl --request-target 'http://%63onnect.localhost/api/auth/session' -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost'
+HTTP 404  content-length=0
+
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/healthz' 
+HTTP 200  content-length=2
+ok
+
+$ curl --path-as-is -X GET -H 'Host: connect.localhost' '/api/health' 
+HTTP 204  content-length=0
+
+
+$ curl --path-as-is -X GET -H 'Host: app.fix-connect-host-only-serves-v1.langwatch.localhost' '/' 
+HTTP 200  content-length=87261
+<!doctype html>
+<!-- data-crisp-suppressed keeps the Crisp support bubble hidden from the
+     first paint; the bubble policy (@langwatch/workflow-browser,
+     src/behavior/crisp-bubble-policy.ts) lifts it only while the chat is
+     delib
 
 ## 8. The API's log lines for the refusals (pid, hostname and user agent dropped)
-{"level": "warn", "time": "2026-12-06T11:07:19.638Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "POST", "host": "connect.localhost", "path": "/v1/../api/auth/sign-up/confirm-address", "msg": "request target refused: dot_segment"}
-{"level": "warn", "time": "2026-12-06T11:07:19.651Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
-{"level": "warn", "time": "2026-12-06T11:07:19.662Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%2e%2e/api/auth/session", "msg": "request target refused: dot_segment"}
-{"level": "warn", "time": "2026-12-06T11:07:19.673Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/api/connect/v1/..%2f..%2fauth/session", "msg": "request target refused: dot_segment"}
-{"level": "warn", "time": "2026-12-06T11:07:19.793Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "app.fix-connect-host-only-serves-v1.langwatch.localhost", "path": "/v1/../api/auth/session", "msg": "request target refused: dot_segment"}
-{"level": "warn", "time": "2026-12-06T11:07:26.712Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/", "msg": "request target refused: outside_connect_routes"}
-{"level": "warn", "time": "2026-12-06T11:07:37.161Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
+{"level": "warn", "time": "2026-12-06T12:46:41.458Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
+{"level": "warn", "time": "2026-12-06T12:46:41.471Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%2e%2e/api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:41.484Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/api/connect/v1/..%2f..%2fauth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:41.567Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "app.fix-connect-host-only-serves-v1.langwatch.localhost", "path": "/v1/../api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:41.579Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%25%32%65%25%32%65/api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.398Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "POST", "host": "connect.localhost", "path": "/v1/../api/auth/sign-up/confirm-address", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.412Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "connect.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
+{"level": "warn", "time": "2026-12-06T12:46:49.430Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%2e%2e/api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.445Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/api/connect/v1/..%2f..%2fauth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.533Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "app.fix-connect-host-only-serves-v1.langwatch.localhost", "path": "/v1/../api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.547Z", "name": "langwatch:request-target-scope", "code": "dot_segment", "status": 400, "method": "GET", "host": "connect.localhost", "path": "/v1/%25%32%65%25%32%65/api/auth/session", "msg": "request target refused: dot_segment"}
+{"level": "warn", "time": "2026-12-06T12:46:49.561Z", "name": "langwatch:request-target-scope", "code": "outside_connect_routes", "status": 404, "method": "GET", "host": "app.fix-connect-host-only-serves-v1.langwatch.localhost", "path": "/api/auth/session", "msg": "request target refused: outside_connect_routes"}
