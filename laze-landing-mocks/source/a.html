@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laze, direction A: Stop being a meat-proxy</title>
+<link rel="stylesheet" href="base.css"><script src="player.js"></script>
+<style>
+.hero{padding:56px 0 0;overflow:hidden;position:relative}
+.hero h1{font-size:76px;line-height:.98;text-align:center;max-width:980px;margin:0 auto;text-wrap:balance}
+.hero h1 .soft{color:var(--violet-200)}
+.hero .lede{text-align:center;font-size:19px;color:rgb(255 255 255/.85);max-width:640px;margin:20px auto 0;line-height:1.45}
+.hero .cta{display:flex;gap:14px;justify-content:center;margin-top:28px}
+.stage{position:relative;max-width:1060px;margin:56px auto 0;padding:0 32px}
+.stage .frame{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;border-radius:20px 20px 0 0;padding-bottom:0}
+.stage .win{border-radius:13px 13px 0 0;height:430px;display:flex;flex-direction:column}
+.stage .term{border-radius:13px 13px 0 0;height:430px}
+.stage .msgs{flex:1}
+.status{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px}
+.peek{position:absolute;right:-120px;top:-60px;width:170px;z-index:2;pointer-events:none}
+.lid{position:absolute;inset:0;pointer-events:none}
+/* story */
+.story{padding:120px 0 60px}
+.story .grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.steps{display:flex;flex-direction:column}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.step.on{opacity:1}
+.step h2{font-size:44px;line-height:1.02;margin-bottom:14px;text-wrap:balance}
+.step p{font-size:18px;line-height:1.5;color:var(--muted);max-width:420px}
+.step .n{width:34px;height:4px;border-radius:4px;background:var(--line);margin-bottom:22px;overflow:hidden}
+.step.on .n::after{content:"";display:block;height:100%;background:var(--violet-600);animation:grow 4s linear both}
+@keyframes grow{from{width:0}to{width:100%}}
+.sticky{position:sticky;top:110px;height:600px}
+.scene{position:absolute;inset:0;border-radius:28px;overflow:hidden;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene .panel{position:absolute;inset:0;padding:30px;background-color:var(--hero-mid);background-image:radial-gradient(60% 50% at 70% 100%,rgb(180 156 255/.55),transparent 75%),linear-gradient(160deg,var(--hero-from),var(--hero-mid) 55%,var(--hero-to));}
+.scene .win{height:100%;display:flex;flex-direction:column}
+.scene .msgs{flex:1}
+.phone{position:absolute;right:26px;bottom:-30px;width:280px;height:470px;border-radius:44px;background:#0e0d12;padding:12px;box-shadow:0 40px 80px -20px rgb(0 0 0/.6);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.phone.up{transform:none}
+.phone .scr{height:100%;border-radius:34px;background:linear-gradient(180deg,#2b1660,#6a46d8);padding:44px 14px;display:flex;flex-direction:column;align-items:center}
+.phone .clock{color:#fff;font-size:44px;font-weight:300;margin-bottom:22px}
+.phone .approve{width:100%;transform:scale(.9);transform-origin:top}
+.grant{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.grant.up{opacity:1;transform:translate(-50%,-50%)}
+.comp{background:#151419;border-radius:20px;color:#ecebf2;padding:22px;height:100%;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.comp .head{display:flex;align-items:center;gap:12px}
+.comp .head b{font-size:16px}
+.comp .st{margin-left:auto}
+.comp .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.comp .row{background:#1f1e25;border-radius:12px;padding:12px;font-size:13px;display:flex;align-items:center;gap:10px;transition:opacity .5s,transform .5s}
+.comp .row .k{color:#8f8aa0;font-size:11.5px}
+.comp .sleepy{position:absolute;right:16px;bottom:-6px;width:230px;transition:opacity .6s,transform .6s}
+.zz{position:absolute;right:120px;bottom:160px;color:var(--violet-300);font-weight:700;font-size:20px;animation:zz 2s infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}50%{opacity:1}100%{opacity:0;transform:translate(16px,-30px)}}
+.bars{display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:8px}
+.bars div{flex:1;background:var(--violet-300);border-radius:6px 6px 0 0;transform-origin:bottom;animation:growy .8s cubic-bezier(.2,.8,.2,1) both}
+.bars div.hi{background:var(--violet-600)}
+@keyframes growy{from{transform:scaleY(0)}}
+.maker{background:#fff;border-radius:20px;height:100%;padding:26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.field{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;min-height:46px}
+.conn{display:flex;gap:10px;flex-wrap:wrap}
+.conn .chip{padding:8px 12px;font-size:13px;opacity:.35;transition:all .4s}
+.conn .chip.on{opacity:1;background:var(--violet-100);color:var(--violet-700)}
+.cursor{position:absolute;width:22px;height:22px;transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1);z-index:5}
+.appw{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;height:100%}
+.app{background:#fff;border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.app h4{font-family:Fraunces;font-size:20px;font-weight:600}
+.pr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.pr .faces{margin-left:auto;display:flex}
+.pr .faces .av{width:22px;height:22px;font-size:10px;border-radius:50%;margin-left:-6px;border:2px solid #fff;animation:pop .4s both}
+.vault{height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.vrow{display:flex;align-items:center;gap:14px}
+.vbox{background:#151419;color:#e8e6ef;border-radius:14px;padding:14px 16px;font-family:GeistMono;font-size:12.5px;flex:1;line-height:1.6}
+.lock{width:84px;height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 20px 40px -18px rgb(0 0 0/.5)}
+.packet{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 18px var(--orange)}
+.swap{background:var(--orange);color:#1d1626;border-radius:5px;padding:0 4px;transition:all .4s}
+.closing{padding:110px 0;text-align:center;position:relative;overflow:hidden}
+.closing h2{font-size:64px;line-height:1;max-width:760px;margin:0 auto 26px}
+.closing img{width:200px;display:block;margin:30px auto 0}
+footer{padding:40px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:900px){
+ .hero h1,.hero .lede{padding:0 16px}
+ .hero{padding-top:36px}.hero h1{font-size:44px}.hero .lede{font-size:16.5px}
+ .hero .cta{flex-direction:column;align-items:center}
+ .stage{padding:0 12px;margin-top:40px}.stage .frame{grid-template-columns:1fr}.stage .win{height:330px;border-radius:13px}.stage .term{height:200px;border-radius:13px 13px 0 0}
+ .peek{width:96px;right:-58px;top:-70px}
+ .story{padding:64px 0 20px}.story .grid{grid-template-columns:1fr;gap:0}
+ .sticky{display:none}.step{min-height:auto;opacity:1;padding:34px 0}
+ .step h2{font-size:32px}.step p{font-size:16px}
+ .step .scene{position:relative;inset:auto;height:480px;margin-top:22px;opacity:1;transform:none}
+ .phone{width:220px;height:380px;right:12px}.phone .clock{font-size:34px}
+ .comp .rows{grid-template-columns:1fr}.comp .sleepy{width:150px}
+ .appw{grid-template-columns:1fr}.appw .win{display:none}
+ .closing h2{font-size:40px}
+ .hero h1{font-size:40px}
+ .s0g{grid-template-columns:1fr!important}.s0g .term{display:none}
+ .step .scene{height:520px}
+}
+</style></head><body>
+<div class="bg-hero">
+<nav class="nav"><div class="in"><a class="logo"><img src="assets/mark.svg">laze</a><div class="links"><span>Your agent</span><span>Teams</span><span>Slack</span><span>Access</span><span>Apps</span><span>Pricing</span><span>Enterprise</span><span>Docs</span></div><div class="right"><span>Sign in</span><a class="pill">Start for free</a></div></div></nav>
+<section class="hero">
+ <h1 class="cond">Stop being a meat‑proxy, <span class="soft">let your colleagues talk directly to your agent</span></h1>
+ <p class="lede">Connect the Claude Code already on your laptop to a team channel. Colleagues ask it, and you approve what it touches.</p>
+ <div class="cta"><a class="pill">Connect your agent</a><a class="pill quiet">Start for free</a></div>
+ <div class="stage"><img class="peek" src="assets/sloth-plush-side-hold.webp">
+  <div class="frame">
+   <div class="win" id="hchan"><div class="bar"><span class="hash">#</span>product<span class="status"><span class="dot" style="color:#e0a23a"></span>Ivo is in a meeting</span></div><div class="msgs" id="hmsgs"></div><div class="composer" id="hcomp">Message #product</div></div>
+   <div class="term" id="hterm"><div class="bar"><div class="dots"><i></i><i></i><i></i></div>Ivo's MacBook · claude</div><pre id="hpre"></pre></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<section class="story"><div class="wrap grid">
+ <div class="steps" id="steps">
+  <div class="step" data-s="0"><div class="n"></div><h2 class="cond">Your Claude Code joins the channel as it is</h2><p>Connect the agent on your laptop with its own skills and setup, and colleagues mention it like anyone else.</p></div>
+  <div class="step" data-s="1"><div class="n"></div><h2 class="cond">Your agent reads your email and still talks to the team</h2><p>When a colleague's ask needs your inbox, you get a card on your phone and decide.</p></div>
+  <div class="step" data-s="2"><div class="n"></div><h2 class="cond">Lend your YouTube for an afternoon</h2><p>Give a colleague your YouTube until six, and the access ends by itself.</p></div>
+  <div class="step" data-s="3"><div class="n"></div><h2 class="cond">The analytics agent answers the whole team</h2><p>Shared agents hold team access, so anyone can ask for the numbers without a login of their own.</p></div>
+  <div class="step" data-s="4"><div class="n"></div><h2 class="cond">Laptop shut? It still works</h2><p>Every agent gets a Linux computer that keeps its installs, sleeps when idle and wakes on the next message.</p></div>
+  <div class="step" data-s="5"><div class="n"></div><h2 class="cond">Anyone on the team makes an agent in one click</h2><p>Mara, in marketing, runs the LinkedIn ads with her own agent and shares it with her team.</p></div>
+  <div class="step" data-s="6"><div class="n"></div><h2 class="cond">Your team builds its own apps inside the chat</h2><p>The deploy review app sits next to the conversation, and everyone changes it with their agents.</p></div>
+  <div class="step" data-s="7"><div class="n"></div><h2 class="cond">Agents use your keys without ever seeing them</h2><p>The vault adds the real key on the way out, and only for the sites you approved.</p></div>
+ </div>
+ <div class="sticky" id="stage"></div>
+</div></section>
+
+<section class="closing bg-hero"><div class="wrap">
+ <h2 class="cond">Delegate directly to your colleague's Claude</h2>
+ <a class="pill">Start for free</a>
+ <img src="assets/sloth-plush-looking-up.webp">
+</div></section>
+<footer>Reasoning Engine B.V. · Amsterdam</footer>
+
+<script>
+// ---------- hero loop ----------
+const hm = document.getElementById('hmsgs'), hp = document.getElementById('hpre'), hc = document.getElementById('hcomp');
+const tl = (html) => { hp.insertAdjacentHTML('beforeend', html + '\n'); };
+async function hero(){
+ for(;;){
+  hm.innerHTML=''; hp.innerHTML='<span class="d">~/acme-web</span> <span class="p">claude</span>\n<span class="g">●</span> Connected to Laze as <b>Ivo\'s Claude Code</b>\n';
+  hm.append(msg('tom','Tom','Demo with Northwind moved to Thursday 🎉',{t:'10:02'}));
+  await sleep(900);
+  hc.style.color='var(--fg)'; await typeInto(hc,"@Ivo's Claude Code the checkout button does nothing on Safari, can you look?",22);
+  await sleep(350); hc.textContent='Message #product'; hc.style.color='';
+  hm.append(msg('ana','Ana','<span class="mention">@Ivo\'s Claude Code</span> the checkout button does nothing on Safari, can you look?',{t:'10:04'}));
+  await sleep(700);
+  tl('\n<span class="o">→ Ana in #product</span>'); await sleep(500);
+  tl('<span class="d">Read</span> src/checkout/PayButton.tsx'); await sleep(600);
+  tl('<span class="d">Found</span> onClick bound to pointerdown, Safari drops it'); await sleep(700);
+  tl('<span class="d">Edit</span> PayButton.tsx  <span class="g">+3</span> <span class="o">-1</span>'); await sleep(600);
+  tl('<span class="d">Run</span> pnpm test checkout  <span class="g">42 passed</span>'); await sleep(700);
+  tl('<span class="d">Open</span> pull request <span class="p">#1182</span>');
+  const ty = typingMsg('cc'); hm.append(ty); await sleep(1300); ty.remove();
+  hm.append(msg('cc',"Ivo's Claude Code","Found it: the button listened to pointerdown, which Safari drops. The fix is in <b>#1182</b> and the checkout tests pass.<div style='margin-top:6px'><span class='chip ok'><span class='dot'></span>#1182 ready for review</span></div>",{agent:true,t:'10:06'}));
+  await sleep(1400);
+  hm.append(msg('ana','Ana','Perfect, thank you! 🙏',{t:'10:06'}));
+  await sleep(4200);
+ }
+}
+whenSeen(document.getElementById('hchan'), hero, .1);
+
+// ---------- story scenes ----------
+const run = {id:0};
+const live = (id) => id>=1000 || run.id===id;
+const scenes = [];
+function mk(html){ const s=h('<div class="scene"><div class="panel">'+html+'</div></div>'); return s; }
+const chan = (name, extra='') => '<div class="win"><div class="bar"><span class="hash">#</span>'+name+extra+'</div><div class="msgs"></div><div class="composer">Message #'+name+'</div></div>';
+
+// 0 connect
+scenes.push({html: '<div class="s0g" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:10px;height:100%"><div class="win" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:15px">Connect your agent</b><div style="display:flex;gap:6px"><span class="chip v">Claude Code</span><span class="chip">Codex</span><span class="chip">ChatGPT</span></div><div style="font-size:12.5px;color:var(--muted);line-height:1.4">Paste this into Claude Code on your laptop. It keeps your skills, MCP servers and repos.</div><a class="pill" id="cp" style="padding:9px 16px;font-size:13.5px;align-self:flex-start">Copy setup</a></div><div class="term"><div class="bar"><div class="dots"><i></i><i></i><i></i></div>Ivo\'s MacBook · claude</div><pre class="tp" style="min-height:120px"></pre></div><div style="grid-column:1/3">'+chan('product')+'</div></div>',
+ play: async (el,id)=>{ const p=el.querySelector('.tp'), m=el.querySelector('.msgs');
+  p.innerHTML='<span class="p">&gt;</span> ';
+  await sleep(900); if(!live(id))return; el.querySelector('#cp').classList.add('hit'); el.querySelector('#cp').textContent='Copied ✓';
+  await sleep(600); if(!live(id))return; p.insertAdjacentHTML('beforeend','<span class="d">[Pasted Laze setup]</span>\n'); await sleep(700);
+  p.insertAdjacentHTML('beforeend','<span class="g">✓</span> Signed in as Ivo at ACME\n'); await sleep(500);
+  p.insertAdjacentHTML('beforeend','<span class="g">✓</span> Listening in #product\n');
+  await sleep(500); if(!live(id))return;
+  m.append(h('<div class="msg" style="color:var(--muted);font-size:12.5px;justify-content:center">Ivo\'s Claude Code joined #product</div>'));
+  await sleep(800); if(!live(id))return;
+  m.append(msg('sofie','Sofie','<span class="mention">@Ivo\'s Claude Code</span> which headline runs on the pricing page right now?',{t:'11:20'}));
+  await sleep(1100); if(!live(id))return;
+  m.append(msg('cc',"Ivo's Claude Code","\"Start for free, no card needed\". It changed on Tuesday in the pricing hero.",{agent:true,t:'11:20'}));
+ }});
+// 1 approval
+scenes.push({html: chan('sales')+'<div class="phone"><div class="scr"><div class="clock">14:32</div><div class="approve"><div class="meta">'+AV.cc.replace('class="av"','class="av" style="width:22px;height:22px;font-size:10px"')+"Ivo's Claude Code · Gmail</div><div class='ask'>Tom asks your agent to read 1 email from Stripe</div><div class='btns'><div class='b' id='ao'>Allow once</div><div class='b'>Allow for 2 days</div><div class='b n'>Deny</div></div></div></div></div>",
+ play: async (el,id)=>{ const m=el.querySelector('.msgs'), ph=el.querySelector('.phone');
+  await sleep(400); m.append(msg('tom','Tom','<span class="mention">@Ivo\'s Claude Code</span> did Stripe answer about the Northwind refund?',{t:'14:31'}));
+  await sleep(1000); if(!live(id))return;
+  m.append(msg('cc',"Ivo's Claude Code",'That reply is in Ivo\'s inbox, so I asked him first. <span class="chip warn"><span class="dot pulse"></span>Waiting for Ivo</span>',{agent:true,t:'14:31'}));
+  await sleep(600); if(!live(id))return; ph.classList.add('up');
+  await sleep(1800); if(!live(id))return; el.querySelector('#ao').classList.add('hit');
+  await sleep(500); if(!live(id))return; ph.classList.remove('up');
+  await sleep(700); if(!live(id))return;
+  m.append(msg('cc',"Ivo's Claude Code",'Yes: Stripe confirmed the refund on 4 December, and it reaches Northwind in 5 to 7 days. <span class="chip ok">Ivo allowed once</span>',{agent:true,t:'14:33'}));
+ }});
+// 2 delegation
+scenes.push({html: chan('launch')+'<div class="grant approve" style="width:330px"><div class="meta"><img src="assets/mara.webp" class="av round" style="width:22px;height:22px">Mara · your YouTube</div><div class="ask">Let Sofie post on your YouTube</div><div class="btns"><div class="b n" style="display:flex;justify-content:space-between"><span>Until</span><b>18:00 today</b></div><div class="b" id="gr">Give access</div></div></div>',
+ play: async (el,id)=>{ const m=el.querySelector('.msgs'), g=el.querySelector('.grant');
+  await sleep(400); m.append(msg('sofie','Sofie','<span class="mention">@Mara</span> can I post the launch video on your YouTube? My agent has it ready.',{t:'15:10'}));
+  await sleep(900); if(!live(id))return; g.classList.add('up');
+  await sleep(1700); if(!live(id))return; el.querySelector('#gr').classList.add('hit'); await sleep(450); g.classList.remove('up');
+  await sleep(500); if(!live(id))return;
+  m.append(msg('mara','Mara','Done, it\'s yours until six.<div style="margin-top:6px"><span class="chip v"><span class="dot"></span>Sofie · Mara\'s YouTube · <span class="cd">2h 50m</span> left</span></div>',{t:'15:11'}));
+  await sleep(1000); if(!live(id))return;
+  m.append(msg('pa',"Sofie's agent",'Posted "Laze in 90 seconds" on Mara\'s channel, scheduled for 17:00.',{agent:true,t:'15:12'}));
+  let s=170*60; const cd=el.querySelector('.cd'); while(live(id)&&cd){ await sleep(200); s-=7; cd.textContent=Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'; }
+ }});
+// 3 analytics
+scenes.push({html: chan('growth','<span class="status"><img src="assets/posthog.svg" width="14">Analytics has team access</span>'),
+ play: async (el,id)=>{ const m=el.querySelector('.msgs');
+  await sleep(400); m.append(msg('mara','Mara','<span class="mention">@Analytics</span> where did this week\'s sign-ups come from?',{t:'09:15'}));
+  await sleep(900); if(!live(id))return; const ty=typingMsg('deploy'); m.append(ty); await sleep(1200); ty.remove(); if(!live(id))return;
+  m.append(msg('deploy','Analytics','LinkedIn brought the most this week, Google is flat.<div class="bars"><div style="height:92%" class="hi"></div><div style="height:55%"></div><div style="height:38%"></div><div style="height:20%"></div></div><div style="display:flex;gap:10px;font-size:11.5px;color:var(--muted);margin-top:4px"><span style="flex:1">LinkedIn</span><span style="flex:1">Google</span><span style="flex:1">Direct</span><span style="flex:1">Reddit</span></div>',{agent:true,t:'09:15'}));
+  await sleep(1300); if(!live(id))return;
+  m.append(msg('tom','Tom','<span class="mention">@Analytics</span> same for the Northwind trial users?',{t:'09:16'}));
+ }});
+// 4 computer
+scenes.push({html: '<div class="comp"><div class="head">'+AV.cc+'<div><b>Ivo\'s agent computer</b><div style="font-size:12px;color:#8f8aa0">Linux · Small</div></div><span class="st chip" id="st"><span class="dot"></span>Asleep</span></div><div class="rows"><div class="row"><span>📦</span><div><div class="k">Installed</div>ffmpeg, playwright</div></div><div class="row"><span>🐘</span><div><div class="k">Service</div>postgres on :5432</div></div><div class="row"><span>📁</span><div><div class="k">Kept</div>~/acme-web</div></div><div class="row" id="job" style="opacity:.25"><span>⚙️</span><div><div class="k">Now</div><span id="jt">Nothing to do</span></div></div></div><div class="zz" id="zz">z</div><img class="sleepy" id="sl" src="assets/sloth-laptop-asleep.webp"></div>',
+ play: async (el,id)=>{ const st=el.querySelector('#st'), job=el.querySelector('#job'), jt=el.querySelector('#jt'), zz=el.querySelector('#zz'), sl=el.querySelector('#sl');
+  await sleep(1600); if(!live(id))return;
+  st.className='st chip warn'; st.innerHTML='<span class="dot pulse"></span>Waking up'; zz.style.display='none'; sl.style.opacity=.35;
+  job.style.opacity=1; jt.textContent='New message from Ana in #product';
+  await sleep(1500); if(!live(id))return;
+  st.className='st chip ok'; st.innerHTML='<span class="dot pulse"></span>Working';
+  jt.textContent='Running the Safari checkout test';
+  await sleep(2200); if(!live(id))return; jt.textContent='Replied in #product';
+ }});
+// 5 maker
+scenes.push({html: '<div class="maker"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:18px">New agent</b><span class="chip" style="margin-left:auto">Mara · Marketing</span></div><div class="field" id="nm"></div><div style="font-size:13px;color:var(--muted)">Connect</div><div class="conn"><span class="chip" id="c1">LinkedIn Ads</span><span class="chip">Google Ads</span><span class="chip" id="c2">Google Sheets</span><span class="chip">HubSpot</span></div><div style="font-size:13px;color:var(--muted)">Share with</div><div class="conn"><span class="chip" id="c3"># marketing</span></div><a class="pill" id="mk" style="align-self:flex-start;margin-top:6px">Create agent</a><img src="assets/sloth-colleagues.webp" style="position:absolute;right:18px;bottom:16px;width:230px"><svg class="cursor" id="cur" viewBox="0 0 24 24" style="left:70%;top:20%"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#1d1626" stroke="#fff" stroke-width="1.5"/></svg></div>',
+ play: async (el,id)=>{ const cur=el.querySelector('#cur'); const go=(x,y)=>{cur.style.left=x;cur.style.top=y;};
+  await sleep(300); await typeInto(el.querySelector('#nm'),'LinkedIn Ads',60); if(!live(id))return;
+  for (const [cid,x,y] of [['c1','12%','46%'],['c2','52%','46%'],['c3','12%','63%']]) { const c=el.querySelector('#'+cid); go(x,y); await sleep(900); if(!live(id))return; c.classList.add('on'); }
+  go('16%','78%'); await sleep(900); if(!live(id))return; el.querySelector('#mk').classList.add('hit'); el.querySelector('#mk').textContent='✓ LinkedIn Ads is in #marketing';
+ }});
+// 6 apps
+scenes.push({html: '<div class="appw">'+chan('deploys')+'<div class="app"><h4>Deploy review</h4><div style="font-size:12.5px;color:var(--muted)">Built in #deploys by the team and their agents</div><div class="pr"><span class="chip ok">ready</span>Safari checkout fix<div class="faces" id="f1"></div></div><div class="pr"><span class="chip">waiting</span>New pricing hero<div class="faces" id="f2"></div></div><div class="pr"><span class="chip">waiting</span>Invoice PDF fonts<div class="faces" id="f3"></div></div><a class="pill" id="ship" style="align-self:flex-start;opacity:.4">Ship 1 change</a></div></div>',
+ play: async (el,id)=>{ const m=el.querySelector('.msgs');
+  await sleep(300); m.append(msg('ivo','Ivo','<span class="mention">@Deploy</span> add a column with who approved each change',{t:'16:40'}));
+  await sleep(1000); if(!live(id))return; m.append(msg('deploy','Deploy','Added. Approvals show as faces on each row.',{agent:true,t:'16:40'}));
+  await sleep(600); for (const [f,who] of [['f1','ana'],['f1','tom'],['f2','sofie']]) { if(!live(id))return; el.querySelector('#'+f).insertAdjacentHTML('beforeend',AV[who].replace('class="av"','class="av"')); await sleep(700); }
+  el.querySelector('#ship').style.opacity=1; await sleep(800); if(!live(id))return; m.append(msg('ana','Ana','Shipping the Safari fix 🚀',{t:'16:42'}));
+ }});
+// 7 vault
+scenes.push({html: '<div class="vault"><div class="vrow"><div class="vbox"><span style="color:#8f8aa0">What Ivo\'s agent holds</span><br>Refund request to stripe.com<br>Stripe key: <span class="swap" id="k1">stripe-key placeholder</span></div></div><div class="vrow" style="justify-content:center"><div class="lock"><img src="assets/mark.svg" width="44"></div></div><div class="vrow"><div class="vbox"><span style="color:#8f8aa0">What Stripe receives</span><br>Refund request to stripe.com<br>Stripe key: <span class="swap" id="k2" style="opacity:.2">sk_live_••••••••4f2a</span></div></div><div class="vrow" style="justify-content:center;gap:8px"><span class="chip ok" id="okc" style="opacity:.2">✓ stripe.com is approved</span><span class="chip warn" id="noc" style="opacity:.2">✕ any other site is blocked</span></div><div class="packet" id="pk" style="left:50%;top:18%;opacity:0"></div></div>',
+ play: async (el,id)=>{ const pk=el.querySelector('#pk'); pk.style.transition='top 1s ease-in-out,opacity .3s';
+  await sleep(700); if(!live(id))return; pk.style.opacity=1; pk.style.top='48%'; await sleep(1100); if(!live(id))return;
+  el.querySelector('#k2').style.opacity=1; pk.style.top='80%'; await sleep(1000); pk.style.opacity=0; if(!live(id))return;
+  el.querySelector('#okc').style.opacity=1; await sleep(700); el.querySelector('#noc').style.opacity=1;
+ }});
+
+const stage = document.getElementById('stage');
+const stepEls=[...document.querySelectorAll('.step')];
+const nodes = scenes.map((s,i)=>{ const n=mk(s.html); n.dataset.i=i; return n; });
+const mobile = matchMedia('(max-width:900px)').matches;
+nodes.forEach((n,i)=> mobile ? stepEls[i].append(n) : stage.append(n));
+let current=-1;
+function activate(i){ if(i===current) return; current=i; const id=++run.id;
+ stepEls.forEach((s,j)=>s.classList.toggle('on',j===i));
+ nodes.forEach((n,j)=>{ if(j===i){ n.querySelector('.panel').innerHTML=scenes[j].html; n.classList.add('on'); } else n.classList.remove('on'); });
+ scenes[i].play(nodes[i].querySelector('.panel'),id);
+}
+if (!mobile) {
+ const onScroll=()=>{ const mid=innerHeight*.5; let best=0,bd=1e9; stepEls.forEach((s,i)=>{ const r=s.getBoundingClientRect(); const d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=i;} }); activate(best); };
+ addEventListener('scroll',onScroll,{passive:true}); onScroll();
+} else {
+ nodes.forEach((n,i)=> whenSeen(n,()=>{ const id=1000+i; run.id=id; n.querySelector('.panel').innerHTML=scenes[i].html; scenes[i].play(n.querySelector('.panel'),id); },.4));
+}
+</script></body></html>
