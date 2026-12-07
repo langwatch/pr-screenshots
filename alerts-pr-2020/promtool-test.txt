@@ -1,0 +1,38 @@
+$ promtool --version | head -1
+promtool, version 3.16.0 (branch: HEAD, revision: e2e28adeee2c5883d000fc82aca6008cfbf7e96d)
+
+$ cat rules.yml
+groups:
+  - name: lwql
+    rules:
+      - alert: LwqlQueryMemoryExceeded
+        expr: sum(increase(lwql_queries_total{outcome="query_memory_exceeded"}[15m])) > 0
+        for: 0s
+
+$ promtool test rules test.yml
+Processing test file: test.yml
+  SUCCESS
+
+
+$ promtool test rules test-mut.yml   # threshold changed to > 5
+Processing test file: test-mut.yml
+  FAILED:
+    name: counter step 0 to 1 fires, then clears about 15m later,
+    alertname: LwqlQueryMemoryExceeded, time: 1h1m, 
+        exp:[
+            0:
+              Labels:{alertname="LwqlQueryMemoryExceeded"}
+              Annotations:{}
+            ], 
+        got:[]
+
+    name: counter step 0 to 1 fires, then clears about 15m later,
+    alertname: LwqlQueryMemoryExceeded, time: 1h14m, 
+        exp:[
+            0:
+              Labels:{alertname="LwqlQueryMemoryExceeded"}
+              Annotations:{}
+            ], 
+        got:[]
+
+(output cut at 20 lines; 3 of 7 cases fail)
