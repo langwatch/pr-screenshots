@@ -1,0 +1,29 @@
+{"t":"2026-12-08T22:46:39.994Z","event":"listening","url":"https://127.0.0.1:28444/v1/systemone","model":"gemini-flash-latest"}
+{"t":"2026-12-08T22:48:21.947Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":32,"textHead":"User: what is 2+2? Assistant: 4.","geminiRaw":"{\"probability\": 1.0}","probability":1}
+{"t":"2026-12-08T22:52:25.051Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:25.055Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:25.056Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:25.056Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:26.061Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:26.064Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:26.065Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:26.065Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:28.066Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:28.078Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:28.079Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:28.079Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:32.114Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:32.114Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:32.115Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:32.115Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:43.393Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:52:55.400Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:53:07.728Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:53:23.735Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:53:39.735Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:53:55.744Z","event":"forced","mode":"5xx","status":503}
+{"t":"2026-12-08T22:55:26.648Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":350,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[002a1b44] 2026-12-08T22:52:05.527Z chat (500m","geminiRaw":"{\"probability\": 1.0}","probability":1}
+{"t":"2026-12-08T22:55:29.869Z","event":"error","error":"gemini 503 UNAVAILABLE"}
+{"t":"2026-12-08T22:55:44.138Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":365,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[ec7af358] 2026-12-08T22:52:05.530Z chat (500m","geminiRaw":"{\"probability\": 0.0}","probability":0}
+{"t":"2026-12-08T22:55:44.411Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":328,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[e6c7a9c4] 2026-12-08T22:52:05.528Z chat (500m","geminiRaw":"{\"probability\": 0}","probability":0}
+{"t":"2026-12-08T22:56:36.044Z","event":"judged","model":"gemini-flash-latest","questionId":"q1","type":"noul","textChars":359,"textHead":"Spans: 1 | Total Duration: 500ms\n\n[f7df85c2] 2026-12-08T22:52:05.529Z chat (500m","geminiRaw":"{\"probability\": 1.0}","probability":1}
