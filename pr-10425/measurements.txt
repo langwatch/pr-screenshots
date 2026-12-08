@@ -1,0 +1,8 @@
+head cb276742046, lane dock as admin, haven browser has no resize verb: only 1280 measurable (viewport 1280x800)
+$ drag "Resize Langy panel" --by -1100,0 -> dock 1256 wide (card closed at that moment)
+$ eval <measure> [dock wide, card closed]
+{"url":"https://app.agent-af10fbbef52c7d5d7.langwatch.localhost/proof-8896-boards-5VruVs/dashboards/dashboard_000000DSNjRv90ObjScvY1sCyyy6y","value":"{\"win\":1280,\"dockLeft\":24,\"dockW\":1256}"}
+$ click "Ask Langy about Is my agent doing its job?"; eval <measure> [card open]
+{"url":"https://app.agent-af10fbbef52c7d5d7.langwatch.localhost/proof-8896-boards-5VruVs/dashboards/dashboard_000000DSNjRv90ObjScvY1sCyyy6y","value":"{\"win\":1280,\"dockLeft\":480,\"dockW\":800,\"dlgLeft\":16,\"dlgRight\":464,\"dlgW\":448}"}
+$ close the card; eval <measure> [card closed]
+{"url":"https://app.agent-af10fbbef52c7d5d7.langwatch.localhost/proof-8896-boards-5VruVs/dashboards/dashboard_000000DSNjRv90ObjScvY1sCyyy6y","value":"{\"win\":1280,\"dockLeft\":24,\"dockW\":1256,\"dlg\":false}"}
