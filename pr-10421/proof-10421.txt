@@ -1,0 +1,27 @@
+$ git -C /home/ubuntu/worktrees/langwatch/.worktrees/connector-schema-doc log --oneline -1
+ee3e695fa09 fix(agent): follow only JSON Pointer refs in the input-schema cycle check, not plain-name anchors
+
+$ jq -c .agents[0] ok-frame.json
+{"name":"proof-10421-defs","environment":"proof","parameters":{},"inputSchema":{"type":"object","properties":{"users":{"type":"array","items":{"$ref":"#/$defs/user"}},"world":{"type":"string","description":"the world"}},"required":["world"],"$defs":{"user":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"}}}}},"inputSchemaHash":"sha256-proof10421"}
+
+$ curl -s -o resp.json -w "HTTP %{http_code}\n" -X POST http://localhost:8480/api/v1/agents/connect/register -H "Authorization: Bearer $KEY" -H "content-type: application/json" --data @ok-frame.json; jq -c . resp.json
+HTTP 200
+{"frame":{"type":"registered","protocol":1,"agents":[{"name":"proof-10421-defs","environment":"proof","id":"agent_000000DSNxUkcDb0dsOZdCbRFwr90","url":"http://localhost:8480/dash-test-org-VVSX1v/agents?drawer.open=agentConnectedDetail&drawer.agentId=agent_000000DSNxUkcDb0dsOZdCbRFwr90","parameterNotes":[],"scope":{"kind":"shared"}}],"heartbeatIntervalMs":25000,"instanceId":"proof-10421-instance-a"},"instanceToken":"ait_<REDACTED>"}
+
+$ node q10421.cjs "select config->'inputSchema' as input_schema, config->>'inputSchemaHash' as hash from mydb.\"Agent\" where name='proof-10421-defs' and \"archivedAt\" is null" | jq -c .
+[{"input_schema":{"type":"object","$defs":{"user":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"}}}},"required":["world"],"properties":{"users":{"type":"array","items":{"$ref":"#/$defs/user"}},"world":{"type":"string","description":"the world"}}},"hash":"sha256-proof10421"}]
+
+$ node q10421.cjs "select config->'inputSchema' as s, config->>'inputSchemaHash' as h from mydb.\"Agent\" where name='proof-10421-defs' and \"archivedAt\" is null" | node cmp10421.cjs ok-frame.json
+inputSchema equal (key-order-insensitive): true
+inputSchemaHash equal: true
+
+$ jq -c .agents[0] cycle-frame.json
+{"name":"proof-10421-cycle","environment":"proof","parameters":{},"inputSchema":{"type":"object","properties":{"a":{"$ref":"#/$defs/a"}},"$defs":{"a":{"$ref":"#/$defs/b"},"b":{"$ref":"#/$defs/a"}}},"inputSchemaHash":"sha256-proof10421"}
+
+$ curl -s -o resp.json -w "HTTP %{http_code}\n" -X POST http://localhost:8480/api/v1/agents/connect/register -H "Authorization: Bearer $KEY" -H "content-type: application/json" --data @cycle-frame.json; jq -c . resp.json
+HTTP 422
+{"frame":{"type":"refused","protocol":1,"code":"parameters_invalid","message":"proof-10421-cycle: The parameters cannot be declared: the input schema refers to itself at #/$defs/a; recursive schemas are not accepted","meta":{"agentName":"proof-10421-cycle","name":null}}}
+
+$ node q10421.cjs "select count(*) as cycle_agents_stored from mydb.\"Agent\" where name='proof-10421-cycle'" | jq -c .
+[{"cycle_agents_stored":"0"}]
+
