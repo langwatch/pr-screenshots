@@ -1,0 +1,45 @@
+### 2026-12-08T22:54:29Z [happy-path] HEAD=d1c03f287f7bbb3b48dad6794765480dc7135fee fake-jev mode=ok
+### create a run (target=traces, one yes/no question)
+$ curl -sS -i -X POST http://127.0.0.1:7592/api/v1/instant-evals -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project' -H 'Content-Type: application/json' -d '{"name":"proof-1362 booted happy-path","target":"traces","start":"2026-12-07T00:00:00Z","questions":[{"instructions":"Is the assistant answer factually correct?"}]}'
+HTTP/1.1 202 Accepted
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 873
+
+{"id":"local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O","name":"proof-1362 booted happy-path","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-07 00:00:00.000","end_at":"2026-12-08 22:54:30.210"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"queued","total":null,"progress":0,"matched":null,"matchedByQuestion":{},"failed":0,"skipped":0,"tokens":0,"priceUsd":0,"error":null,"createdAt":"2026-12-08T22:54:30.311Z","updatedAt":"2026-12-08T22:54:30.311Z","startedAt":null,"finishedAt":null}
+### run id = local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O
+### poll GET /api/v1/instant-evals/local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O until terminal (status transitions only)
+[22:54:30] {"status":"queued","total":null,"progress":0,"matched":null,"failed":0,"skipped":0,"error":null}
+[22:54:32] {"status":"running","total":4,"progress":0,"matched":null,"failed":0,"skipped":0,"error":null}
+[22:56:37] {"status":"finished","total":4,"progress":4,"matched":2,"failed":0,"skipped":0,"error":null}
+### final GET
+$ curl -sS -i -X GET http://127.0.0.1:7592/api/v1/instant-evals/local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 931
+
+{"id":"local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O","name":"proof-1362 booted happy-path","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-07 00:00:00.000","end_at":"2026-12-08 22:54:30.210"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"finished","total":4,"progress":4,"matched":2,"matchedByQuestion":{"q1":2},"failed":0,"skipped":0,"tokens":810,"priceUsd":0.000044226,"error":null,"createdAt":"2026-12-08T22:54:30.311Z","updatedAt":"2026-12-08T22:56:36.188Z","startedAt":"2026-12-08T22:54:30.894Z","finishedAt":"2026-12-08T22:56:36.188Z"}
+
+### results
+$ curl -sS -i -X GET http://127.0.0.1:7592/api/v1/instant-evals/local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O/results -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 1037
+
+{"judgments":[{"traceId":"1cd7750997868feda6e482713bd26da7","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":true,"score":null,"label":null,"probability":1,"probabilities":null,"error":null,"occurredAt":"2026-12-08 22:52:05.527"},{"traceId":"3e905c8d37d52807ecde58f34f2f8ad2","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":false,"score":null,"label":null,"probability":0,"probabilities":null,"error":null,"occurredAt":"2026-12-08 22:52:05.528"},{"traceId":"792dcf3341d289f6cc22c8c3dc644985","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":false,"score":null,"label":null,"probability":0,"probabilities":null,"error":null,"occurredAt":"2026-12-08 22:52:05.530"},{"traceId":"7d9bc889d876cce8014c3bb542c39529","questionId":"q1","threadId":"","spanId":"","kind":"boolean","status":"judged","passed":true,"score":null,"label":null,"probability":1,"probabilities":null,"error":null,"occurredAt":"2026-12-08 22:52:05.529"}]}
+
+RUN_ID=local_instanteval_000000DSQGzz3V7bFye6MUu24gl2O
