@@ -1,0 +1,5 @@
+2026-12-09T15:29:56.586Z  info  boards.sidebarPlacements  query  duration=39ms  statusCode=null
+2026-12-09T15:31:42.242Z  info  boards.createAtScope  mutation  duration=16ms  statusCode=null
+2026-12-09T15:31:54.556Z  info  boards.dataFromSources  query  duration=8ms  statusCode=null
+2026-12-09T15:34:49.917Z  info  boards.create  mutation  duration=29ms  statusCode=null
+2026-12-09T15:39:08.958Z  info  boards.setDataFrom  mutation  duration=47ms  statusCode=null
