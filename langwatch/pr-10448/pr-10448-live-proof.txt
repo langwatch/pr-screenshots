@@ -1,0 +1,129 @@
+Live proof for langwatch/langwatch#10448
+before = origin/main 46301a2293, after = PR head f259e3b07e
+Local haven stacks (one per worktree), Cloudflare public Turnstile test keys:
+  site 1x00000000000000000000AA; secret 1x...AA (always passes) or 2x...AA (always fails)
+Token sent: Cloudflare's documented dummy token, shown as <dummy-test-token>. Passwords, cookies and session tokens are redacted.
+Failed-attempt counting turned on locally (lockoutAfterFailedAttempts=10) so the counter row can be read.
+
+===== BEFORE, keys=always-pass =====
+### [before, keys=always-pass @ 46301a2293] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+no row (0 failures counted)
+
+### [before, keys=always-pass @ 46301a2293] password sign-in, no token, wrong password
+$ curl -sk -X POST https://app.feat-prove-10448-base.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-prove-10448-base.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"wrong-password-1"}'
+HTTP 401  code=identity_sign_in_refused  session-cookie-set=no
+body: {"type":"unauthenticated","code":"identity_sign_in_refused","message":"identity_sign_in_refused","retryable":false,"meta":{"reasons":[{"code":"unknown","message":"unknown","retryable":false}]},"trace_id":"b20b0fad2e114be928d96d693741b463","span_id":"0c384a2468c68983","trace":{"traceId":"b20b0fad2e11
+
+### [before, keys=always-pass @ 46301a2293] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+1
+
+### [before, keys=always-pass @ 46301a2293] sign-up address step (auth.requestSignUpVerification), no captchaToken
+$ curl -sk -X POST https://app.feat-prove-10448-base.langwatch.localhost/api/trpc/auth.requestSignUpVerification -H 'Origin: https://app.feat-prove-10448-base.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"new-person@acme.test"}'
+HTTP 403  code=auth_sign_up_challenge_failed  session-cookie-set=no
+body: {"error":{"message":"auth_sign_up_challenge_failed","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"auth.requestSignUpVerification","cause":null,"error":{"code":"auth_sign_up_challenge_failed","kind":"auth_sign_up_challenge_failed","meta":{},"traceId":"54bf72f0d2209696cf780a9353875
+
+### [before, keys=always-pass @ 46301a2293] password sign-in, with token, right password
+$ curl -sk -X POST https://app.feat-prove-10448-base.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-prove-10448-base.langwatch.localhost' -H 'x-turnstile-token: <dummy-test-token>' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 200  code=-  session-cookie-set=yes
+body: {"redirect":false,"token":"<redacted>","user":{"name":"admin","email":"admin@mail.langwatch.localhost","emailVerified":false,"image":null,"createdAt":"2026-12-09T13:19:49.903Z","updatedAt":"2026-12-09T13:23:17.861Z","pendingSsoSetup":false,"deactivatedAt":null,"lastLoginAt":"20
+
+### [before, keys=always-pass @ 46301a2293] password sign-in, no token, right password
+$ curl -sk -X POST https://app.feat-prove-10448-base.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-prove-10448-base.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 200  code=-  session-cookie-set=yes
+body: {"redirect":false,"token":"<redacted>","user":{"name":"admin","email":"admin@mail.langwatch.localhost","emailVerified":false,"image":null,"createdAt":"2026-12-09T13:19:49.903Z","updatedAt":"2026-12-09T13:23:24.685Z","pendingSsoSetup":false,"deactivatedAt":null,"lastLoginAt":"20
+
+===== AFTER, keys=always-pass =====
+### [after, keys=always-pass @ f259e3b07e] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+no row (0 failures counted)
+
+### [after, keys=always-pass @ f259e3b07e] password sign-in, no token, wrong password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"wrong-password-1"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The request carried no human check token.","retryable":false,"trace_id":"76bfa57d9ffcbb83cdfea2492db6ccff","span_id":"e0c0b1e6289dafa5","trace":{"traceId":"76bfa57d9ffcbb83cdfea2492db6ccff","spanId":"e0c0b1e6289dafa5"},"tips":["
+
+### [after, keys=always-pass @ f259e3b07e] password sign-in, no token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The request carried no human check token.","retryable":false,"trace_id":"18af0ab7e40881d34e2d55654404bfdc","span_id":"5654d56c1566d4dd","trace":{"traceId":"18af0ab7e40881d34e2d55654404bfdc","spanId":"5654d56c1566d4dd"},"tips":["
+
+### [after, keys=always-pass @ f259e3b07e] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+no row (0 failures counted)
+
+### [after, keys=always-pass @ f259e3b07e] password sign-in, with token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'x-turnstile-token: <dummy-test-token>' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 200  code=-  session-cookie-set=yes
+body: {"redirect":false,"token":"<redacted>","user":{"name":"admin","email":"admin@mail.langwatch.localhost","emailVerified":false,"image":null,"createdAt":"2026-12-09T13:19:51.263Z","updatedAt":"2026-12-09T13:19:51.263Z","pendingSsoSetup":false,"deactivatedAt":null,"lastLoginAt":nul
+
+### [after, keys=always-pass @ f259e3b07e] sign-up address step (auth.requestSignUpVerification), no captchaToken
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/trpc/auth.requestSignUpVerification -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"new-person@acme.test"}'
+HTTP 403  code=auth_sign_up_challenge_failed  session-cookie-set=no
+body: {"error":{"message":"auth_sign_up_challenge_failed","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"auth.requestSignUpVerification","cause":null,"error":{"code":"auth_sign_up_challenge_failed","kind":"auth_sign_up_challenge_failed","meta":{},"traceId":"632def9d8dc514c02d9e89863f8fd
+
+### [after, keys=always-pass (control) @ f259e3b07e] password sign-in, with token, wrong password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'x-turnstile-token: <dummy-test-token>' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"wrong-password-1"}'
+HTTP 401  code=identity_sign_in_refused  session-cookie-set=no
+body: {"type":"unauthenticated","code":"identity_sign_in_refused","message":"identity_sign_in_refused","retryable":false,"meta":{"reasons":[{"code":"unknown","message":"unknown","retryable":false}]},"trace_id":"983bf97168ca2f8e08a1c3f016a9d6ed","span_id":"1773e7f837f0ccd2","trace":{"traceId":"983bf97168ca
+
+### [after, keys=always-pass (control) @ f259e3b07e] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+1
+
+===== AFTER, keys=always-fail =====
+### [after, keys=always-fail @ f259e3b07e] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+no row (0 failures counted)
+
+### [after, keys=always-fail @ f259e3b07e] password sign-in, with token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'x-turnstile-token: <dummy-test-token>' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The human check did not pass.","retryable":false,"trace_id":"f8c7b264e2d9ea7482ef8731ff42fd3e","span_id":"eaa485f22053a96f","trace":{"traceId":"f8c7b264e2d9ea7482ef8731ff42fd3e","spanId":"eaa485f22053a96f"},"tips":["If this page
+
+### [after, keys=always-fail @ f259e3b07e] password sign-in, with token, wrong password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'x-turnstile-token: <dummy-test-token>' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"wrong-password-1"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The human check did not pass.","retryable":false,"trace_id":"68ccc4efc48967148447bc50277650cf","span_id":"393a50892663d1c0","trace":{"traceId":"68ccc4efc48967148447bc50277650cf","spanId":"393a50892663d1c0"},"tips":["If this page
+
+### [after, keys=always-fail @ f259e3b07e] password sign-in, no token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The request carried no human check token.","retryable":false,"trace_id":"8d4d4755213266aee7e71097ff7a4c73","span_id":"dcd096fffb1edc01","trace":{"traceId":"8d4d4755213266aee7e71097ff7a4c73","spanId":"dcd096fffb1edc01"},"tips":["
+
+### [after, keys=always-fail @ f259e3b07e] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
+$ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
+no row (0 failures counted)
+
+===== AFTER, no Turnstile keys =====
+### [after, no Turnstile keys @ f259e3b07e] password sign-in, no token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 200  code=-  session-cookie-set=yes
+body: {"redirect":false,"token":"<redacted>","user":{"name":"admin","email":"admin@mail.langwatch.localhost","emailVerified":false,"image":null,"createdAt":"2026-12-09T13:19:51.263Z","updatedAt":"2026-12-09T13:27:10.438Z","pendingSsoSetup":false,"deactivatedAt":null,"lastLoginAt":"20
+
+### [after, no Turnstile keys @ f259e3b07e] password sign-in, no token, wrong password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"wrong-password-1"}'
+HTTP 401  code=identity_sign_in_refused  session-cookie-set=no
+body: {"type":"unauthenticated","code":"identity_sign_in_refused","message":"identity_sign_in_refused","retryable":false,"meta":{"reasons":[{"code":"unknown","message":"unknown","retryable":false}]},"trace_id":"46f781644e2afec08e394f0d963c8eac","span_id":"9c4f4ee468869335","trace":{"traceId":"46f781644e2a
+
+### [after, no Turnstile keys @ f259e3b07e] sign-up address step (auth.requestSignUpVerification), no captchaToken
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/trpc/auth.requestSignUpVerification -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"new-person@acme.test"}'
+HTTP 200  code=-  session-cookie-set=no
+body: {"result":{"data":{"sent":true}}}
+
+===== AFTER, browser (keys=always-pass) =====
+### [after, keys=always-pass @ f259e3b07e] browser log-in (lane p10448), network:
+
+### [after, keys=always-pass] browser sign-up (lane p10448-signup) as new-person@acme.test, network:
+#87 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/zsj0p/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 112ms
+#91 POST /api/trpc/auth.requestSignUpVerification 200 161ms
+#176 POST /api/auth/sign-up/confirm-address 200 45ms
+#178 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/cymqr/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200
+#179 POST /api/trpc/auth.signUpEnrollment 200 24ms
+#180 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/b8h3e/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 95ms
+#183 POST /api/trpc/auth.register 200 104ms
+#184 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/gyff0/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 107ms
+#185 POST /api/auth/sign-in/email 200 137ms
+DB after: new-person@acme.test exists, sessions=1
+
