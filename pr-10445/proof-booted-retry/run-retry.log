@@ -1,0 +1,45 @@
+### 2026-12-09T00:33:12Z [reject-first-finish-296f786] HEAD=296f7860edaad75a777c8aaf108a6a2294f30655 fake-jev=5xx-every-time redis-proxy mode=reject-first
+### create a run (target=traces, one yes/no question)
+$ curl -sS -i -X POST http://127.0.0.1:7596/api/v1/instant-evals -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project' -H 'Content-Type: application/json' -d '{"name":"proof-1362r reject-first-finish-296f786","target":"traces","start":"2026-12-08T00:00:00Z","questions":[{"instructions":"Is the assistant answer factually correct?"}]}'
+HTTP/1.1 202 Accepted
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 884
+
+{"id":"local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW","name":"proof-1362r reject-first-finish-296f786","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-08 00:00:00.000","end_at":"2026-12-09 00:33:13.032"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"queued","total":null,"progress":0,"matched":null,"matchedByQuestion":{},"failed":0,"skipped":0,"tokens":0,"priceUsd":0,"error":null,"createdAt":"2026-12-09T00:33:13.158Z","updatedAt":"2026-12-09T00:33:13.158Z","startedAt":null,"finishedAt":null}
+### run id = local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW
+### poll GET /api/v1/instant-evals/local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW until terminal (status transitions only)
+[00:33:13] {"status":"queued","total":null,"progress":0,"matched":null,"failed":0,"skipped":0,"error":null}
+[00:33:15] {"status":"running","total":4,"progress":0,"matched":null,"failed":0,"skipped":0,"error":null}
+[00:34:49] {"status":"failed","total":4,"progress":0,"matched":null,"failed":0,"skipped":0,"error":"internal_error"}
+### final GET
+$ curl -sS -i -X GET http://127.0.0.1:7596/api/v1/instant-evals/local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 937
+
+{"id":"local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW","name":"proof-1362r reject-first-finish-296f786","sql":"SELECT\n  TraceId,\n  Attributes['gen_ai.conversation.id'] AS ThreadId,\n  OccurredAt,\n  eval(llm_readable_trace(TraceId, 8000), 'Is the assistant answer factually correct?') AS q1\nFROM traces\nWHERE OccurredAt >= {start_at:DateTime64(3, 'UTC')}\n  AND OccurredAt < {end_at:DateTime64(3, 'UTC')}\nORDER BY TraceId","parameters":{"start_at":"2026-12-08 00:00:00.000","end_at":"2026-12-09 00:33:13.032"},"questions":[{"id":"q1","function":"eval","kind":"boolean","reads":"probability","threshold":0.5}],"limit":10000,"status":"failed","total":4,"progress":0,"matched":null,"matchedByQuestion":{},"failed":0,"skipped":0,"tokens":0,"priceUsd":0,"error":"internal_error","createdAt":"2026-12-09T00:33:13.158Z","updatedAt":"2026-12-09T00:34:47.811Z","startedAt":"2026-12-09T00:33:13.795Z","finishedAt":"2026-12-09T00:34:47.811Z"}
+
+### results
+$ curl -sS -i -X GET http://127.0.0.1:7596/api/v1/instant-evals/local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW/results -H 'Authorization: Bearer sk-lw-LocalDevPrivate1_…' -H 'X-Project-Id: local-dev-project'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 16
+
+{"judgments":[]}
+
+RUN_ID=local_instanteval_000000DSQRZXcU5lcTsi3bRIN5sWW

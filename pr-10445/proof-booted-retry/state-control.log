@@ -1,0 +1,23 @@
+$ clickhouse (127.0.0.1:28125/langwatch, own container p1362r-ch): SELECT fromUnixTimestamp64Milli(toInt64(EventTimestamp)) AS at, EventType, substring(EventPayload,1,260) AS payload FROM event_log WHERE TenantId='local-dev-project' AND AggregateId='local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8' ORDER BY EventTimestamp FORMAT TSVWithNames
+at	EventType	payload
+2026-12-09 00:37:04.664	lw.obs.instant_eval.requested	{"runId":"local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8","name":"proof-1362r control-pass-through-296f786","sql":"SELECT\\n  TraceId,\\n  Attributes[\'gen_ai.conversation.id\'] AS ThreadId,\\n  OccurredAt,\\n  eval(llm_readable_trace(TraceId, 8000), \'Is the assist
+2026-12-09 00:37:05.955	lw.obs.instant_eval.planned	{"runId":"local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8","total":4,"pageSize":500,"isCapped":false,"keyColumns":["ThreadId","OccurredAt"]}
+2026-12-09 00:38:05.480	lw.obs.instant_eval.page_failed	{"runId":"local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8","page":1,"errorCode":"internal_error"}
+2026-12-09 00:38:05.534	lw.obs.instant_eval.finished	{"runId":"local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8","outcome":"failed","errorCode":"internal_error","inputTokens":0,"requests":0,"costNanoUsd":0,"costUsd":0,"priceUsd":0}
+
+$ clickhouse (127.0.0.1:28125/langwatch, own container p1362r-ch): SELECT EventType, count() AS n FROM event_log WHERE TenantId='local-dev-project' AND AggregateId='local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8' AND EventType='lw.obs.instant_eval.finished' GROUP BY EventType FORMAT TSVWithNames
+EventType	n
+lw.obs.instant_eval.finished	1
+
+$ clickhouse (127.0.0.1:28125/langwatch, own container p1362r-ch): SELECT RunId, Status, Total, Progress, Failed, Skipped, Error, FinishedAt FROM instant_eval_runs FINAL WHERE TenantId='local-dev-project' AND RunId='local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8' FORMAT TSVWithNames
+RunId	Status	Total	Progress	Failed	Skipped	Error	FinishedAt
+local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8	FAILED	4	0	0	0	internal_error	2026-12-09 00:38:05.527
+
+$ psql (127.0.0.1:25434/proofdb, own container p1362r-pg): select "intentType", status, attempts, "createdAt", "dispatchedAt", "messageKey" from langwatch_db."ProcessManagerOutbox" where "processKey"='local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8' order by "createdAt"
+ intentType |   status   | attempts |         createdAt          |        dispatchedAt        |                                                      messageKey                                                       
+------------+------------+----------+----------------------------+----------------------------+-----------------------------------------------------------------------------------------------------------------------
+ plan       | dispatched |        1 | 2026-12-09 00:37:04.742+00 | 2026-12-09 00:37:04.834+00 | process:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8:plan:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8
+ judgePage  | dispatched |        3 | 2026-12-09 00:37:06.016+00 | 2026-12-09 00:37:42.164+00 | process:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8:page:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8:1
+ finish     | dispatched |        1 | 2026-12-09 00:38:05.507+00 | 2026-12-09 00:38:05.523+00 | process:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8:finish:local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8:failed
+(3 rows)
+

@@ -1,0 +1,3 @@
+# worker log (worker-run3-main.log, pnpm dev:worker on 55a242d, REDIS_URL -> redis-fault-proxy :26391): every line for run local_instanteval_000000DSQSPEGfvYMyc8DzMe1EOzw from the finish intent or naming its outcome
+{"level":"error","time":"2026-12-09T00:42:33.597Z","hostname":"<host>","name":"langwatch:instant-eval:intents","service":"langwatch-app","runId":"local_instanteval_000000DSQSPEGfvYMyc8DzMe1EOzw","projectId":"local-dev-project","outcome":"failed","error":"ERR unknown command 'P1362R_INJECTED_FAULT'","msg":"Instant Eval run outcome could not be recorded"}
+# finish-intent outbox failure/retry lines for this run: 0

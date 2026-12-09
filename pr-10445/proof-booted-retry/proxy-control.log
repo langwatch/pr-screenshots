@@ -1,0 +1,3 @@
+{"t":"2026-12-09T00:35:41.580Z","event":"listening","mode":"pass","listen":"127.0.0.1:26391","upstream":"127.0.0.1:26381"}
+# 83 group-queue stage (9-key EVALSHA) calls seen, stage-seen lines elided; all forwarded unchanged (mode pass). Every call touching the recordFinished group:
+{"t":"2026-12-09T00:38:05.528Z","event":"PASSED","rejectedSoFar":0,"passedSoFar":1,"write":"recordFinished stage","cmd":"EVALSHA","numKeys":"9","groupId":"local-dev-project/command/recordFinished/instant_eval_run:local-dev-project","runId":"local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8","outcome":"failed"}

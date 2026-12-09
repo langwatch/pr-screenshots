@@ -1,0 +1,2 @@
+# worker log (worker-run2.log, pnpm dev:worker, REDIS_URL -> redis-fault-proxy :26391): every line for run local_instanteval_000000DSQRz6mKxc74i3BJa7el7c8 from the finish intent, plus any 'outcome could not be recorded' line
+# count of 'Instant Eval run outcome could not be recorded' lines for this run: 0

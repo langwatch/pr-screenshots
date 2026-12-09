@@ -1,0 +1,64 @@
+$ curl -sS -i -X POST http://127.0.0.1:7596/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace d49fdd18d7ceef5681c667b827dd25e9: input="What is the capital of France?" output="The capital of France is Paris.">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-91a892afd12e65be39d7d0f2d2692c75-59cdd3159fbcaf6e-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+
+$ curl -sS -i -X POST http://127.0.0.1:7596/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace 1dc62018bf60588a93e7eb84b7bc1384: input="What is 12 times 12?" output="12 times 12 is 150.">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-043623e35f793a80ecf12f6f89f24074-eea587dd1b3320f2-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+
+$ curl -sS -i -X POST http://127.0.0.1:7596/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace 89e265501748d483a9de07bd53322f25: input="Translate "thank you" to Spanish." output=""Thank you" in Spanish is "gracias".">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-456da35c8cb62c17a878e0c317243267-290035a9c24bd12c-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+
+$ curl -sS -i -X POST http://127.0.0.1:7596/api/otel/v1/traces -H 'Authorization: Bearer sk-lw-local-…' -H 'Content-Type: application/json' -d '<OTLP trace 25cbf1b29b7d7f53b4ebbb248a6dc015: input="Who wrote Romeo and Juliet?" output="Romeo and Juliet was written by Charles Dickens.">'
+HTTP/1.1 200 OK
+content-type: application/json
+cross-origin-resource-policy: same-origin
+referrer-policy: no-referrer
+traceparent: 00-8d6116f4e8a71564b8d335baeeea917d-20c1f782d7ed6795-01
+x-api-version: 2026-08-07
+x-api-version-status: stable
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 97
+Connection: keep-alive
+Keep-Alive: timeout=65
+
+{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+

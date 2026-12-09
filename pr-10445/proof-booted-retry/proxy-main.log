@@ -1,0 +1,3 @@
+{"t":"2026-12-09T00:39:29.380Z","event":"listening","mode":"reject-first","listen":"127.0.0.1:26391","upstream":"127.0.0.1:26381"}
+# 15 group-queue stage (9-key EVALSHA) calls seen, stage-seen lines elided; every one forwarded unchanged except the single REJECTED below. Every call touching the recordFinished group:
+{"t":"2026-12-09T00:42:33.596Z","event":"REJECTED","rejectedSoFar":1,"passedSoFar":0,"write":"recordFinished stage","cmd":"EVALSHA","numKeys":"9","groupId":"local-dev-project/command/recordFinished/instant_eval_run:local-dev-project","runId":"local_instanteval_000000DSQSPEGfvYMyc8DzMe1EOzw","outcome":"failed","reply":"-ERR unknown command 'P1362R_INJECTED_FAULT' (from Redis)"}
