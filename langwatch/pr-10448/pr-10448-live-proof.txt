@@ -5,6 +5,15 @@ Local haven stacks (one per worktree), Cloudflare public Turnstile test keys:
 Token sent: Cloudflare's documented dummy token, shown as <dummy-test-token>. Passwords, cookies and session tokens are redacted.
 Failed-attempt counting turned on locally (lockoutAfterFailedAttempts=10) so the counter row can be read.
 
+Key config per run, read live from the API process (/proc/<pid>/environ, secret cut to its first 2 chars):
+  base, all runs: SITE=1x00000000000000000000AA SECRET=1x..  (always pass)
+  after, pass runs (13:2x on the stack started 13:17, and again on the stack started 13:42): SITE=1x... SECRET=1x..
+  after, fail run: SITE=1x... SECRET=2x..  (always fail)
+  after, no-keys run: no TURNSTILE_* variable in the process environment
+  (the 'port' lookup errors in the haven restart logs are my wrapper script's status parsing racing the stack registration, not the stack)
+
+Counter note: a successful sign-in clears the counter (recordSuccess). The browser log-in between the pass control (counter 1) and the fail run reset it, which is why the fail run starts at 'no row'.
+
 ===== BEFORE, keys=always-pass =====
 ### [before, keys=always-pass @ 46301a2293] failed-attempt counter for admin@mail.langwatch.localhost (SignInAttemptLock)
 $ psql -c 'select failedCount, lockedUntil from "SignInAttemptLock" where "userId" = <admin id>'
@@ -112,9 +121,46 @@ $ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.local
 HTTP 200  code=-  session-cookie-set=no
 body: {"result":{"data":{"sent":true}}}
 
-===== AFTER, browser (keys=always-pass) =====
-### [after, keys=always-pass @ f259e3b07e] browser log-in (lane p10448), network:
+===== AFTER, browser log-in (keys=always-pass) =====
+### [after @ f259e3b07e] key check on the running API process (/proc/<pid>/environ, secret truncated)
+pid 3074731 TURNSTILE_SECRET_KEY=1x… TURNSTILE_SITE_KEY=1x00000000000000000000AA 
+pid 3074733 TURNSTILE_SECRET_KEY=1x… TURNSTILE_SITE_KEY=1x00000000000000000000AA 
+pid 3117697 
 
+### [after, keys=always-pass @ f259e3b07e] browser log-in, lane p10448-login2: the action's own request list after pressing Log in
+landed on https://app.feat-password-sign-in-human-check.langwatch.localhost/support-QsO6yD
+#190 GET /api/trpc/identity.joinRequests.mine 200 63ms
+#191 GET /api/trpc/governance.resolveHome?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 86ms
+#192 GET /api/trpc/twoStepVerification.standing?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 73ms
+#210 GET /api/trpc/user.secureAccountNudge?input=%7B%7D 200 23ms
+#223 GET /api/trpc/identity.mySignInGovernance?input=%7B%7D 200 20ms
+#261 GET /api/trpc/home.getRecentItems?input=%7B%22projectId%22%3A%22local_project_000000DSRlgbFUTqhukAWnoQsO6yD%22%2C%22limit%22%3A12%7D 200 45ms
+#262 GET /api/trpc/integrationsChecks.getCheckStatus?input=%7B%22projectId%22%3A%22local_project_000000DSRlgbFUTqhukAWnoQsO6yD%22%7D 200 68ms
+#263 GET /api/trpc/featureFlag.isEnabled?input=%7B%22flag%22%3A%22release_langy_enabled%22%2C%22projectId%22%3A%22local_project_000000DSRlgbFUTqhukA… 200 27ms
+#264 GET /api/trpc/user.getNotificationPreference?input=%7B%22topic%22%3A%22langy%22%7D 200 28ms
+#271 GET /api/trpc/ops.upgrade.attentionNotice 200 57ms
+#272 GET /api/trpc/seatRequest.listOpen?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 64ms
+#273 GET /api/trpc/identity.joinRequests.pending?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 60ms
+#274 GET /api/trpc/identity.joinRequests.joining?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 58ms
+#275 GET /api/trpc/identity.joinRequests.automaticJoins?input=%7B%22organizationId%22%3A%22local_organization_000000DSRlgbFUTqhukAWnoQsO6y4%22%7D 200 58ms
+#276 GET /api/trpc/analytics.getTimeseries?input=%7B%22projectId%22%3A%22local_project_000000DSRlgbFUTqhukAWnoQsO6yD%22%2C%22startDate%22%3A17942688… 200 128ms
+console errors: ['[error] uncaught Paper Shaders: WebGL is not supported in this browser']
+
+### [after, keys=always-pass @ f259e3b07e] browser log-in, lane p10448-login3, with window.fetch wrapped to note whether the sign-in request carried x-turnstile-token (presence and length only)
+landed on: https://app.feat-password-sign-in-human-check.langwatch.localhost/support-QsO6yD
+recorded: {"url":"https://app.feat-password-sign-in-human-check.langwatch.localhost/support-QsO6yD","value":null}
+#90 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/edpme/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 104ms
+#93 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/bvitm/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 96ms
+#94 POST /api/auth/sign-in/email 200 123ms
+
+note: the wrapper recorded nothing (value null): the auth client keeps its own fetch reference, so header presence is not readable this way. The next entry is the decisive check on the same running stack.
+
+### [after, keys=always-pass, same stack as the browser log-in above @ f259e3b07e] password sign-in, no token, right password
+$ curl -sk -X POST https://app.feat-password-sign-in-human-check.langwatch.localhost/api/auth/sign-in/email -H 'Origin: https://app.feat-password-sign-in-human-check.langwatch.localhost' -H 'Content-Type: application/json' -d '{"email":"admin@mail.langwatch.localhost","password":"<admin password>"}'
+HTTP 403  code=auth_human_check_failed  session-cookie-set=no
+body: {"type":"permission_denied","code":"auth_human_check_failed","message":"The request carried no human check token.","retryable":false,"trace_id":"228301ed9488522c2f3a393282aa4472","span_id":"747bfab6a07ee5eb","trace":{"traceId":"228301ed9488522c2f3a393282aa4472","spanId":"747bfab6a07ee5eb"},"tips":["
+
+===== AFTER, browser sign-up (keys=always-pass) =====
 ### [after, keys=always-pass] browser sign-up (lane p10448-signup) as new-person@acme.test, network:
 #87 GET challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/zsj0p/1x00000000000000000000AA/light/fbE/new/normal?lang=auto 200 112ms
 #91 POST /api/trpc/auth.requestSignUpVerification 200 161ms
