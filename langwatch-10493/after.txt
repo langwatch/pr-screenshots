@@ -1,0 +1,27 @@
+# after-proof: org on its own ClickHouse, hung tunnel socket
+machine: Linux 7.0.0-48-generic x86_64, 12 cores, 31 GiB RAM, free disk 609G
+node v24.23.0, clickhouse 25.8.33.6 x2 (shared :38123, org-own :48123 behind proxy :47123)
+code: 81941fa349 (fix), CLICKHOUSE_MAX_OPEN_CONNECTIONS=8
+
+code: 81941fa349
+== AFTER: fixed code, no fault (2026-12-10T12:15:13.569Z) wall 3 s
+  2 x ACME POST /api/traces/search -> 200    289..336 ms
+  2 x ACME GET /api/v1/traces -> 200    339..341 ms
+  3 x OTHER POST /api/traces/search -> 200    97..102 ms
+## stale socket sequence (proxy forgets connections idle >1 s)
+get 1: 200 0.072307s
+get 2: 200 0.068238s
+get 3: 200 0.065249s
+== AFTER: fixed code, gateway drops idle sockets after 1 s, pool 8 (2026-12-10T12:15:23.698Z) wall 3 s
+  8 x ACME POST /api/traces/search -> 200    417..488 ms
+  8 x ACME GET /api/v1/traces -> 200    416..497 ms
+  6 x OTHER POST /api/traces/search -> 200    107..113 ms
+== AFTER: fixed code, gateway forwards nothing, pool 8 (2026-12-10T12:16:27.347Z) wall 60 s
+  2 x ACME POST /api/traces/search -> 503 clickhouse_unavailable | Database temporarily unavailable   30119..38406 ms
+  2 x ACME GET /api/v1/traces -> 503 clickhouse_unavailable | Database temporarily unavailable   60076..60077 ms
+  3 x OTHER POST /api/traces/search -> 200    104..104 ms
+== AFTER: fixed code, gateway forwards nothing, ACME burst fills its 8 slots (2026-12-10T12:17:27.560Z) wall 60 s
+  8 x ACME POST /api/traces/search -> 503 clickhouse_overloaded | Too many queries in flight   20127..20161 ms
+  2 x ACME GET /api/v1/traces -> 503 clickhouse_overloaded | Too many queries in flight   50108..50111 ms
+  6 x ACME GET /api/v1/traces -> 503 clickhouse_unavailable | Database temporarily unavailable   60131..60140 ms
+  6 x OTHER POST /api/traces/search -> 200    110..113 ms
