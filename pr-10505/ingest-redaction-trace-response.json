@@ -1,13 +1,13 @@
 {
-  "trace_id": "b09270abe0707828083a3875336fa794",
+  "trace_id": "05ed2d68c5229a5b7a5f5a2709d55d2a",
   "project_id": "project_0005UAmv2mo2ng97Nm7wQO9KSzJPG",
   "metadata": {
     "langwatch.read.still_ingesting": "true"
   },
   "timestamps": {
     "started_at": 1796936412569,
-    "inserted_at": 1796939048465,
-    "updated_at": 1796939048465
+    "inserted_at": 1796939805868,
+    "updated_at": 1796939805868
   },
   "metrics": {
     "first_token_ms": null,
@@ -22,12 +22,12 @@
     {
       "span_id": "07ad0413a9f36886",
       "parent_id": null,
-      "trace_id": "b09270abe0707828083a3875336fa794",
+      "trace_id": "05ed2d68c5229a5b7a5f5a2709d55d2a",
       "type": "llm",
       "name": "chat-reply",
       "input": {
         "type": "text",
-        "value": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET]\""
+        "value": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET], path: GET /agents/agent_000000DSUx4UGfCpVOBd4uE0mwEL2/messages/message_000000DSUx4UGfCpVOBd4uE0mwEL2, model=cache_sk-learn-random-forest-v2\""
       },
       "output": {
         "type": "text",
@@ -45,7 +45,7 @@
           "span": {
             "type": "llm"
           },
-          "input": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET]\"",
+          "input": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET], path: GET /agents/agent_000000DSUx4UGfCpVOBd4uE0mwEL2/messages/message_000000DSUx4UGfCpVOBd4uE0mwEL2, model=cache_sk-learn-random-forest-v2\"",
           "output": "\"ok, replied to message_000000DSUx4UGfCpVOBd4uE0mwEL2\""
         },
         "gen_ai": {
@@ -60,6 +60,6 @@
   ],
   "evaluations": [],
   "ascii_tree": ".\n└── llm: chat-reply (null)\n",
-  "platformUrl": "https://app.fix-redaction-laze-id-prefixes.langwatch.localhost/personal-local-dev-ad-dodzco/traces/b09270abe0707828083a3875336fa794?t=1796936412569",
+  "platformUrl": "https://app.fix-redaction-laze-id-prefixes.langwatch.localhost/personal-local-dev-ad-dodzco/traces/05ed2d68c5229a5b7a5f5a2709d55d2a?t=1796936412569",
   "still_ingesting": true
 }
