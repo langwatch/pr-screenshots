@@ -1,0 +1,15 @@
+# local stack fix-memory-tip, branch fix/lwql-memory-exceeded-tip @ 91121ac, maxMemoryUsageBytes temporarily 5_000_000 (scaffolding, reverted)
+$ curl -sk -i -X POST https://app.fix-memory-tip.langwatch.localhost/api/v1/query -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{"sql":"SELECT length(groupArray(concat(toString(ResourceAttributes), toString(SpanAttributes), a.SpanId, b.TraceId))) AS n FROM spans a CROSS JOIN spans b WHERE a.StartTime > 0","projects":"all"}'
+HTTP/1.1 200 Connection Established
+HTTP/2 422 
+content-type: application/json
+{
+ "type": "unprocessable_entity",
+ "code": "query_memory_exceeded",
+ "message": "Query exceeded its memory limit and was aborted",
+ "tips": [
+  "Leave out wide columns such as attributes, input, output or log bodies",
+  "Aggregate in the query rather than reading raw rows",
+  "If you are reading traces, use trace_metrics, which reads far less"
+ ]
+}
