@@ -1,0 +1,21 @@
+# before-proof: org on its own ClickHouse, hung tunnel socket
+machine: Linux 7.0.0-48-generic x86_64, 12 cores, 31 GiB RAM, free disk 609G
+node v24.23.0, clickhouse 25.8.33.6 x2 (shared :38123, org-own :48123 behind proxy :47123)
+code: cf669cff48 (origin/main), CLICKHOUSE_MAX_OPEN_CONNECTIONS=8
+doc: dev/docs/LOCAL_STACK.md (haven, LANGWATCH_HAVEN_CH=0), harness: harness.mjs, proxy: blackhole-proxy.mjs
+
+## 1. stale socket (proxy forgets connections idle >1 s)
+get 1: 200 0.27s / get 2: 200 30.96s / get 3: 200 31.24s
+
+== BEFORE: old code, gateway drops idle sockets after 1 s, pool 8 (2026-12-10T11:48:57.674Z) wall 31 s
+  1 x ACME POST /api/traces/search -> 200    31097..31097 ms
+  8 x ACME GET /api/v1/traces -> 200    30944..31200 ms
+  7 x ACME POST /api/traces/search -> 503 clickhouse_overloaded | Too many queries in flight   20082..20133 ms
+  6 x OTHER POST /api/traces/search -> 503 clickhouse_overloaded | Too many queries in flight   20129..20150 ms
+
+## 2. gateway forwards nothing
+== BEFORE: old code, gateway forwards nothing, pool 8 (2026-12-10T11:54:08.320Z) wall 300 s
+  2 x ACME POST /api/traces/search -> 500 internal_error | An unknown error occurred   158317..158477 ms
+  2 x ACME GET /api/v1/traces -> 0 client: TimeoutError   300001..300001 ms
+  3 x OTHER POST /api/traces/search -> 503 clickhouse_overloaded | Too many queries in flight   20032..20034 ms
+org-own ClickHouse query_log, trace_summaries finished in window: 0 queries
