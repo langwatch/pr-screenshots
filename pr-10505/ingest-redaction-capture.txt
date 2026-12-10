@@ -1,16 +1,16 @@
-# PR 10505 live ingest proof (local haven stack running 8ee6b25d76b, 2026-12-10T21:44:19Z)
+# PR 10505 live ingest proof (local haven stack running 610983057b6, 2026-12-10T21:56:59Z)
 
-## 1. Ingest: POST /api/otel/v1/traces (OTLP JSON), trace b09270abe0707828083a3875336fa794
+## 1. Ingest: POST /api/otel/v1/traces (OTLP JSON), trace 05ed2d68c5229a5b7a5f5a2709d55d2a
 langwatch.input sent (synthetic key bodies shortened here so this file carries no key material):
-Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is sk-proj-FAKE<36 synthetic chars>, glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_sk-proj-FAKE<36 synthetic chars>, named: agent_token_<40 synthetic chars>
+Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is sk-proj-FAKE<36 synthetic chars>, glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_sk-proj-FAKE<36 synthetic chars>, named: agent_token_<40 synthetic chars>, path: GET /agents/agent_000000DSUx4UGfCpVOBd4uE0mwEL2/messages/message_000000DSUx4UGfCpVOBd4uE0mwEL2, model=cache_sk-learn-random-forest-v2
 
 response:
 {"status":200,"body":{"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}}
 
-## 2. Read back: GET /api/traces/b09270abe0707828083a3875336fa794
+## 2. Read back: GET /api/traces/05ed2d68c5229a5b7a5f5a2709d55d2a
 status: 200
 stored span input and output (raw from the response body):
-Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET]
+Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET], named: [SECRET], path: GET /agents/agent_000000DSUx4UGfCpVOBd4uE0mwEL2/messages/message_000000DSUx4UGfCpVOBd4uE0mwEL2, model=cache_sk-learn-random-forest-v2
 ok, replied to message_000000DSUx4UGfCpVOBd4uE0mwEL2
 
 occurrences of 'sk-proj' or the synthetic key body in the stored trace response: 0
