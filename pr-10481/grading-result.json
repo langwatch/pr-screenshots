@@ -1,0 +1,20 @@
+{
+  "scenarioRunId": "scenariorun_8e22cf990c16dc038496f6a0dd6164a9",
+  "status": "SUCCESS",
+  "verdict": "success",
+  "evaluations": [
+    {
+      "evaluatorId": "evaluator_000000DSTQHp1UOoccMPR7CKh2kyX",
+      "name": "refund-call-evidence",
+      "status": "passed",
+      "required": true,
+      "passed": true,
+      "score": 1,
+      "label": "refund-evidence-seen",
+      "details": "tool input read by grading: '{\"order_id\":\"A-1042\",\"amount_usd\":25}'",
+      "inputs": {
+        "tool_input": "{\"order_id\":\"A-1042\",\"amount_usd\":25}"
+      }
+    }
+  ]
+}
