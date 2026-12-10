@@ -1,0 +1,73 @@
+{
+  "trace_id": "ab826a9bfa5c01f4796cb244e10e1cce",
+  "project_id": "project_0005UAmv2mo2ng97Nm7wQO9KSzJPG",
+  "metadata": {
+    "service.name": "redaction-proof",
+    "langwatch.api_key.id": "PPGfd1pLEpZHYYLH47AC_",
+    "langwatch.reserved.output_source": "explicit",
+    "langwatch.reserved.input_span_start_ms": "0"
+  },
+  "timestamps": {
+    "started_at": 1796936412569,
+    "inserted_at": 1796937492623,
+    "updated_at": 1796937492628
+  },
+  "input": {
+    "value": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], and glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET]\""
+  },
+  "output": {
+    "value": "\"ok, replied to message_000000DSUx4UGfCpVOBd4uE0mwEL2\""
+  },
+  "metrics": {
+    "first_token_ms": null,
+    "total_time_ms": 500,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tokens_estimated": false,
+    "total_cost": null
+  },
+  "error": null,
+  "spans": [
+    {
+      "span_id": "07ad0413a9f36886",
+      "parent_id": null,
+      "trace_id": "ab826a9bfa5c01f4796cb244e10e1cce",
+      "type": "llm",
+      "name": "chat-reply",
+      "input": {
+        "type": "text",
+        "value": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], and glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET]\""
+      },
+      "output": {
+        "type": "text",
+        "value": "\"ok, replied to message_000000DSUx4UGfCpVOBd4uE0mwEL2\""
+      },
+      "error": null,
+      "timestamps": {
+        "started_at": 1796936412569,
+        "finished_at": 1796936413069,
+        "first_token_at": null
+      },
+      "metrics": null,
+      "params": {
+        "langwatch": {
+          "span": {
+            "type": "llm"
+          },
+          "input": "\"Reply in channel_000000DSUx4UGfCpVOBd4uE0mwEL2 to message_000000DSUx4UGfCpVOBd4uE0mwEL2, my key is [SECRET], and glued: message_000000DSUx4UGfCpVOBd4uE0mwEL2_[SECRET]\"",
+          "output": "\"ok, replied to message_000000DSUx4UGfCpVOBd4uE0mwEL2\""
+        },
+        "gen_ai": {
+          "operation": {
+            "name": "chat"
+          }
+        }
+      },
+      "model": null,
+      "vendor": null
+    }
+  ],
+  "evaluations": [],
+  "ascii_tree": ".\n└── llm: chat-reply (null)\n",
+  "platformUrl": "https://app.fix-redaction-laze-id-prefixes.langwatch.localhost/personal-local-dev-ad-dodzco/traces/ab826a9bfa5c01f4796cb244e10e1cce?t=1796936412569"
+}
