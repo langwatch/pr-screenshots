@@ -1,13 +1,13 @@
 {
-  "trace_id": "05ed2d68c5229a5b7a5f5a2709d55d2a",
+  "trace_id": "4eba9334280a0da435dc32c1eec3f1b2",
   "project_id": "project_0005UAmv2mo2ng97Nm7wQO9KSzJPG",
   "metadata": {
     "langwatch.read.still_ingesting": "true"
   },
   "timestamps": {
     "started_at": 1796936412569,
-    "inserted_at": 1796939805868,
-    "updated_at": 1796939805868
+    "inserted_at": 1796941041229,
+    "updated_at": 1796941041229
   },
   "metrics": {
     "first_token_ms": null,
@@ -22,7 +22,7 @@
     {
       "span_id": "07ad0413a9f36886",
       "parent_id": null,
-      "trace_id": "05ed2d68c5229a5b7a5f5a2709d55d2a",
+      "trace_id": "4eba9334280a0da435dc32c1eec3f1b2",
       "type": "llm",
       "name": "chat-reply",
       "input": {
@@ -60,6 +60,6 @@
   ],
   "evaluations": [],
   "ascii_tree": ".\n└── llm: chat-reply (null)\n",
-  "platformUrl": "https://app.fix-redaction-laze-id-prefixes.langwatch.localhost/personal-local-dev-ad-dodzco/traces/05ed2d68c5229a5b7a5f5a2709d55d2a?t=1796936412569",
+  "platformUrl": "https://app.fix-redaction-laze-id-prefixes.langwatch.localhost/personal-local-dev-ad-dodzco/traces/4eba9334280a0da435dc32c1eec3f1b2?t=1796936412569",
   "still_ingesting": true
 }
