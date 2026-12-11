@@ -1,0 +1,15 @@
+Raw capture: CI job sdk-javascript / e2e on PR 10527 head 99d125c (conclusion: success)
+Job: https://github.com/langwatch/langwatch/actions/runs/48874474805/job/150300025057
+Model: sdks/typescript/__tests__/e2e/sdk-app/support/journey.ts:11 at 99d125c: export const JOURNEY_MODEL = "openai/gpt-6-luna"; (the scenario's simulator and judge; the CI log does not print the model name)
+Masked: agent id -> <agent-id>, agent name suffix -> <agent>, runner host -> <runner>.
+Whole log: 0 lines contain 'has been deprecated'; 1 line contains 'gpt-5-mini' (the checkout line naming this commit's subject).
+---- lines from the job log, verbatim except masking ----
+7028:2026-12-11T21:08:11.7902650Z stdout | __tests__/e2e/sdk-app/05-agent-from-code.e2e.test.ts
+7031:2026-12-11T21:08:11.8648186Z stdout | __tests__/e2e/sdk-app/05-agent-from-code.e2e.test.ts > given an agent defined in the application's own code > when a test suite runs a scenario against it > reaches a terminal run status and the handler was called (OPENAI_API_KEY not set skips this)
+7032:2026-12-11T21:08:11.8651816Z [LangWatch] connected to LangWatch over HTTP long polling at http://localhost:5560/api/v1/agents/connect
+7033:2026-12-11T21:08:11.8654481Z [LangWatch] agent "sdk-app-agent-<agent>" (development) is online: localhost:5560/local-dev-project/agents?drawer.open=agentConnectedDetail&drawer.agentId=<agent-id>
+7034:2026-12-11T21:08:11.8657022Z [LangWatch] agent "sdk-app-agent-<agent>" is scoped to this machine (<runner>); anyone in the project can target it
+7094:2026-12-11T21:08:39.4668988Z stdout | __tests__/e2e/sdk-app/05-agent-from-code.e2e.test.ts
+7097:2026-12-11T21:08:39.4680139Z  ✓ __tests__/e2e/sdk-app/05-agent-from-code.e2e.test.ts (1 test) 27681ms
+7102:2026-12-11T21:08:39.4753433Z  Test Files  28 passed (28)
+7103:2026-12-11T21:08:39.4755460Z       Tests  174 passed | 1 expected fail (175)
