@@ -1,0 +1,79 @@
+$ cd /tmp/t73s && node run.mjs 2>&1 | grep -v -E "Warn|trace-warn"
+
+script that ran: (/tmp/t73s/run.mjs, verbatim; no literal secret appears in it: the admin login is read from the stack log at runtime and the key stays in the `token` variable)
+----
+process.env.NODE_TLS_REJECT_UNAUTHORIZED="0";
+import fs from "node:fs";
+const R="/home/ubuntu/worktrees/langwatch/.worktrees/feat-feat-langy-dashboard-design-kit";
+const base="https://app.feat-feat-langy-dashboard-design-kit.langwatch.localhost";
+const log=fs.readFileSync(R+"/.haven/logs/feat-feat-langy-dashboard-design-kit.log","utf8");
+const m=log.match(/adminLogin="([^ ]+) \/ ([^"]+)"/);
+const r=await fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{"content-type":"application/json",origin:base},body:JSON.stringify({email:m[1],password:m[2]})});
+const cookie=r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");
+const PID="project_0005eXgZwC9n6X6qhPpgB2eOBejn8", BID="dashboard_000000DSVCbIChXbaAFedEHj7slSU";
+const c=await fetch(base+"/api/trpc/apiKey.create",{method:"POST",headers:{cookie,origin:base,"content-type":"application/json"},body:JSON.stringify({organizationId:"local-dev-organization",name:"t73 raw proof",keyType:"service",permissionMode:"all",bindings:[{role:"MEMBER",scopeType:"PROJECT",scopeId:PID}]})});
+const ct=await c.text(); if(c.status!==200){console.log("create failed",c.status,ct.replace(/(sk|ik|vk)-lw-[\w-]+/g,"<key>").slice(0,400));process.exit(1);}
+const {token,apiKey}=JSON.parse(ct).result.data;
+console.log("keyId",apiKey.id,"project",PID);
+const out=[];
+const call=async(path)=>{const x=await fetch(base+path,{headers:{"X-Auth-Token":token}});const t=await x.text();let j;try{j=JSON.parse(t)}catch{j=t.slice(0,200)}return {status:x.status,j};};
+const arr=j=>Array.isArray(j)?j:(j?.data??j?.dashboards??j?.widgets??[]);
+const b=await call("/api/v1/dashboards");
+out.push(`$ curl -s -H "X-Auth-Token: $LANGWATCH_API_KEY" ${base}/api/v1/dashboards`,`HTTP ${b.status}`,JSON.stringify(arr(b.j).map(d=>({id:d.id,name:d.name})),null,1));
+const w=await call(`/api/v1/dashboards/${BID}/widgets`);
+out.push("",`$ curl -s -H "X-Auth-Token: $LANGWATCH_API_KEY" ${base}/api/v1/dashboards/${BID}/widgets`,`HTTP ${w.status}`,JSON.stringify(arr(w.j).map(x=>({id:x.id,name:x.name,code_first_3_lines:(x.definition?.code??"").split("\n").slice(0,3),contains_function_StatusTile:(x.definition?.code??"").includes("function StatusTile"),query_names:(x.definition?.queries??[]).map(q=>q.name)})),null,1));
+let s=out.join("\n")+"\n"; s=s.split(token).join("<key>");
+fs.writeFileSync("/home/ubuntu/workspace/t73/proof/api-capture.txt",s);
+console.log(b.status,w.status);
+----
+Note: the "$ curl" strings inside the script are labels it built; no curl ran. The script used node fetch with header X-Auth-Token.
+
+output (this script's summary, not the raw HTTP response): (stdout printed by the script, verbatim)
+----
+keyId Kq57xfm14ccfbW6GubHbi project project_0005eXgZwC9n6X6qhPpgB2eOBejn8
+200 200
+----
+
+file the script wrote to this path on that run (its computed summary, verbatim, replaced by this rewrite):
+----
+$ curl -s -H "X-Auth-Token: $LANGWATCH_API_KEY" https://app.feat-feat-langy-dashboard-design-kit.langwatch.localhost/api/v1/dashboards
+HTTP 200
+[
+ {
+  "id": "dashboard_000000DSVCbIChXbaAFedEHj7slSU",
+  "name": "Is my agent healthy?"
+ }
+]
+
+$ curl -s -H "X-Auth-Token: $LANGWATCH_API_KEY" https://app.feat-feat-langy-dashboard-design-kit.langwatch.localhost/api/v1/dashboards/dashboard_000000DSVCbIChXbaAFedEHj7slSU/widgets
+HTTP 200
+[
+ {
+  "id": "widget_000000DSVCbP49gQXLPo7K71rr42j",
+  "name": "Errors in this period",
+  "code_first_3_lines": [
+   "/* oxlint-disable no-unused-vars -- a prelude pasted above each widget, which uses what it needs */",
+   "import { ResponsiveContainer, LineChart, Line, ReferenceLine, YAxis, Tooltip } from \"recharts\";",
+   "// Widget kit: paste it whole at the top of each widget file until widgets can share code."
+  ],
+  "contains_function_StatusTile": true,
+  "query_names": [
+   "errors_now",
+   "errors_before"
+  ]
+ },
+ {
+  "id": "widget_000000DSVCbP49gQXLPo7K71rr42l",
+  "name": "Traces per day",
+  "code_first_3_lines": [
+   "/* oxlint-disable no-unused-vars -- a prelude pasted above each widget, which uses what it needs */",
+   "import { ResponsiveContainer, LineChart, Line, ReferenceLine, YAxis, Tooltip } from \"recharts\";",
+   "// Widget kit: paste it whole at the top of each widget file until widgets can share code."
+  ],
+  "contains_function_StatusTile": true,
+  "query_names": [
+   "daily_traces"
+  ]
+ }
+]
+----
