@@ -16,21 +16,21 @@ $ config-proof.sh  # exact names read from the running app process, keys never s
 
 == (a) email-and-password sign-up, installation without mail: account is unconfirmed
    person P (sign-up form calls), person Q (same), both still unconfirmed at this point
-{"at":"2026-12-11T13:54:01.625+00:00","method":"POST","path":"/v1/identify","upstreamStatus":200,"body":{"userId":"NoicRArW8jTx1w1qy61Vj","traits":{"email":"p***@example.com","email_verified":false,"createdAt":1796997239}}}
-{"at":"2026-12-11T13:54:16.651+00:00","method":"POST","path":"/v1/identify","upstreamStatus":200,"body":{"userId":"63iEwZDoPvOZ8eEt5qxMh","traits":{"email":"p***@example.com","email_verified":false,"createdAt":1796997251}}}
+{"at":"2026-12-11T13:54:01.625+00:00","method":"POST","path":"/v1/identify","upstreamStatus":200,"body":{"userId":"P","traits":{"email":"p***@example.com","email_verified":false,"createdAt":1796997239}}}
+{"at":"2026-12-11T13:54:16.651+00:00","method":"POST","path":"/v1/identify","upstreamStatus":200,"body":{"userId":"Q","traits":{"email":"p***@example.com","email_verified":false,"createdAt":1796997251}}}
 
 == (b) P asks for a sign-up link again (mail now on), opens it from mailsim: unfinished account adopted
-{"at":"2026-12-11T13:58:22.891+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"NoicRArW8jTx1w1qy61Vj","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
+{"at":"2026-12-11T13:58:22.891+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"P","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
    reopened the same link afterwards: "Your account is ready"; no second call (1 email_verified call for P)
 
 == (c) Q completes a mailed password reset (adoptByPasswordReset, then markEmailConfirmed)
-{"at":"2026-12-11T14:00:23.930+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"63iEwZDoPvOZ8eEt5qxMh","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
+{"at":"2026-12-11T14:00:23.930+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"Q","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
 
 totals in catcher log: identify false x2 (P,Q) | batch email_verified true x1 per person | nothing else (one /v1/probe self-test)
 
 == (d) AC4: a refused email_verified identify fails the job, and the retry sends exactly one more
    R signed up without mail, then adopted by the sign-up link; the catcher refuses the first email_verified batch with 503
-{"at":"2026-12-11T14:23:05.753+00:00","method":"POST","path":"/v1/batch","answered":503,"refused":true,"body":{"batch":[{"type":"identify","userId":"pp84lyXL31pzxS2A6W-ph","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
-{"at":"2026-12-11T14:23:10.862+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"pp84lyXL31pzxS2A6W-ph","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
+{"at":"2026-12-11T14:23:05.753+00:00","method":"POST","path":"/v1/batch","answered":503,"refused":true,"body":{"batch":[{"type":"identify","userId":"R","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
+{"at":"2026-12-11T14:23:10.862+00:00","method":"POST","path":"/v1/batch","upstreamStatus":200,"body":{"batch":[{"type":"identify","userId":"R","traits":{"email_verified":true,"email":"p***@example.com"}}]}}
    job: nurturing.userEmailVerified attempt 1 failed on the 503, re-staged; the retry above got 200 (details: case-d-outbox.txt)
    reopened R's link at 2026-12-11T14:24:27.044Z: no further call for R (checked 14:25:32Z, catcher running)
