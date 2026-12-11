@@ -1,0 +1,103 @@
+# PR 10499 extended live proof (proof10499c). Head fb41b657313. Captured 2026-12-11 (UTC evening).
+# Stack: ~/go/bin/haven up --agent -d --no-seed, run from the PR worktree; torn down with ~/go/bin/haven down from the same worktree.
+# Project: tools-privacy-proof-10499 (org s1-startup-1, seeded). Viewers: member = seeded login s1-startup-1.u2 (no tool access), admin = the stack's admin login.
+# Passwords/tokens were never printed or saved; sessions came from `haven browser login --as ... --out <file>` (state files deleted afterwards);
+# throwaway service keys p10499c-* were minted, used in-process and revoked; only their ids appear below.
+# Policy applied (project scope, via dataPrivacy.setForScope): tools = restrict, audience = Admins + the key named "inside". input/output = capture.
+# Commands (scripts in ./bin: lw.py helper, setup.py, setup2.py, setup_common.py, evidence.py):
+#   python3 bin/setup.py    -> mints p10499c-{ingest,outside,inside}, sets the policy, POSTs OTLP JSON to /api/otel/v1/traces (X-Auth-Token), reads GET /api/traces/{id} and /transcript with outside and inside keys, revokes keys
+#   python3 bin/setup2.py   -> same for a tool-rooted trace T3 (root span type tool, child model call gives it a headline), keys p10499c-*2
+#   python3 bin/evidence.py -> summarises REST files and calls tRPC as each viewer: codingAgents.sessionGroups, traces.traceEvents, traces.getTracesByThreadId
+#   haven browser open/goto/click/hover/screenshot --lane p10499c-m|p10499c-a (--as <seeded member login> | admin) for the drawer PNGs
+# Trace T1 = agent.run -> chat (llm, tool_calls + tool turn + gen_ai.tool.definitions + gen_ai.tool.message span event) + lookup_balance (tool span).
+# T2 = lone tool-rooted span (no headline). T3 = tool-rooted trace with a child chat span. All three share session p10499c-session-1.
+# Marker strings (synthetic): acct-p10499c-0001, balance 4242, DEFINITION-DESCRIPTION-p10499c, DEFINITION-PARAM-p10499c.
+
+############ setup.out
+keys minted (ids only): {"ingest": "fQMQOZKBQp7hKM_MXMFbA", "outside": "smSz5rGXAZcVh3sVL3WCJ", "inside": "0P1oxN_5qJxxoZJ_PS67Q"}
+setForScope 200 {"disposition": "restrict", "audience": {"admins": true, "apiKeyIds": ["<inside-key-id>"]}}
+ingest 1 HTTP 200 {"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+ingest 2 HTTP 200 {"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+REST inside trace1 HTTP 200 after 1 tries
+REST inside trace2 HTTP 200 after 1 tries
+REST inside transcript1 HTTP 200
+REST outside trace1 HTTP 200 after 1 tries
+REST outside trace2 HTTP 200 after 1 tries
+REST outside transcript1 HTTP 200
+revoke ingest 200
+revoke outside 200
+revoke inside 200
+
+############ setup2.out
+keys minted (ids only): {"ingest": "GGjl5li1Vg0mNp29oS0SI", "outside": "e9xKRAOI-MN4I-igbFlFv", "inside": "T11dccqTgo1dTHqhllpS_"}
+setForScope 200
+ingest HTTP 200 {"message":"Trace received successfully.","partialSuccess":{"rejectedSpans":0,"errorMessage":""}}
+REST inside trace3 HTTP 200 after 1 tries
+REST outside trace3 HTTP 200 after 1 tries
+revoke ingest 200
+revoke outside 200
+revoke inside 200
+
+############ evidence.out
+# CLAIM 1 and 4 (REST): GET /api/traces/{T1}, span reads, by key class; keys: p10499c-outside (not in audience) vs p10499c-inside (named in the tools audience). Both service keys bound MEMBER on the project; both revoked afterwards.
+
+== outside: counts over the whole response {'marker_hits': 0, 'REDACTED': 14}
+  llm span input messages: [{"role": "user", "content": "What is my savings balance?"}, {"role": "assistant", "content": null, "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "lookup_balance", "arguments": "[REDACTED] (visible to Admins)"}}]}, {"role": "tool", "tool_call_id": "call_1", "content": "[REDACTED] (visible to Admins)"}]
+  llm span gen_ai.tool.definitions: [{"type": "function", "name": "lookup_balance", "description": "[REDACTED] (visible to Admins)", "parameters": "[REDACTED] (visible to Admins)"}]
+  tool span 'lookup_balance' input : {"type": "text", "value": "[REDACTED] (visible to Admins)"}
+  tool span 'lookup_balance' output: {"type": "text", "value": "[REDACTED] (visible to Admins)"}
+  tool span gen_ai.tool.call: {"arguments": "[REDACTED] (visible to Admins)", "result": "[REDACTED] (visible to Admins)"}
+
+== inside: counts over the whole response {'marker_hits': 14, 'REDACTED': 0}
+  llm span input messages: [{"role": "user", "content": "What is my savings balance?"}, {"role": "assistant", "content": null, "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "lookup_balance", "arguments": "{\"account\": \"acct-p10499c-0001\"}"}}]}, {"role": "tool", "tool_call_id": "call_1", "content": "balance 4242"}]
+  llm span gen_ai.tool.definitions: [{"type": "function", "name": "lookup_balance", "description": "DEFINITION-DESCRIPTION-p10499c fetch a balance", "parameters": {"type": "object", "properties": {"account": {"type": "string", "description": "DEFINITION-PARAM-p10499c"}}}}]
+  tool span 'lookup_balance' input : {"type": "json", "value": {"account": "acct-p10499c-0001"}}
+  tool span 'lookup_balance' output: {"type": "text", "value": "balance 4242"}
+  tool span gen_ai.tool.call: {"arguments": {"account": "acct-p10499c-0001"}, "result": "balance 4242"}
+
+# CLAIM 3 (REST + sessions list): tool-rooted trace T3 (root span type tool, headline from child model call)
+== outside REST trace3 input/output: {"value": "[REDACTED] (visible to Admins)"} {"value": "[REDACTED] (visible to Admins)"}
+== inside REST trace3 input/output: {"value": "lookup_balance arguments {\"account\": \"acct-p10499c-0001\"}"} {"value": "lookup_balance result balance 4242"}
+== member codingAgents.sessionGroups (the call the Conversations lens makes) HTTP 200: {"conversationId": "p10499c-session-1", "traceCount": 3, "rootSpanType": "tool", "input": null, "output": null, "inputRedacted": true, "outputRedacted": true, "inputVisibleTo": "Admins", "outputVisibleTo": "Admins"}
+== admin codingAgents.sessionGroups (the call the Conversations lens makes) HTTP 200: {"conversationId": "p10499c-session-1", "traceCount": 3, "rootSpanType": "tool", "input": "lookup_balance arguments {\"account\": \"acct-p10499c-0001\"}", "output": "lookup_balance result balance 4242", "inputRedacted": false, "outputRedacted": false, "inputVisibleTo": null, "outputVisibleTo": null}
+
+# CLAIM 2 (drawer reads): traces.traceEvents (Events section) and traces.getTracesByThreadId (conversation) by viewer
+== member traces.traceEvents HTTP 200 {'marker_hits': 0, 'REDACTED': 1}
+   tool message event excerpt: gen_ai.tool.message","attributes":{"content":"[REDACTED] (visible to Admins)","id":"call_1","role":"tool"
+== member traces.getTracesByThreadId HTTP 200 (conversation view data), per trace:
+   trace 1: {'marker_hits': 0, 'REDACTED': 14}  trace-level input={"value": "What is my savings balance?"}
+      span agent agent.run       {'marker_hits': 0, 'REDACTED': 0}
+      span llm   chat            {'marker_hits': 0, 'REDACTED': 8}
+      span tool  lookup_balance  {'marker_hits': 0, 'REDACTED': 6}
+   trace 2: {'marker_hits': 0, 'REDACTED': 6}  trace-level input=null
+      span tool  lookup_balance  {'marker_hits': 0, 'REDACTED': 6}
+   trace 3: {'marker_hits': 6, 'REDACTED': 6}  trace-level input={"value": "[REDACTED] (visible to Admins)"}
+      span tool  lookup_balance  {'marker_hits': 0, 'REDACTED': 4}
+      span llm   chat            {'marker_hits': 6, 'REDACTED': 0}
+== admin traces.traceEvents HTTP 200 {'marker_hits': 1, 'REDACTED': 0}
+   tool message event excerpt: gen_ai.tool.message","attributes":{"content":"balance 4242","id":"call_1","role":"tool"
+== admin traces.getTracesByThreadId HTTP 200 (conversation view data), per trace:
+   trace 1: {'marker_hits': 14, 'REDACTED': 0}  trace-level input={"value": "What is my savings balance?"}
+      span agent agent.run       {'marker_hits': 0, 'REDACTED': 0}
+      span llm   chat            {'marker_hits': 8, 'REDACTED': 0}
+      span tool  lookup_balance  {'marker_hits': 6, 'REDACTED': 0}
+   trace 2: {'marker_hits': 6, 'REDACTED': 0}  trace-level input=null
+      span tool  lookup_balance  {'marker_hits': 6, 'REDACTED': 0}
+   trace 3: {'marker_hits': 12, 'REDACTED': 0}  trace-level input={"value": "lookup_balance arguments {\"account\": \"acct-p10499c-0001\
+      span tool  lookup_balance  {'marker_hits': 4, 'REDACTED': 0}
+      span llm   chat            {'marker_hits': 6, 'REDACTED': 0}
+
+############ UI evidence (haven browser, PNGs in this folder)
+1 member  proof10499c-1-member-tool-span-detail.png : lookup_balance span, banner "Tool calls hidden (visible to Admins)", INPUT and OUTPUT read "[REDACTED] (visible to Admins)", gen_ai.tool.call.argument/result attributes "[REDACTED]"
+1 admin   proof10499c-1-admin-tool-span-detail.png  : same span, banner "Tool calls visible to Admins", INPUT {"account": "acct-p10499c-0001"}, OUTPUT "balance 4242", attributes show the values
+2 member  proof10499c-2-member-trace-events.png     : Summary tab Events: gen_ai.tool.message content "[REDACTED] (visible to Admins)" (id call_1 and role tool stay)
+2 admin   proof10499c-2-admin-trace-events.png      : same event, content "balance 4242"
+2 member  proof10499c-2-member-llm-span-tool-turns.png : chat span INPUT shows only the USER turn; assistant tool call and tool result turns are not shown
+2 admin   proof10499c-2-admin-llm-span-tool-turns.png  : chat span INPUT also shows ASSISTANT "balance 4242" and the lookup_balance call with acct-p10499c-0001
+4 member  proof10499c-4-member-tool-definitions.png : gen_ai.tool.definitions popover: type "function", name "lookup_balance", description and parameters "[REDACTED] (visible to Admins)"
+4 admin   proof10499c-4-admin-tool-definitions.png  : same popover with the full description and parameter schema
+3: the Conversations lens has no input/output preview cell, so there is no PNG; the preview is in the codingAgents.sessionGroups response the lens calls (see evidence above).
+
+############ cleanup
+keys revoked (ids in key-ids.json): all 6 p10499c-* keys, each revoke returned HTTP 200
+policy restored: dataPrivacy.setForScope tools=capture at project scope (an update; effective tools disposition now capture, audience empty)
