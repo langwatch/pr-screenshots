@@ -1,0 +1,101 @@
+# PR 10499 live proof at 0c001c3f547ed52f0d42e99c886d23e649f3b310. Captured: 2026-12-11T16:57:49Z
+# Local haven stack of this worktree. Synthetic trace only.
+# Project policy: input+output = capture; tools = restrict, audience = admins + one service key (INSIDE_KEY).
+# OUTSIDE_KEY and INSIDE_KEY are both MEMBER-bound service keys on the project. Keys, TRACE_ID and APP are shell variables; values masked.
+$ git -C $W rev-parse HEAD
+0c001c3f547ed52f0d42e99c886d23e649f3b310
+
+$ cat $RAW/policy.txt
+setForScope 200
+{"input":"capture","output":"capture","tools":"restrict","toolsAdmins":true,"toolsApiKeys":1}
+
+$ cat $RAW/ingest.status
+ingest HTTP 200
+
+$ curl -sk --noproxy "*" -o outside.json -w "HTTP %{http_code}\n" -H "X-Auth-Token: $OUTSIDE_KEY" "$APP/api/traces/$TRACE_ID"
+HTTP 200
+
+$ jq "$JQ" outside.json
+{
+  "tool_values_visible": 0,
+  "placeholders": 10,
+  "prose": [
+    "What is my savings balance?",
+    "Your savings balance is shown in the app."
+  ]
+}
+
+$ jq "$EV" outside.json
+{
+  "evaluation": {
+    "status": "error",
+    "details": null,
+    "inputs": null,
+    "error": {
+      "has_error": true,
+      "message": "",
+      "stacktrace": []
+    }
+  }
+}
+
+$ jq -c "[.spans[] | {type, name, input, output}]" outside.json
+[{"type":"llm","name":"chat","input":{"type":"chat_messages","value":[{"role":"user","content":"What is my savings balance?"},{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup_balance","arguments":"[REDACTED] (visible to Admins)"}}]},{"role":"tool","tool_call_id":"call_1","content":"[REDACTED] (visible to Admins)"}]},"output":{"type":"chat_messages","value":[{"role":"assistant","content":"Your savings balance is shown in the app."}]}},{"type":"tool","name":"lookup_balance","input":{"type":"text","value":"[REDACTED] (visible to Admins)"},"output":{"type":"text","value":"[REDACTED] (visible to Admins)"}}]
+
+$ curl -sk --noproxy "*" -o inside.json -w "HTTP %{http_code}\n" -H "X-Auth-Token: $INSIDE_KEY" "$APP/api/traces/$TRACE_ID"
+HTTP 200
+
+$ jq "$JQ" inside.json
+{
+  "tool_values_visible": 14,
+  "placeholders": 0,
+  "prose": [
+    "What is my savings balance?",
+    "Your savings balance is shown in the app."
+  ]
+}
+
+$ jq "$EV" inside.json
+{
+  "evaluation": {
+    "status": "error",
+    "details": "Tool lookup_balance returned balance 100 for acct-0000",
+    "inputs": null,
+    "error": {
+      "has_error": true,
+      "message": "lookup_balance failed for acct-0000: balance 100 mismatch",
+      "stacktrace": []
+    }
+  }
+}
+
+$ jq -c "[.spans[] | {type, name, input, output}]" inside.json
+[{"type":"llm","name":"chat","input":{"type":"chat_messages","value":[{"role":"user","content":"What is my savings balance?"},{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup_balance","arguments":"{\"account\":\"acct-0000\"}"}}]},{"role":"tool","tool_call_id":"call_1","content":"balance 100"}]},"output":{"type":"chat_messages","value":[{"role":"assistant","content":"Your savings balance is shown in the app."}]}},{"type":"tool","name":"lookup_balance","input":{"type":"json","value":{"account":"acct-0000"}},"output":{"type":"text","value":"balance 100"}}]
+
+# Filter variables used above:
+# JQ='[.. | strings] as $s | {tool_values_visible: ([$s[] | [scan("acct-0000|balance 100")] | length] | add), placeholders: ([$s[] | [scan("\\[REDACTED\\]")] | length] | add), prose: ([$s[] | scan("What is my savings balance\\?|Your savings balance is shown in the app\\.")] | unique)}'
+# EV='{evaluation: (.evaluations[0] | {status, details, inputs, error})}'
+# Drawer traceEvents response (the tRPC call the open drawer makes), counted per viewer:
+$ [member] traceEvents responses captured: 1
+$ [member] grep -o 'acct-0000' | wc -l  ->  0
+$ [member] grep -o 'balance 100' | wc -l ->  0
+$ [member] grep -o 'json_encoded_event' | wc -l -> 1
+$ [member] evaluation event attribute keys + details/error text:
+["{\"name\":\"balance-check\",\"type\":\"custom\",\"status\":\"error\",\"passed\":null,\"details\":null,\"error\":{\"message\":\"\",\"stacktrace\":[]}}"]
+
+$ [admin] traceEvents responses captured: 1
+$ [admin] grep -o 'acct-0000' | wc -l  ->  3
+$ [admin] grep -o 'balance 100' | wc -l ->  2
+$ [admin] grep -o 'json_encoded_event' | wc -l -> 1
+$ [admin] evaluation event attribute keys + details/error text:
+["{\"name\":\"balance-check\",\"type\":\"custom\",\"status\":\"error\",\"passed\":null,\"details\":\"Tool lookup_balance returned balance 100 for acct-0000\",\"error\":{\"message\":\"lookup_balance failed for acct-0000: balance 100 mismatch\",\"stacktrace\":[\"at lookup_balance(acct-0000)\"]}}"]
+
+
+# Rows created for this capture (all revoked or removed afterwards, see the end of this file):
+{"p10499b-orgadmin (x2, one made in the aborted run)":"<key-id-orgadmin>","p10499b-ingest":"<key-id-ingest>","p10499b-outside":"<key-id-outside>","p10499b-inside":"<key-id-inside>"}  (5 keys in total)
+poll status 200 after 2 tries
+policy: project-scope data-privacy rule (tools=restrict, audience admins + inside key) on the existing proof project
+
+# Cleanup, checked after the capture (admin session, same project):
+$ apiKey.list -> active keys named p10499b-*: 0 | policy rules remaining on the project: 0 | effective tools disposition: capture
+(the first cleanup pass failed on a wrong field name, so the 5 keys were revoked by a second pass; the list above is the check)
