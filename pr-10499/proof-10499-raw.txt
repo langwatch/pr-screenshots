@@ -1,0 +1,29 @@
+# Live REST read of one synthetic trace (lookup_balance tool, 10 tool values: 5x acct-0000, 5x balance 100).
+# Head: 238a93cfc7d03502866d0206b1c3de1fa12337b5   Captured: 2026-12-11T00:54:37Z
+# Project policy: tools = restrict, audience = admins + INSIDE_KEY. Both keys are MEMBER service keys on the project.
+# APP, TRACE_ID and both keys are shell variables; their values are not shown.
+
+$ curl -sk -o outside.json -w 'HTTP %{http_code}\n' -H "X-Auth-Token: $OUTSIDE_KEY" "$APP/api/v1/traces/$TRACE_ID"
+HTTP 200
+$ jq '[.. | strings] as $s | {tool_values_visible: ([$s[] | [scan("acct-0000|balance 100")] | length] | add), placeholders: ([$s[] | [scan("\\[REDACTED\\]")] | length] | add), prose: ([$s[] | scan("What is my savings balance\\?|Your savings balance is shown in the app\\.")] | unique)}' outside.json
+{
+  "tool_values_visible": 0,
+  "placeholders": 10,
+  "prose": [
+    "What is my savings balance?",
+    "Your savings balance is shown in the app."
+  ]
+}
+
+$ curl -sk -o inside.json -w 'HTTP %{http_code}\n' -H "X-Auth-Token: $INSIDE_KEY" "$APP/api/v1/traces/$TRACE_ID"
+HTTP 200
+$ jq '[.. | strings] as $s | {tool_values_visible: ([$s[] | [scan("acct-0000|balance 100")] | length] | add), placeholders: ([$s[] | [scan("\\[REDACTED\\]")] | length] | add), prose: ([$s[] | scan("What is my savings balance\\?|Your savings balance is shown in the app\\.")] | unique)}' inside.json
+{
+  "tool_values_visible": 10,
+  "placeholders": 0,
+  "prose": [
+    "What is my savings balance?",
+    "Your savings balance is shown in the app."
+  ]
+}
+
