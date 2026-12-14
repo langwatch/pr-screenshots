@@ -1,0 +1,10 @@
+# The new test and the package on this PR
+$ cd fix-ch-memory-alert-excludes-lwql && git rev-parse --short HEAD
+1c16be5cb
+$ go test ./tools/errorsignatures/ -run TestMemoryLimitRule -count=1 -v && go test ./tools/errorsignatures/ -count=1
+=== RUN   TestMemoryLimitRuleLeavesOutLangWatchQLOwnRefusals
+--- PASS: TestMemoryLimitRuleLeavesOutLangWatchQLOwnRefusals (0.00s)
+PASS
+ok  	github.com/langwatch/langwatch-saas/tools/errorsignatures	0.007s
+ok  	github.com/langwatch/langwatch-saas/tools/errorsignatures	1.219s
+exit code: 0
