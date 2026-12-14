@@ -1,0 +1,13 @@
+# The new test on main (test file copied in, alerts.json as on main)
+$ cd r13-base && git rev-parse --short HEAD
+35f48d3d0
+$ go test ./tools/errorsignatures/ -run TestMemoryLimitRule -count=1 -v
+=== RUN   TestMemoryLimitRuleLeavesOutLangWatchQLOwnRefusals
+    chmemory_test.go:19: condition does not leave out LangWatchQL's own refusals:
+         got sum(increase(ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED[15m])) unless on() (max(ClickHouseAsyncMetrics_MaxPartCountForPartition) > 300)
+        want clamp_min(sum(increase(ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED[15m])) - (sum(increase(lwql_queries_total{outcome="query_memory_exceeded",target="shared"}[13m] offset 1m)) or on() vector(0)), 0) unless on() (max(ClickHouseAsyncMetrics_MaxPartCountForPartition) > 300)
+--- FAIL: TestMemoryLimitRuleLeavesOutLangWatchQLOwnRefusals (0.00s)
+FAIL
+FAIL	github.com/langwatch/langwatch-saas/tools/errorsignatures	0.006s
+FAIL
+exit code: 1
