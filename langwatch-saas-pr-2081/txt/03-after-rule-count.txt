@@ -1,0 +1,7 @@
+# Rule count (this PR)
+$ cd fix-ch-memory-alert-excludes-lwql && git rev-parse --short HEAD
+1c16be5cb
+$ python3 -I -c "import json; r=json.load(open(\"infrastructure/grafana/alerts.json\")); print(len(r), \"rules in alerts.json;\", sum(x[\"uid\"]==\"ch-memory-limit-exceeded\" for x in r), \"x ch-memory-limit-exceeded; refIds\", [d[\"refId\"] for x in r if x[\"uid\"]==\"ch-memory-limit-exceeded\" for d in x[\"data\"]])" && cd infrastructure/grafana && python3 scripts/check-alert-contract.py 2>/dev/null | tail -1
+74 rules in alerts.json; 1 x ch-memory-limit-exceeded; refIds ['A', 'B', 'C']
+98 alert rules follow the channel contract.
+exit code: 0
