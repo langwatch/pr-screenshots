@@ -1,0 +1,22 @@
+# Rejected variants on the labelled fixture (not in this PR)
+== REJECTED VARIANT: same window [15m], no offset, app labelled: alerts-naive-window.json (fixture on :19093)
+A = clamp_min(sum(increase(ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED[15m])) - (sum(increase(lwql_queries_total{outcome="query_memory_exceeded",target="shared"}[15m])) or on() vector(0)), 0) unless on() (max(ClickHouseAsyncMetrics_MaxPartCountForPartition) > 300)
+condition: last(A) > 100, for 15m, evaluated every 1m
+  P1 dashboard only: 240 LWQL                      A peak    1.0  5s-min    0.0  -> silent
+  P2 mix: 240 LWQL + 150 other                     A peak  151.0  5s-min  150.0  -> FIRES
+  P3 150 other, no app refusal series              A peak  150.0  5s-min  150.0  -> FIRES
+  P4 50 other (under threshold)                    A peak   50.7  5s-min   49.7  -> silent
+  P5 150 other + 60 LWQL on a private dataplane    A peak  150.0  5s-min  150.0  -> FIRES
+  P6 150 other + LWQL bursts of 60 every 4m        A peak  154.2  5s-min   92.1  -> FIRES
+  P7 150 other, parts > 300 (guard)                A peak    0.0  5s-min    0.0  -> silent
+
+== REJECTED VARIANT: no target filter (every LWQL refusal subtracted), app labelled: alerts-no-target.json (fixture on :19093)
+A = clamp_min(sum(increase(ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED[15m])) - (sum(increase(lwql_queries_total{outcome="query_memory_exceeded"}[13m] offset 1m)) or on() vector(0)), 0) unless on() (max(ClickHouseAsyncMetrics_MaxPartCountForPartition) > 300)
+condition: last(A) > 100, for 15m, evaluated every 1m
+  P1 dashboard only: 240 LWQL                      A peak   32.0  5s-min   31.5  -> silent
+  P2 mix: 240 LWQL + 150 other                     A peak  182.0  5s-min  182.0  -> FIRES
+  P3 150 other, no app refusal series              A peak  150.0  5s-min  150.0  -> FIRES
+  P4 50 other (under threshold)                    A peak   50.7  5s-min   49.7  -> silent
+  P5 150 other + 60 LWQL on a private dataplane    A peak   98.0  5s-min   98.0  -> silent
+  P6 150 other + LWQL bursts of 60 every 4m        A peak  214.7  5s-min  152.7  -> FIRES
+  P7 150 other, parts > 300 (guard)                A peak    0.0  5s-min    0.0  -> silent
