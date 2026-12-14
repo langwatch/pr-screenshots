@@ -1,0 +1,15 @@
+# Replay on the fixture with the app as it is today (no target label) (main)
+$ cd r13-base && git rev-parse --short HEAD
+35f48d3d0
+$ python3 -I /home/ubuntu/.baker/session-runtime/keep/langwatch-a19835af/a22ed3ba/R13/scripts/evaluate2.py infrastructure/grafana/alerts.json 19094 1797266515 BEFORE
+== BEFORE: infrastructure/grafana/alerts.json (fixture on :19094)
+A = sum(increase(ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED[15m])) unless on() (max(ClickHouseAsyncMetrics_MaxPartCountForPartition) > 300)
+condition: last(A) > 100, for 15m, evaluated every 1m
+  P1 dashboard only: 240 LWQL                      A peak  240.0  5s-min  239.5  -> FIRES
+  P2 mix: 240 LWQL + 150 other                     A peak  390.0  5s-min  390.0  -> FIRES
+  P3 150 other, no app refusal series              A peak  150.0  5s-min  150.0  -> FIRES
+  P4 50 other (under threshold)                    A peak   50.7  5s-min   49.7  -> silent
+  P5 150 other + 60 LWQL on a private dataplane    A peak  150.0  5s-min  150.0  -> FIRES
+  P6 150 other + LWQL bursts of 60 every 4m        A peak  398.3  5s-min  336.2  -> FIRES
+  P7 150 other, parts > 300 (guard)                A peak    0.0  5s-min    0.0  -> silent
+exit code: 0
