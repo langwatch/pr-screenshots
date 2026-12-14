@@ -1,0 +1,33 @@
+# One refused query = one ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED increment
+# clickhouse-server 26.8.36.3 in docker (127.0.0.1:18124), user dash: max_memory_usage 100 MB, max_threads 4
+$ scripts/count_refusals.sh 10 '<query>'   (per shape; then 8 at once x 3 rounds)
+query: SELECT number % 20000000 AS k, groupArray(number) FROM numbers_mt(100000000) GROUP BY k FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=125 after=135 delta=10
+MEMORY_LIMIT_EXCEEDED	135	0
+
+query: SELECT uniqExact(number) FROM numbers_mt(200000000) FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=20 after=30 delta=10
+MEMORY_LIMIT_EXCEEDED	30	0
+
+query: SELECT number FROM numbers_mt(50000000) ORDER BY number DESC SETTINGS max_bytes_before_external_sort=0 FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=30 after=40 delta=10
+MEMORY_LIMIT_EXCEEDED	40	0
+
+query: SELECT a.number FROM numbers_mt(20000000) a JOIN numbers_mt(20000000) b ON a.number=b.number FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=40 after=50 delta=10
+MEMORY_LIMIT_EXCEEDED	50	0
+
+query: SELECT number % 1000 k, groupArray(toString(number)) FROM numbers_mt(100000000) GROUP BY k FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=50 after=60 delta=10
+MEMORY_LIMIT_EXCEEDED	60	0
+
+query: SELECT k, any(v) FROM t FINAL GROUP BY k FORMAT Null
+queries run: 10  refused (code 241, as the client sees it): 10
+ClickHouseErrorMetric_MEMORY_LIMIT_EXCEEDED: before=60 after=70 delta=10
+MEMORY_LIMIT_EXCEEDED	70	0
+concurrent 8 x 3 rounds: refused=24 metric delta=24
