@@ -1,0 +1,19 @@
+# coding_session_events Attributes memory, before (one-day widget via the floored read, restricted reader, 1 GB cap, ClickHouse 26.8, system.query_log)
+┌─────────┬───────────────────┬─────────┬──────┬─────┬──────────┬─────────────────────────┐
+│ (index) │ key               │ peakMiB │ code │ ms  │ rowsRead │ refusal                 │
+├─────────┼───────────────────┼─────────┼──────┼─────┼──────────┼─────────────────────────┤
+│ 0       │ '500x1:widget'    │ 100.2   │ 0    │ 108 │ 6020     │ '-'                     │
+│ 1       │ '1000x1:widget'   │ 388.6   │ 0    │ 303 │ 12028    │ '-'                     │
+│ 2       │ '2000x1:widget'   │ 901.1   │ 241  │ 785 │ 24028    │ 'query_memory_exceeded' │
+│ 3       │ '4000x1:widget'   │ 787.7   │ 241  │ 448 │ 27324    │ 'query_memory_exceeded' │
+│ 4       │ '2000x10:widget'  │ 100.2   │ 0    │ 100 │ 18620    │ '-'                     │
+│ 5       │ '2000x10:session' │ 151.2   │ 0    │ 128 │ 12415    │ '-'                     │
+└─────────┴───────────────────┴─────────┴──────┴─────┴──────────┴─────────────────────────┘
+     × answers a day of the 500x1 session's cost by conversation within the budget 198ms
+     × answers a day of the 1000x1 session's cost by conversation within the budget 339ms
+     × answers a day of the 2000x1 session's cost by conversation within the budget 814ms
+     × answers a day of the 4000x1 session's cost by conversation within the budget 474ms
+     × answers a day of the 2000x10 session's cost by conversation within the budget 122ms
+     × peaks no more than about twice as high when the session doubles 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 1 passed (7)
