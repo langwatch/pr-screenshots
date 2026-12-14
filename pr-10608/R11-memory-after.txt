@@ -1,0 +1,12 @@
+# coding_session_events Attributes memory, after (one-day widget via the floored read, restricted reader, 1 GB cap, ClickHouse 26.8, system.query_log)
+┌─────────┬───────────────────┬─────────┬──────┬─────┬──────────┬─────────┐
+│ (index) │ key               │ peakMiB │ code │ ms  │ rowsRead │ refusal │
+├─────────┼───────────────────┼─────────┼──────┼─────┼──────────┼─────────┤
+│ 0       │ '500x1:widget'    │ 8.4     │ 0    │ 61  │ 6020     │ '-'     │
+│ 1       │ '1000x1:widget'   │ 8.6     │ 0    │ 109 │ 12028    │ '-'     │
+│ 2       │ '2000x1:widget'   │ 9.2     │ 0    │ 255 │ 24028    │ '-'     │
+│ 3       │ '4000x1:widget'   │ 11      │ 0    │ 231 │ 38628    │ '-'     │
+│ 4       │ '2000x10:widget'  │ 8.4     │ 0    │ 59  │ 18620    │ '-'     │
+│ 5       │ '2000x10:session' │ 9.7     │ 0    │ 52  │ 12415    │ '-'     │
+└─────────┴───────────────────┴─────────┴──────┴─────┴──────────┴─────────┘
+      Tests  7 passed (7)
