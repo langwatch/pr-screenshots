@@ -1,0 +1,21 @@
+$ R16 proof harness on feat/lwql-run-counter-target-label 1ad2bb292c
+--- phase: answered (its own process) ---
+[answered] [shared] answered
+[answered] [private] answered
+commit: 1ad2bb292c (head)
+--- exposition ---
+# HELP lwql_queries_total LangWatchQL runs by caller, outcome (ok, empty, or the error code) and target (shared or private ClickHouse)
+# TYPE lwql_queries_total counter
+lwql_queries_total{caller="dashboard_widget",outcome="ok",target="shared"} 1
+lwql_queries_total{caller="dashboard_widget",outcome="ok",target="private"} 1
+exit code: 0
+--- phase: over memory (its own process) ---
+[over memory] [shared] refused: query_memory_exceeded
+[over memory] [private] refused: query_memory_exceeded
+commit: 1ad2bb292c (head)
+--- exposition ---
+# HELP lwql_queries_total LangWatchQL runs by caller, outcome (ok, empty, or the error code) and target (shared or private ClickHouse)
+# TYPE lwql_queries_total counter
+lwql_queries_total{caller="dashboard_widget",outcome="query_memory_exceeded",target="shared"} 1
+lwql_queries_total{caller="dashboard_widget",outcome="query_memory_exceeded",target="private"} 1
+exit code: 0
