@@ -1,0 +1,17 @@
+# R16 after-proof (same harness, fix applied; the harness passes the run's placement holder as analytics.app.ts does)
+machine: Linux 7.0.0-48-generic, 5 GB available of 31, disk free 612G
+node v26.13.1, pnpm 12.6.0, clickhouse image clickhouse/clickhouse-server:26.8.34.13 (LangWatchQL harness, testcontainers)
+base: origin/main f083cea819
+doc: modules/analytics/process/vitest.integration.config.ts + .claude/skills/core/testing-rules.md (integration lane over a real ClickHouse)
+command: VITEST_MAX_WORKERS=1 pnpm --filter @langwatch/analytics-process test:integration src/langwatch-ql/__tests__/r16-target-label-proof.integration.test.ts
+head: feat/lwql-run-counter-target-label (uncommitted fix over f083cea819)
+
+--- harness output (R16_OUT) ---
+[shared] refused: query_memory_exceeded
+[private] refused: query_memory_exceeded
+--- exposition ---
+# HELP lwql_queries_total LangWatchQL runs by caller, outcome (ok, empty, or the error code) and target (shared or private ClickHouse)
+# TYPE lwql_queries_total counter
+lwql_queries_total{caller="dashboard_widget",outcome="query_memory_exceeded",target="shared"} 1
+lwql_queries_total{caller="dashboard_widget",outcome="query_memory_exceeded",target="private"} 1
+exit code: 0
