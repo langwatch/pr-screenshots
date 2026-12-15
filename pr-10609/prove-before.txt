@@ -1,0 +1,19 @@
+$ R16 proof harness on base origin/main f083cea819 (analytics src at base)
+--- phase: answered (its own process) ---
+[answered] [shared] answered
+[answered] [private] answered
+commit: f083cea819 (base)
+--- exposition ---
+# HELP lwql_queries_total LangWatchQL runs by caller and outcome (ok, empty, or the error code)
+# TYPE lwql_queries_total counter
+lwql_queries_total{caller="dashboard_widget",outcome="ok"} 2
+exit code: 0
+--- phase: over memory (its own process) ---
+[over memory] [shared] refused: query_memory_exceeded
+[over memory] [private] refused: query_memory_exceeded
+commit: f083cea819 (base)
+--- exposition ---
+# HELP lwql_queries_total LangWatchQL runs by caller and outcome (ok, empty, or the error code)
+# TYPE lwql_queries_total counter
+lwql_queries_total{caller="dashboard_widget",outcome="query_memory_exceeded"} 2
+exit code: 0
