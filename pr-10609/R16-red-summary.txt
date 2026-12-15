@@ -1,0 +1,35 @@
+8:       × labels no metric with a project, dashboard or widget id 10ms
+10:       × labels lwql_queries_total target with where it ran, and the histograms not at all 7ms
+11:       × counts a run refused before its route was chosen as shared 8ms
+14:     × counts a run on an organisation's own ClickHouse under target private, at every door 15ms
+15:     × counts a memory refusal on an organisation's own ClickHouse under private, never shared 9ms
+16:     × counts a run on the shared ClickHouse under target shared 6ms
+17:     × counts a memory refusal on the shared ClickHouse under target shared 7ms
+50:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+55:- Expected
+56:+ Received
+62:-     "target": "private",
+67:-     "target": "private",
+84:- Expected
+85:+ Received
+91:-     "target": "private",
+96:-     "target": "private",
+113:- Expected
+114:+ Received
+120:-     "target": "shared",
+125:-     "target": "shared",
+142:- Expected
+143:+ Received
+149:-     "target": "shared",
+154:-     "target": "shared",
+171:- Expected
+172:+ Received
+177:-   "target",
+193:- Expected
+194:+ Received
+200:-     "target": "shared",
+205:-     "target": "private",
+222:- Expected
+223:+ Received
+240:      Tests  7 failed | 23 passed (30)
+247:  × "pnpm recursive run" failed in 
