@@ -1,0 +1,103 @@
+PR 10197 head dd27ddb - connected agents through the TypeScript SDK built from this worktree (sdks/typescript, transport http)
+
+## Check 6: setup returns { changes: [51 items], state: { id: 'x', marker: 'state-marker-6' } }
+What the agent process's hooks saw (written by the hooks themselves):
+{"at":"2026-12-22T12:04:55.768Z","hook":"setup","returned":"51 changes + state"}
+{"at":"2026-12-22T12:05:26.297Z","hook":"teardown","stateReceived":{"id":"x","marker":"state-marker-6"}}
+
+Run record (GET /api/v1/simulation-runs/{id}): scenariorun_d55f2fd22eaab3bafd4455b7d806c929, run status FAILED
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 125,
+  "traceId": "fecb94646469b0a537fc175abf5fc9d9",
+  "state": {
+   "id": "x",
+   "marker": "state-marker-6"
+  },
+  "changesTooLarge": true
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 81,
+  "traceId": "ea12638ea0c84b5ec249a1112ad95490",
+  "state": {
+   "id": "x",
+   "marker": "state-marker-6"
+  },
+  "changes": [
+   "Deleted record set x"
+  ]
+ }
+}
+
+## Check 7: setup returns only { state: { id: 'y' } }
+{"at":"2026-12-22T12:05:49.200Z","hook":"setup","returned":"{state:{id:'y'}}"}
+{"at":"2026-12-22T12:06:19.601Z","hook":"teardown","stateReceived":{"id":"y"}}
+
+Run record: scenariorun_662bd82a99b57172a03f315317904653, run status SUCCESS
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 76,
+  "traceId": "4fb18de02ddc0c6d716afa260d47bea3",
+  "state": {
+   "id": "y"
+  }
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 156,
+  "traceId": "0294b0ffd541245d5f0571116f1efbca",
+  "state": {
+   "id": "y"
+  },
+  "changes": [
+   "Deleted y"
+  ]
+ }
+}
+
+## For comparison, check 5 (Scenario Connector, 51 changes): scenariorun_ae95e2b125df99ad58f066c84c032a0d, run status FAILED
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 157,
+  "traceId": "52ef0356ec875e55656f39b69ee9d82e",
+  "state": {
+   "accountId": "acct_1"
+  },
+  "changesTooLarge": true
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 192,
+  "traceId": "4c0a988e6fc48f2f28492e1765f35644",
+  "state": {
+   "accountId": "acct_1",
+   "turns": 2
+  },
+  "changes": [
+   "Deleted acct_1"
+  ]
+ },
+ "calls": [
+  {
+   "turn": 0,
+   "changes": [
+    "Refunded order ord_3 (turn 1)"
+   ]
+  },
+  {
+   "turn": 1,
+   "changes": [
+    "Refunded order ord_3 (turn 2)"
+   ]
+  }
+ ]
+}
+
+## Check 6 log scan: lines holding 'state-marker-6' in each stack log (api and worker share app-runs.log)
+app-runs.log: 1  (loggers: langwatch:scenarios:child-process)
+go.run.log: 0
+sdk.log: 0

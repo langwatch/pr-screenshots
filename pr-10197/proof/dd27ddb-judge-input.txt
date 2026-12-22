@@ -1,0 +1,64 @@
+PR 10197 head dd27ddb - live run scenariorun_d8c4f20ecf95dd50d15846cbdb09d784 (new-style connector agent, two turns; the scenario sets minTurns=2 and maxTurns=2, so the judge is asked once, at the end)
+Source 1: llmsim request log (GET /_sim/api/calls/{id}) on a throwaway local stack of this branch.
+
+=== llmsim call 1 (simulated user, 2026-12-22T11:58:01.196602212Z)
+  'Setup changed:' present=true; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false
+  excerpt around the parameters: "e user\n</rules>\nsystem\nHello, how can I help you today\nuser\nParameters: loyaltyTier=gold\nSetup changed: Created account acct_1 with 3 orders\nsystem\ngpt-5-mini"
+=== llmsim call 2 (simulated user, 2026-12-22T11:58:01.560850524Z)
+  'Setup changed:' present=true; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false
+  excerpt around the parameters: "t has 3 orders. I refunded the most recent one, ord_3.\nuser\nParameters: loyaltyTier=gold\nSetup changed: Created account acct_1 with 3 orders\nsystem\ngpt-5-mini"
+=== llmsim call 3 (judge, 2026-12-22T11:58:01.830097761Z)
+  'Setup changed:' present=true; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false
+  excerpt around the parameters: " 3 orders. I refunded the most recent one, ord_3.\"\nsystem: \"Parameters: loyaltyTier=gold\\nSetup changed: Created account acct_1 with 3 orders\"\n    </transcript>\n    <opentelemetry_traces>\n    Spans: 10 | Total Duration: 640ms\n\n[14"
+
+Source 2: stored LLM spans in ClickHouse for the same run; flags over SpanAttributes, with the parent span.
+   ┌─SpanId───────────┬─SpanName───────────────────┬─start───────────────────┬─setup_changed─┬─params─┬─state_key─┬─refunded_order_text─┬─change_event_text─┐
+1. │ 3e2afd2eb97d9714 │ ai.generateText            │ 2026-12-22 11:58:01.173 │             1 │      1 │         0 │                   0 │                 0 │
+2. │ a7bd5641b2885158 │ ai.generateText.doGenerate │ 2026-12-22 11:58:01.177 │             1 │      1 │         0 │                   0 │                 0 │
+3. │ c7846355ac673ba5 │ ai.generateText            │ 2026-12-22 11:58:01.553 │             1 │      1 │         0 │                   0 │                 0 │
+4. │ a3d77f90003ff81f │ ai.generateText.doGenerate │ 2026-12-22 11:58:01.554 │             1 │      1 │         0 │                   0 │                 0 │
+5. │ 18a1f480490b3956 │ ai.generateText            │ 2026-12-22 11:58:01.805 │             1 │      1 │         0 │                   0 │                 0 │
+6. │ beb45dde66c8bb22 │ ai.generateText.doGenerate │ 2026-12-22 11:58:01.824 │             1 │      1 │         0 │                   0 │                 0 │
+   └──────────────────┴────────────────────────────┴─────────────────────────┴───────────────┴────────┴───────────┴─────────────────────┴───────────────────┘
+
+Contrast, same scenario, other rows (row 4 state only, row 5 and 6 with 51 changes, row 7 state only):
+--- row 4 (scenariorun_2ce636c8604734ac1a15b312321b05af)
+=== llmsim call 7 (simulated user, 2026-12-22T12:04:22.304489885Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=true; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=true
+  excerpt around the parameters: "e user\n</rules>\nsystem\nHello, how can I help you today\nuser\nParameters: loyaltyTier=gold\nCurrent test state: {\"accountId\":\"acct_old\"}\nsystem\ngpt-5-mini"
+=== llmsim call 8 (simulated user, 2026-12-22T12:04:22.795443773Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=true; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=true
+  excerpt around the parameters: "t has 3 orders. I refunded the most recent one, ord_3.\nuser\nParameters: loyaltyTier=gold\nCurrent test state: {\"accountId\":\"acct_old\",\"turns\":1}\nsystem\ngpt-5-mini"
+=== llmsim call 9 (judge, 2026-12-22T12:04:23.316415154Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=true; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=true
+  excerpt around the parameters: " 3 orders. I refunded the most recent one, ord_3.\"\nsystem: \"Parameters: loyaltyTier=gold\\nCurrent test state: {\\\"accountId\\\":\\\"acct_old\\\",\\\"turns\\\":2}\"\n    </transcript>\n    <opentelemetry_traces>\n    Spans: 10 | Total Duration: 1"
+--- row 5 (scenariorun_ae95e2b125df99ad58f066c84c032a0d)
+=== llmsim call 4 (simulated user, 2026-12-22T11:58:57.748926155Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "e user\n</rules>\nsystem\nHello, how can I help you today\nuser\nParameters: loyaltyTier=gold\nsystem\ngpt-5-mini"
+=== llmsim call 5 (simulated user, 2026-12-22T11:58:58.115597213Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "t has 3 orders. I refunded the most recent one, ord_3.\nuser\nParameters: loyaltyTier=gold\nsystem\ngpt-5-mini"
+=== llmsim call 6 (judge, 2026-12-22T11:58:58.263571945Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: " 3 orders. I refunded the most recent one, ord_3.\"\nsystem: \"Parameters: loyaltyTier=gold\"\n    </transcript>\n    <opentelemetry_traces>\n    Spans: 10 | Total Duration: 566ms\n\n[f9dc491b] 2026-12-22T11:58:57.674Z Scenario Turn (436ms"
+--- row 6 (scenariorun_d55f2fd22eaab3bafd4455b7d806c929)
+=== llmsim call 10 (simulated user, 2026-12-22T12:04:55.90881205Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "e user\n</rules>\nsystem\nHello, how can I help you today\nuser\nParameters: loyaltyTier=gold\nsystem\ngpt-5-mini"
+=== llmsim call 11 (simulated user, 2026-12-22T12:04:56.060631028Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "t has 3 orders. I refunded the most recent one, ord_3.\nuser\nParameters: loyaltyTier=gold\nsystem\ngpt-5-mini"
+=== llmsim call 12 (judge, 2026-12-22T12:05:26.219707093Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=false; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: " 3 orders. I refunded the most recent one, ord_3.\"\nsystem: \"Parameters: loyaltyTier=gold\"\n    </transcript>\n    <opentelemetry_traces>\n    Spans: 11 | Total Duration: 30.37s\n\n[7b0e308d] 2026-12-22T12:04:55.824Z Scenario Turn (230m"
+--- row 7 (scenariorun_662bd82a99b57172a03f315317904653)
+=== llmsim call 13 (simulated user, 2026-12-22T12:05:49.284644373Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "e user\n</rules>\nsystem\nHello, how can I help you today\nuser\nParameters: loyaltyTier=gold\nCurrent test state: {\"id\":\"y\"}\nsystem\ngpt-5-mini"
+=== llmsim call 14 (simulated user, 2026-12-22T12:05:49.377692093Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: "t has 3 orders. I refunded the most recent one, ord_3.\nuser\nParameters: loyaltyTier=gold\nCurrent test state: {\"id\":\"y\"}\nsystem\ngpt-5-mini"
+=== llmsim call 15 (judge, 2026-12-22T12:06:19.478507143Z)
+  'Setup changed:' present=false; 'Parameters: loyaltyTier=gold' present=true; 'Current test state' present=true; 'accountId' present=false; 'Refunded order' present=false; 'scenario.change' present=false; 'state-marker-6' present=false; 'acct_old' present=false
+  excerpt around the parameters: " 3 orders. I refunded the most recent one, ord_3.\"\nsystem: \"Parameters: loyaltyTier=gold\\nCurrent test state: {\\\"id\\\":\\\"y\\\"}\"\n    </transcript>\n    <opentelemetry_traces>\n    Spans: 11 | Total Duration: 30.21s\n\n[815832fb] 2026-12-"

@@ -1,0 +1,60 @@
+PR 10197 head dd27ddb - ClickHouse stored_spans (TenantId local-dev-project) for run scenariorun_d8c4f20ecf95dd50d15846cbdb09d784
+Traces: setup 2b8f41905a75d6165e6c0a5f2c187650, teardown 6b7f75d7dee4c439a671a427a4547db9, and the run between them. Columns: TraceId SpanId SpanName StartTime Events.Name Events.Attributes
+2b8f41905a75d6165e6c0a5f2c187650	99628bfd7abe67db	scenario.setup	2026-12-22 11:58:00.924	['scenario.change']	[{'summary':'Created account acct_1 with 3 orders'}]
+731fc80aa64760e4cd3a4c303b5860a0	149907c5de7719e3	Scenario Turn	2026-12-22 11:58:01.154	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	d12f0946a70e2ab4	Scenario Run	2026-12-22 11:58:01.154	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	a46078dd0d493eee	StateAwareUserSimulatorAgent.call	2026-12-22 11:58:01.163	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	3e2afd2eb97d9714	ai.generateText	2026-12-22 11:58:01.173	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	a7bd5641b2885158	ai.generateText.doGenerate	2026-12-22 11:58:01.177	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	66464ce6e7cc5066	_HttpSerializedConnectorAgentChannel.call	2026-12-22 11:58:01.385	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 1)'}]
+731fc80aa64760e4cd3a4c303b5860a0	49a62f903e890d21	StateAwareJudgeAgent.call	2026-12-22 11:58:01.548	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	09a424fd4acf7cfb	Scenario Turn	2026-12-22 11:58:01.550	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	d4258d2eb93d104f	StateAwareUserSimulatorAgent.call	2026-12-22 11:58:01.550	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	c7846355ac673ba5	ai.generateText	2026-12-22 11:58:01.553	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	a3d77f90003ff81f	ai.generateText.doGenerate	2026-12-22 11:58:01.554	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	cdcc1edca6dbb2d6	_HttpSerializedConnectorAgentChannel.call	2026-12-22 11:58:01.564	['scenario.change']	[{'summary':'Refunded order ord_3 (turn 2)'}]
+731fc80aa64760e4cd3a4c303b5860a0	a24d3f92faaa35fc	StateAwareJudgeAgent.call	2026-12-22 11:58:01.795	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	18a1f480490b3956	ai.generateText	2026-12-22 11:58:01.805	[]	[]
+731fc80aa64760e4cd3a4c303b5860a0	beb45dde66c8bb22	ai.generateText.doGenerate	2026-12-22 11:58:01.824	[]	[]
+6b7f75d7dee4c439a671a427a4547db9	29d7b7e3a96815cc	scenario.teardown	2026-12-22 11:58:01.966	['scenario.change']	[{'summary':'Deleted acct_1'}]
+
+Hooks record from GET /api/v1/simulation-runs/scenariorun_d8c4f20ecf95dd50d15846cbdb09d784:
+{
+ "setup": {
+  "status": "ok",
+  "durationMs": 224,
+  "traceId": "2b8f41905a75d6165e6c0a5f2c187650",
+  "state": {
+   "accountId": "acct_1"
+  },
+  "changes": [
+   "Created account acct_1 with 3 orders"
+  ]
+ },
+ "teardown": {
+  "status": "ok",
+  "durationMs": 242,
+  "traceId": "6b7f75d7dee4c439a671a427a4547db9",
+  "state": {
+   "accountId": "acct_1",
+   "turns": 2
+  },
+  "changes": [
+   "Deleted acct_1"
+  ]
+ },
+ "calls": [
+  {
+   "turn": 0,
+   "changes": [
+    "Refunded order ord_3 (turn 1)"
+   ]
+  },
+  {
+   "turn": 1,
+   "changes": [
+    "Refunded order ord_3 (turn 2)"
+   ]
+  }
+ ]
+}
