@@ -1,0 +1,152 @@
+Same change as public commit c46b5699903, before the branch moved onto main.
+Run log, 23 December 2026 (UTC). Code: e8ccda4d44a8618e9a2843f4f377e9c2de9ba08d.
+12:16:19 run 1: "Ran 12:16 · filed 2 new"
+12:18:04 run 2: "Ran 12:18 · no new traces, so Langy was not asked"; still 2 cards
+         broken-widget card marked Done (Archived 1)
+12:21:11 run 3: "Ran 12:21 · filed 1 new"; new broken-widget card
+
+Stored rows after each run:
+===== after run 1  2026-12-23T12:17:13Z
+                       id                       |                title                 |                                  key                                  |    widget     | tone  | filedVia |        filed_utc        | src_conv | done 
+------------------------------------------------+--------------------------------------+-----------------------------------------------------------------------+---------------+-------+----------+-------------------------+----------+------
+ insight_check_2893640485c0a9121ce6af5338955ce8 | This project has no new traces       | board-check:no-traffic                                                |               | watch | run      | 2026-12-23 12:16:19.587 |          | f
+ insight_check_e0ef5f1fa25abbe6f08e6cdf5f757073 | "Cost per plan" cannot show its data | board-check:widget:widget_000000DT0TtcarSlbv9jdERrFBOWe:unknown-field | Cost per plan | bad   | run      | 2026-12-23 12:16:19.587 |          | f
+(2 rows)
+
+                title                 |                                                       body                                                       
+--------------------------------------+------------------------------------------------------------------------------------------------------------------
+ This project has no new traces       | No trace in this project started on or after 22 December 2026 (UTC), so this board may have nothing new to show.+
+                                      |                                                                                                                 +
+                                      | If you expected some, check that your application is running and still sends its traces to LangWatch.
+ "Cost per plan" cannot show its data | Its query asks for a field named "PlanNmae", which does not exist.                                              +
+                                      |                                                                                                                 +
+                                      | Open the widget and fix its query, or ask Langy to fix it for you.
+(2 rows)
+
+ state |                lastRunId                 |      last_run_utc       | outcome | reason | filed | renewed | run_conv | conv 
+-------+------------------------------------------+-------------------------+---------+--------+-------+---------+----------+------
+ on    | insightrun_000000DT0UDDCCeEYn8oXruMUKS2K | 2026-12-23 12:16:19.956 | filed   |        |     2 |       0 |          | 
+(1 row)
+
+ runs_in_flight_rows 
+---------------------
+                   1
+(1 row)
+
+ langy_conv | langy_conv_proj | langy_turns | langy_msgs | model_providers 
+------------+-----------------+-------------+------------+-----------------
+          0 |               0 |           0 |          0 |               0
+(1 row)
+
+traces (table, all, last 3 days):
+trace_summaries	1	0
+stored_spans	1	0
+===== after run 2  2026-12-23T12:19:07Z
+                       id                       |                title                 |                                  key                                  |    widget     | tone  | filedVia |        filed_utc        | src_conv | done 
+------------------------------------------------+--------------------------------------+-----------------------------------------------------------------------+---------------+-------+----------+-------------------------+----------+------
+ insight_check_2893640485c0a9121ce6af5338955ce8 | This project has no new traces       | board-check:no-traffic                                                |               | watch | run      | 2026-12-23 12:16:19.587 |          | f
+ insight_check_e0ef5f1fa25abbe6f08e6cdf5f757073 | "Cost per plan" cannot show its data | board-check:widget:widget_000000DT0TtcarSlbv9jdERrFBOWe:unknown-field | Cost per plan | bad   | run      | 2026-12-23 12:16:19.587 |          | f
+(2 rows)
+
+                title                 |                                                       body                                                       
+--------------------------------------+------------------------------------------------------------------------------------------------------------------
+ This project has no new traces       | No trace in this project started on or after 22 December 2026 (UTC), so this board may have nothing new to show.+
+                                      |                                                                                                                 +
+                                      | If you expected some, check that your application is running and still sends its traces to LangWatch.
+ "Cost per plan" cannot show its data | Its query asks for a field named "PlanNmae", which does not exist.                                              +
+                                      |                                                                                                                 +
+                                      | Open the widget and fix its query, or ask Langy to fix it for you.
+(2 rows)
+
+ state |                lastRunId                 |      last_run_utc       | outcome |    reason     | filed | renewed | run_conv | conv 
+-------+------------------------------------------+-------------------------+---------+---------------+-------+---------+----------+------
+ on    | insightrun_000000DT0UOpiraWmhKsVjn6LRvRQ | 2026-12-23 12:18:04.574 | nothing | no_new_traces |     0 |       0 |          | 
+(1 row)
+
+ runs_in_flight_rows 
+---------------------
+                   1
+(1 row)
+
+ langy_conv | langy_conv_proj | langy_turns | langy_msgs | model_providers 
+------------+-----------------+-------------+------------+-----------------
+          0 |               0 |           0 |          0 |               0
+(1 row)
+
+traces (table, all, last 3 days):
+trace_summaries	1	0
+stored_spans	1	0
+===== after Done on the widget card, before run 3  2026-12-23T12:20:44Z
+                       id                       |                title                 |                                  key                                  |    widget     | tone  | filedVia |        filed_utc        | src_conv | done 
+------------------------------------------------+--------------------------------------+-----------------------------------------------------------------------+---------------+-------+----------+-------------------------+----------+------
+ insight_check_2893640485c0a9121ce6af5338955ce8 | This project has no new traces       | board-check:no-traffic                                                |               | watch | run      | 2026-12-23 12:16:19.587 |          | f
+ insight_check_e0ef5f1fa25abbe6f08e6cdf5f757073 | "Cost per plan" cannot show its data | board-check:widget:widget_000000DT0TtcarSlbv9jdERrFBOWe:unknown-field | Cost per plan | bad   | run      | 2026-12-23 12:16:19.587 |          | t
+(2 rows)
+
+                title                 |                                                       body                                                       
+--------------------------------------+------------------------------------------------------------------------------------------------------------------
+ This project has no new traces       | No trace in this project started on or after 22 December 2026 (UTC), so this board may have nothing new to show.+
+                                      |                                                                                                                 +
+                                      | If you expected some, check that your application is running and still sends its traces to LangWatch.
+ "Cost per plan" cannot show its data | Its query asks for a field named "PlanNmae", which does not exist.                                              +
+                                      |                                                                                                                 +
+                                      | Open the widget and fix its query, or ask Langy to fix it for you.
+(2 rows)
+
+ state |                lastRunId                 |      last_run_utc       | outcome |    reason     | filed | renewed | run_conv | conv 
+-------+------------------------------------------+-------------------------+---------+---------------+-------+---------+----------+------
+ on    | insightrun_000000DT0UOpiraWmhKsVjn6LRvRQ | 2026-12-23 12:18:04.574 | nothing | no_new_traces |     0 |       0 |          | 
+(1 row)
+
+ runs_in_flight_rows 
+---------------------
+                   1
+(1 row)
+
+ langy_conv | langy_conv_proj | langy_turns | langy_msgs | model_providers 
+------------+-----------------+-------------+------------+-----------------
+          0 |               0 |           0 |          0 |               0
+(1 row)
+
+traces (table, all, last 3 days):
+trace_summaries	1	0
+stored_spans	1	0
+===== after run 3  2026-12-23T12:22:06Z
+                       id                       |                title                 |                                  key                                  |    widget     | tone  | filedVia |        filed_utc        | src_conv | done 
+------------------------------------------------+--------------------------------------+-----------------------------------------------------------------------+---------------+-------+----------+-------------------------+----------+------
+ insight_check_2893640485c0a9121ce6af5338955ce8 | This project has no new traces       | board-check:no-traffic                                                |               | watch | run      | 2026-12-23 12:16:19.587 |          | f
+ insight_check_e0ef5f1fa25abbe6f08e6cdf5f757073 | "Cost per plan" cannot show its data | board-check:widget:widget_000000DT0TtcarSlbv9jdERrFBOWe:unknown-field | Cost per plan | bad   | run      | 2026-12-23 12:16:19.587 |          | t
+ insight_check_81fcb2337008c4743ad767b5bbc717b4 | "Cost per plan" cannot show its data | board-check:widget:widget_000000DT0TtcarSlbv9jdERrFBOWe:unknown-field | Cost per plan | bad   | run      | 2026-12-23 12:21:11.602 |          | f
+(3 rows)
+
+                title                 |                                                       body                                                       
+--------------------------------------+------------------------------------------------------------------------------------------------------------------
+ This project has no new traces       | No trace in this project started on or after 22 December 2026 (UTC), so this board may have nothing new to show.+
+                                      |                                                                                                                 +
+                                      | If you expected some, check that your application is running and still sends its traces to LangWatch.
+ "Cost per plan" cannot show its data | Its query asks for a field named "PlanNmae", which does not exist.                                              +
+                                      |                                                                                                                 +
+                                      | Open the widget and fix its query, or ask Langy to fix it for you.
+ "Cost per plan" cannot show its data | Its query asks for a field named "PlanNmae", which does not exist.                                              +
+                                      |                                                                                                                 +
+                                      | Open the widget and fix its query, or ask Langy to fix it for you.
+(3 rows)
+
+ state |                lastRunId                 |      last_run_utc       | outcome | reason | filed | renewed | run_conv | conv 
+-------+------------------------------------------+-------------------------+---------+--------+-------+---------+----------+------
+ on    | insightrun_000000DT0UjWwkCDHMxUHJWd0Jynh | 2026-12-23 12:21:11.811 | filed   |        |     1 |       0 |          | 
+(1 row)
+
+ runs_in_flight_rows 
+---------------------
+                   1
+(1 row)
+
+ langy_conv | langy_conv_proj | langy_turns | langy_msgs | model_providers 
+------------+-----------------+-------------+------------+-----------------
+          0 |               0 |           0 |          0 |               0
+(1 row)
+
+traces (table, all, last 3 days):
+trace_summaries	1	0
+stored_spans	1	0
