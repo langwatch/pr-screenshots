@@ -1,0 +1,14 @@
+Text read from the running app: board 'Daily insights' menu, inbox notices and cards.
+Local stack, made-up data, no model call. Times are UTC, 2026-12-23.
+
+18:04:50 board A1-board-failed-filed-2: Failed 18:03 · the run hit an error; filed 2 new, the next run tries again
+18:05:11 board A2-board-never-finished: Started 15:57, never finished · the next run tries again
+18:05:26 board A3-board-failed-count-unknown: Failed 17:57 · the run hit an error; the next run tries again
+18:05:36 board A4-board-quiet-nothing-new: Ran 17:58 · nothing new
+18:05:44 board A5-board-langy-off-filed-2: Ended 18:00 · Langy is not available to you in this project; filed 2 new
+18:05:53 inbox notice: Today's daily run for Costs hit an error. Filed 2 new; it runs again around 09:00 UTC.
+18:05:53 inbox notice: Today's daily run for Costs failed: Langy was too busy to take it. Nothing was filed; it runs again around 09:00 UTC.
+18:05:53 inbox notice: Today's daily run for Costs hit an error. It runs again around 09:00 UTC.
+18:05:53 inbox notice: Today's daily run for Costs never finished. It runs again around 09:00 UTC.
+18:05:54 card C1-card-no-time-range: WARNING | Today · 18:02 | "Cost per model" cannot show its data | Its query needs a time range. | Open the widget and fix its query, or ask Langy to fix it for you. | Done
+18:05:54 card C2-card-union-no-limit: WARNING | Today · 18:02 | "Cost per team" cannot show its data | Each part of its query needs its own row limit. | Open the widget and fix its query, or ask Langy to fix it for you. | Done
