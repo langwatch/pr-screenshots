@@ -1,0 +1,150 @@
+Overseer follow-up at d0b7b80a39b, local app, made-up data. Request, then status and answer (long answers cut).
+######## step 1: role A without the right, adding it
+
+[step 1: role A without the right, adding it] 2026-12-23T21:05:34.799Z Adam POST /api/trpc/role.create
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role A 1386","description":"made up","permissions":["project:view","traces:view"]}
+status: 200 (370 ms)
+body: {"result":{"data":{"id":"customrole_000000DT1Otr53rYDq6Wa3iwC805A","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role A 1386","description":"made up","permissions":["project:view","traces:view"],"kind":"custom","createdAt":"2026-12-23T21:05:35.139Z","updatedAt":"2026-12-23T21:05:35.139Z"}}}
+
+[step 1: role A without the right, adding it] 2026-12-23T21:05:36.863Z Adam POST /api/trpc/role.update
+request: {"roleId":"customrole_000000DT1Otr53rYDq6Wa3iwC805A","name":"Role A 1386","description":"made up","permissions":["project:view","traces:view","personalProjects:view"]}
+status: 400 (128 ms)
+body: {"error":{"message":"grant_validation_failed","code":-32600,"data":{"code":"BAD_REQUEST","httpStatus":400,"path":"role.update","cause":null,"error":{"code":"grant_validation_failed","kind":"grant_validation_failed","meta":{"roleId":"customrole_000000DT1Otr53rYDq6Wa3iwC805A","reason":"viewer-right-fixed"},"traceId":"5b408280650fd9d1b1b6011f0ae0afbc","spanId":"cdf5b727d697aa40","httpStatus":400,"fault":"customer"
+
+[step 1: role A without the right, adding it] 2026-12-23T21:05:36.992Z Adam org key (REST) PATCH /api/v1/roles/customrole_000000DT1Otr53rYDq6Wa3iwC805A
+request: {"permissions":["project:view","traces:view","personalProjects:view"]}
+status: 400 (242 ms)
+body: {"type":"bad_request","code":"grant_validation_failed","message":"The right to look inside personal projects is set when a role is created. To change it, create a new role. To take the right from somebody, remove this role from them.","retryable":false,"meta":{"roleId":"customrole_000000DT1Otr53rYDq6Wa3iwC805A","reason":"viewer-right-fixed"},"trace_id":"ad132cf173984fd28a4302a96d9de328","span_id":"e26e31c037d7f
+
+[step 1: role A without the right, adding it] add the right to A: stored role before: ["Role A 1386",["project:view","traces:view"],"Role A 1386",["project:view","traces:view"]]
+
+[step 1: role A without the right, adding it] add the right to A: stored role after: ["Role A 1386",["project:view","traces:view"],"Role A 1386",["project:view","traces:view"]]
+
+######## step 2: role B with the right, nobody holds it
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:41.934Z Adam POST /api/trpc/role.create
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","personalProjects:view"]}
+status: 200 (316 ms)
+body: {"result":{"data":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","personalProjects:view"],"kind":"custom","createdAt":"2026-12-23T21:05:42.234Z","updatedAt":"2026-12-23T21:05:42.234Z"}}}
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:43.708Z Adam POST /api/trpc/role.update
+request: {"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view"]}
+status: 400 (40 ms)
+body: {"error":{"message":"grant_validation_failed","code":-32600,"data":{"code":"BAD_REQUEST","httpStatus":400,"path":"role.update","cause":null,"error":{"code":"grant_validation_failed","kind":"grant_validation_failed","meta":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","reason":"viewer-right-fixed"},"traceId":"554287f747ef97ac60f860e4220425d0","spanId":"6a23440ec4b0fe2b","httpStatus":400,"fault":"customer"
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:43.748Z Adam org key (REST) PATCH /api/v1/roles/customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ
+request: {"permissions":["project:view","traces:view"]}
+status: 400 (45 ms)
+body: {"type":"bad_request","code":"grant_validation_failed","message":"The right to look inside personal projects is set when a role is created. To change it, create a new role. To take the right from somebody, remove this role from them.","retryable":false,"meta":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","reason":"viewer-right-fixed"},"trace_id":"01ff96d1c7429b97c79c640235ea3e6a","span_id":"64583a4a0d053
+
+[step 2: role B with the right, nobody holds it] remove the right from B, unheld: stored role before: ["Role B 1386",["project:view","traces:view","personalProjects:view"],"Role B 1386",["project:view","traces:view","personalProjects:view"]]
+
+[step 2: role B with the right, nobody holds it] remove the right from B, unheld: stored role after: ["Role B 1386",["project:view","traces:view","personalProjects:view"],"Role B 1386",["project:view","traces:view","personalProjects:view"]]
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:48.878Z Adam POST /api/trpc/role.update
+request: {"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386 renamed","description":"made up","permissions":["project:view","traces:view","personalProjects:view"]}
+status: 200 (392 ms)
+body: {"result":{"data":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role B 1386 renamed","description":"made up","permissions":["project:view","traces:view","personalProjects:view"],"kind":"custom","createdAt":"2026-12-23T21:05:42.115Z","updatedAt":"2026-12-23T21:05:49.261Z"}}}
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:51.422Z Adam org key (REST) PATCH /api/v1/roles/customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ
+request: {"name":"Role B 1386"}
+status: 200 (422 ms)
+body: {"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","personalProjects:view"],"builtIn":false,"createdAt":"2026-12-23T21:05:42.115Z","updatedAt":"2026-12-23T21:05:51.822Z"}
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:53.510Z Adam POST /api/trpc/role.update
+request: {"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","analytics:view","personalProjects:view"]}
+status: 200 (309 ms)
+body: {"result":{"data":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","analytics:view","personalProjects:view"],"kind":"custom","createdAt":"2026-12-23T21:05:42.115Z","updatedAt":"2026-12-23T21:05:53.804Z"}}}
+
+[step 2: role B with the right, nobody holds it] 2026-12-23T21:05:55.416Z Adam org key (REST) PATCH /api/v1/roles/customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ
+request: {"permissions":["project:view","traces:view","prompts:view","personalProjects:view"]}
+status: 200 (329 ms)
+body: {"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","prompts:view","personalProjects:view"],"builtIn":false,"createdAt":"2026-12-23T21:05:42.115Z","updatedAt":"2026-12-23T21:05:55.729Z"}
+
+[step 2: role B with the right, nobody holds it] stored role after accepted edits: ["Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"],"Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"]]
+
+######## step 3: give B to Mia
+
+[step 3: give B to Mia] 2026-12-23T21:05:59.190Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 403 (99 ms)
+body: {"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"c8cb463c541afa0aa1efd47aa14e52a9","spanId":"4f30127999a7a697","httpStatus":403,"fault":
+
+[step 3: give B to Mia] 2026-12-23T21:05:59.290Z Adam POST /api/trpc/authz.createGrant
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","grant":{"principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L"},"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB"}}}
+status: 200 (400 ms)
+body: {"result":{"data":{"id":"rolebinding_000000DT1OwcdPQ65LCLiPPUjRUhe","principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L","name":"Mia"},"role":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","builtIn":false},"scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Heron Test Org"},"status":"active","expiresAt":null,"createdAt":"2026-12-23T21:05:59.366Z"}}}
+
+[step 3: give B to Mia] 2026-12-23T21:05:59.988Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 200 (363 ms)
+body: {"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false,"inputVisibleTo":null,"outputVisibleTo":null,"contentPrivacy":{
+
+[step 3: give B to Mia] right audit rows: [{"id":"authz-evt-event_000000DT1OwcdPQ65LCLiPPUjRUhh:right","createdAt":"2026-12-23T21:05:59.366","userId":"9PAztihRzg-juSqdIlEgN","projectId":null,"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","action":"personal_project.right_given","args":null,"error":null,"ipAddress":null,"userAgent":null,"metadata":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","gra
+
+[step 3: give B to Mia] 2026-12-23T21:06:06.340Z Adam POST /api/trpc/role.update
+request: {"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","prompts:view"]}
+status: 400 (147 ms)
+body: {"error":{"message":"grant_validation_failed","code":-32600,"data":{"code":"BAD_REQUEST","httpStatus":400,"path":"role.update","cause":null,"error":{"code":"grant_validation_failed","kind":"grant_validation_failed","meta":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","reason":"viewer-right-fixed"},"traceId":"3cb90658fba8905317f493a17005e938","spanId":"fe726a7dee8ae1da","httpStatus":400,"fault":"customer"
+
+[step 3: give B to Mia] 2026-12-23T21:06:06.487Z Adam org key (REST) PATCH /api/v1/roles/customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ
+request: {"permissions":["project:view","traces:view","prompts:view"]}
+status: 400 (45 ms)
+body: {"type":"bad_request","code":"grant_validation_failed","message":"The right to look inside personal projects is set when a role is created. To change it, create a new role. To take the right from somebody, remove this role from them.","retryable":false,"meta":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","reason":"viewer-right-fixed"},"trace_id":"665fedd0144e7113a915b7b65ac06bcf","span_id":"75f61716fbdf0
+
+[step 3: give B to Mia] remove the right from B, held: stored role before: ["Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"],"Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"]]
+
+[step 3: give B to Mia] remove the right from B, held: stored role after: ["Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"],"Role B 1386",["project:view","traces:view","prompts:view","personalProjects:view"]]
+
+[step 3: give B to Mia] 2026-12-23T21:06:12.272Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 200 (142 ms)
+body: {"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false,"inputVisibleTo":null,"outputVisibleTo":null,"contentPrivacy":{
+
+######## step 4: take B from Mia
+
+[step 4: take B from Mia] 2026-12-23T21:06:12.414Z Adam POST /api/trpc/authz.revokeGrant
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","grantId":"rolebinding_000000DT1OwcdPQ65LCLiPPUjRUhe"}
+status: 200 (104 ms)
+body: {"result":{"data":{"id":"rolebinding_000000DT1OwcdPQ65LCLiPPUjRUhe","revoked":true}}}
+
+[step 4: take B from Mia] 2026-12-23T21:06:12.902Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 403 (44 ms)
+body: {"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"ad64fb8da1b63ae532bb447c9fab2819","spanId":"158968f27e28d8f1","httpStatus":403,"fault":
+
+[step 4: take B from Mia] right audit rows: [{"id":"authz-evt-event_000000DT1OwcdPQ65LCLiPPUjRUhh:right","createdAt":"2026-12-23T21:05:59.366","userId":"9PAztihRzg-juSqdIlEgN","projectId":null,"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","action":"personal_project.right_given","args":null,"error":null,"ipAddress":null,"userAgent":null,"metadata":{"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","g
+
+######## step 5: given while on, then flag off
+
+[step 5: given while on, then flag off] 2026-12-23T21:06:18.291Z Adam POST /api/trpc/authz.createGrant
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","grant":{"principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L"},"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB"}}}
+status: 200 (363 ms)
+body: {"result":{"data":{"id":"rolebinding_000000DT1Oyj127iDlJFwC8EovBod","principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L","name":"Mia"},"role":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","name":"Role B 1386","builtIn":false},"scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Heron Test Org"},"status":"active","expiresAt":null,"createdAt":"2026-12-23T21:06:18.327Z"}}}
+
+[step 5: given while on, then flag off] 2026-12-23T21:06:18.963Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 200 (206 ms)
+body: {"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false,"inputVisibleTo":null,"outputVisibleTo":null,"contentPrivacy":{
+
+[step 5: given while on, then flag off] 2026-12-23T21:06:52.290Z Mia GET /api/trpc/traces.spansFull
+request: {"projectId":"project_000000DT0nXK5kGneMFzpxkYNYWgt","traceId":"a11ce0000000000000000000000000f1"}
+status: 403 (85 ms)
+body: {"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"a3f9428657c7f9f08b00d0fe8a9190ac","spanId":"eca3afdc0c4fe304","httpStatus":403,"fault":
+
+[step 5: given while on, then flag off] 2026-12-23T21:06:52.376Z Adam POST /api/trpc/authz.revokeGrant
+request: {"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","grantId":"rolebinding_000000DT1Oyj127iDlJFwC8EovBod"}
+status: 200 (81 ms)
+body: {"result":{"data":{"id":"rolebinding_000000DT1Oyj127iDlJFwC8EovBod","revoked":true}}}
+
+[step 5: given while on, then flag off] right audit rows: [{"id":"authz-evt-event_000000DT1OwcdPQ65LCLiPPUjRUhh:right","createdAt":"2026-12-23T21:05:59.366","userId":"9PAztihRzg-juSqdIlEgN","projectId":null,"organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","action":"personal_project.right_given","args":null,"error":null,"ipAddress":null,"userAgent":null,"metadata":{"roleId":"customrole_000000DT1Oud7ErIu6F
+
+[step 5: given while on, then flag off] 2026-12-23T21:06:58.753Z Adam POST /api/trpc/role.delete
+request: {"roleId":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ"}
+status: 200 (350 ms)
+body: {"result":{"data":{"success":true}}}
+
+[step 5: given while on, then flag off] stored role after delete: {"ledger":{"id":"customrole_000000DT1Oud7ErIu6FayiW3Nw6BJ","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Role B 1386","description":"made up","permissions":["project:view","traces:view","prompts:view","personalProjects:view"],"kind":"custom","occurredAt":"2026-12-23T21:06:58.797","createdAt":"2026-12-23T21:05:42.103","updatedAt"
+
+######## step 6: role A to 50 members at once (summary)
+[step 6: role A to 50 members at once] summary: {"people":50,"statuses":{"200":50},"fastestMs":6224,"slowestMs":7792,"wallMs":7876,"liveGrants":50,"samples":68,"baselineTotal":7,"highestTotal":22,"highestIdleInTransaction":9,"highestActive":1}
