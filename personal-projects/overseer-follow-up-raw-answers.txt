@@ -1,0 +1,129 @@
+Saved from a running local app with real Postgres, Redis and ClickHouse. Made-up organisation, people and data.
+Each body is as saved, cut off after its first part.
+
+== Giving and editing, one after the other
+step 1 | make the role without the right | POST /api/trpc/role.create
+status 200
+{"result":{"data":{"id":"customrole_000000DT1DScMEP7AgWG6o15Lmh7o","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Follow-up right 26164","description":"made up","permissions":["project:view","traces:view"],"kind":"custom","createdAt":"2026-12-23T19:18:46.517Z","updatedAt":"2026-12-23T19:18:46.517Z"}}}
+
+step 1 | give it to Mia, organisation-wide | POST /api/trpc/authz.createGrant
+status 200
+{"result":{"data":{"id":"rolebinding_000000DT1DSjDgXw7rgPatqO5kziL","principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L","name":"Mia"},"role":{"id":"customrole_000000DT1DScMEP7AgWG6o15Lmh7o","name":"Follow-up right 26164","builtIn":false},"scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Heron Test Org"},"status":"active","expiresAt":null,"createdAt":"2026-12-23T19:18:47.937Z
+
+step 1 | Mia reads Olive's trace | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"fc2d3594e331eeaa2ea9a6637a31b96f","spanId":"7c31039e4a4592ea","httpStatus":403,"fault":"custo
+
+step 1 | edit: add the right while Mia holds it | POST /api/trpc/role.update
+status 409
+{"error":{"message":"custom_role_in_use","code":-32009,"data":{"code":"CONFLICT","httpStatus":409,"path":"role.update","cause":null,"error":{"code":"custom_role_in_use","kind":"custom_role_in_use","meta":{"userCount":0,"bindingCount":1,"attempted":"edit"},"traceId":"8d275a19951fb7234d4840aa3deb7fcb","spanId":"0809623e89a1cecf","httpStatus":409,"fault":"customer","retryable":false,"tips":["Remove or reassign the role'
+
+step 1 | Mia reads Olive's trace | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"021bb9eec06994bcc51f460e52ece0af","spanId":"697d0f2f9c5c7e58","httpStatus":403,"fault":"custo
+
+step 2 | take the role from Mia | POST /api/trpc/authz.revokeGrant
+status 200
+{"result":{"data":{"id":"rolebinding_000000DT1DSjDgXw7rgPatqO5kziL","revoked":true}}}
+
+step 2 | edit: add the right, nobody holds it | POST /api/trpc/role.update
+status 200
+{"result":{"data":{"id":"customrole_000000DT1DScMEP7AgWG6o15Lmh7o","organizationId":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Follow-up right 26164","description":"made up","permissions":["project:view","traces:view","personalProjects:view"],"kind":"custom","createdAt":"2026-12-23T19:18:46.330Z","updatedAt":"2026-12-23T19:18:58.760Z"}}}
+
+step 2 | Mia reads Olive's trace, right in the role but not hers | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"8fd9364c9005e3243c45744725e0a513","spanId":"2416ccd08ddee36b","httpStatus":403,"fault":"custo
+
+step 2 | give the role to Mia, organisation-wide, try 1 | POST /api/trpc/authz.createGrant
+status 200
+{"result":{"data":{"id":"rolebinding_000000DT1DUAQaOcXCoOu7bJjOtJS","principal":{"type":"user","id":"PiUqX6pBnRnSAG5kVmV7L","name":"Mia"},"role":{"id":"customrole_000000DT1DScMEP7AgWG6o15Lmh7o","name":"Follow-up right 26164","builtIn":false},"scope":{"type":"organization","id":"organization_000000DT0nWzVNqKmolXNgGe9dcwB","name":"Heron Test Org"},"status":"active","expiresAt":null,"createdAt":"2026-12-23T19:19:00.776Z
+
+step 2 | Mia reads Olive's trace | GET /api/trpc/traces.spansFull
+status 200
+{"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false,"inputVisibleTo":null,"outputVisibleTo":null,"contentPrivacy":{"input
+
+step 3 | edit: remove the right while Mia holds it | POST /api/trpc/role.update
+status 409
+{"error":{"message":"custom_role_in_use","code":-32009,"data":{"code":"CONFLICT","httpStatus":409,"path":"role.update","cause":null,"error":{"code":"custom_role_in_use","kind":"custom_role_in_use","meta":{"userCount":0,"bindingCount":1,"attempted":"edit"},"traceId":"c77543bb93012b97be60cbd4875d9754","spanId":"8535aa979fdc825b","httpStatus":409,"fault":"customer","retryable":false,"tips":["Remove or reassign the role'
+
+step 3 | Mia still reads | GET /api/trpc/traces.spansFull
+status 200
+{"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false,"inputVisibleTo":null,"outputVisibleTo":null,"contentPrivacy":{"input
+
+step 3 | take the role from Mia | POST /api/trpc/authz.revokeGrant
+status 200
+{"result":{"data":{"id":"rolebinding_000000DT1DUAQaOcXCoOu7bJjOtJS","revoked":true}}}
+
+step 3 | Mia reads Olive's trace | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"f9ce11feda871dba6871f4960a76e371","spanId":"f8f56263fe3c581a","httpStatus":403,"fault":"custo
+
+step cleanup | delete the role | POST /api/trpc/role.delete
+status 200
+{"result":{"data":{"success":true}}}
+
+== step-4-new, counts
+{
+  "rounds": 20,
+  "giftWon": 13,
+  "editWon": 0,
+  "bothRefused": 0,
+  "bothAccepted": 7,
+  "rateLimited": 0,
+  "violations": 0,
+  "miaReadsOlive": 7
+}
+round 1 | gift won | right without its row: false
+round 2 | gift won | right without its row: false
+round 3 | gift won | right without its row: false
+round 4 | gift won | right without its row: false
+round 5 | gift won | right without its row: false
+round 6 | both accepted | right without its row: false
+round 7 | gift won | right without its row: false
+round 8 | gift won | right without its row: false
+round 9 | gift won | right without its row: false
+round 10 | both accepted | right without its row: false
+round 11 | gift won | right without its row: false
+round 12 | both accepted | right without its row: false
+round 13 | both accepted | right without its row: false
+round 14 | gift won | right without its row: false
+round 15 | gift won | right without its row: false
+round 16 | both accepted | right without its row: false
+round 17 | gift won | right without its row: false
+round 18 | both accepted | right without its row: false
+round 19 | gift won | right without its row: false
+round 20 | both accepted | right without its row: false
+
+== step-4-swap, counts
+{
+  "rounds": 10,
+  "swapWon": 8,
+  "editWon": 0,
+  "bothRefused": 0,
+  "bothAccepted": 2,
+  "rateLimited": 0,
+  "violations": 0,
+  "miaReadsOlive": 2
+}
+round 1 | swap won | right without its row: false
+round 2 | swap won | right without its row: false
+round 3 | swap won | right without its row: false
+round 4 | both accepted | right without its row: false
+round 5 | swap won | right without its row: false
+round 6 | both accepted | right without its row: false
+round 7 | swap won | right without its row: false
+round 8 | swap won | right without its row: false
+round 9 | swap won | right without its row: false
+round 10 | swap won | right without its row: false
+
+== Ten looks at once
+{
+  "looksAnswered": [
+    {
+      "status": 200,
+      "times": 10
+    }
+  ],
+  "rowsBefore": 1,
+  "rowsAfter": 2
+}
