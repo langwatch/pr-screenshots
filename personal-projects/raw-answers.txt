@@ -1,0 +1,24 @@
+Saved from the running app, commit b70025e1de6. Made-up organisation, people and data.
+Each body is as saved, cut off after its first part.
+
+flag off | an organisation admin | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"ADMIN"},"traceId":"34733f428064e610906ffc48
+
+flag off | a member | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"6084a9c8043f7fbc95be8de
+
+flag on | an organisation admin | GET /api/trpc/traces.spansFull
+status 200
+{"result":{"data":[{"spanId":"span_a11ce0000000000000000000000000f1","parentSpanId":null,"name":"chat","type":"llm","startTimeMs":1798038955412,"endTimeMs":1798038956312,"durationMs":900,"status":"ok","model":"made-up-model","vendor":null,"input":"What happens at noon?","output":"the heron lands at noon","inputRedacted":false,"outputRedacted":false
+
+flag on | a member | GET /api/trpc/traces.spansFull
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"traces.spansFull","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"traces:view","scopeType":"project","denialReason":"personal-project-private","role":"MEMBER"},"traceId":"80eee7a0e0ea503e4300284
+
+flag on | an organisation admin | POST /api/trpc/project.update
+status 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"project.update","cause":null,"error":{"code":"permission_denied","kind":"permission_denied","meta":{"permission":"project:update","scopeType":"project","denialReason":"personal-project-private","role":"ADMIN"},"traceId":"4ce8eef47dfa10772b9e8035cc7e7734","spanId":"3c7089420ad0b96d","httpStatus":403,"fault":"customer","retryable":false,"reasons":[]},"authored":false,"traceId":"4ce8eef47dfa107
+row before: Personal Workspace sharing=false updated=2026-12-23 17:40:09.337
+row after:  Personal Workspace sharing=false updated=2026-12-23 17:40:09.337
