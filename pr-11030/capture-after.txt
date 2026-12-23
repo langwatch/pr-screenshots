@@ -1,0 +1,29 @@
+# issue 10989 repro (after) 2026-12-23T22:33:25Z
+# machine: Linux 7.0.0-48-generic x86_64, go1.27.5, free disk 536G, free mem 16G
+# binary: /home/ubuntu/scratch/10989/gw-after (7b7102300ed (issue10989/alias-idempotency-refusal))
+# doc followed: services/aigateway/README.md (service aigateway); fake control plane + fake upstream on loopback, dummy keys
+full name                    /v1/chat/completions langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (1st)         /v1/chat/completions my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (retry)       /v1/chat/completions my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/chat/completions langwatch/evals-preview  stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (1st)         /v1/chat/completions my-judge                 stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (retry)       /v1/chat/completions my-judge                 stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/responses    langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (1st)         /v1/responses    my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (retry)       /v1/responses    my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/responses    langwatch/evals-preview  stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (1st)         /v1/responses    my-judge                 stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge (retry)       /v1/responses    my-judge                 stream=true  -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/messages     langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge               /v1/messages     my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/systemone    langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge               /v1/systemone    my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+full name                    /v1/decisions    langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias my-judge               /v1/decisions    my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
+alias, no key (control)      /v1/chat/completions my-judge                 stream=false -> HTTP 200, forwarded upstream: 1  
+alias, no key (control)      /v1/systemone    my-judge                 stream=false -> HTTP 200, forwarded upstream: 1  
+provider alias my-mini       /v1/chat/completions my-mini                  stream=false -> HTTP 200, forwarded upstream: 1  
+## upstream log
+UPSTREAM HIT #1 POST /lw/chat/completions model="langwatch/evals-preview" stream=false idempotency-key=""
+UPSTREAM HIT #2 POST /lw/systemone model="langwatch/evals-preview" stream=false idempotency-key=""
+UPSTREAM HIT #3 POST /oa/v1/chat/completions model="gpt-5-mini" stream=false idempotency-key=""
