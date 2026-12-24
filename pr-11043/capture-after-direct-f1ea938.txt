@@ -1,0 +1,16 @@
+label:    after-direct
+date:     2026-12-24T10:03:25Z
+machine:  Linux em-scaleway 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+go:       go version go1.27.5 linux/amd64 (toolchain the gateway was built with)
+disk:     528G free of 933G on /
+source:   ~/workspace/langwatch/langwatch/.worktrees/issue10985-mistral-stream-responses-messages
+src HEAD: f1ea938393fae7df47c4db32b225f9bab2264dc8 (0 uncommitted paths under services/aigateway pkg cmd)
+worktree: ~/workspace/langwatch/langwatch/.worktrees/issue10985-mistral-stream-responses-messages HEAD f1ea938393fae7df47c4db32b225f9bab2264dc8
+command:  SRC=~/workspace/langwatch/langwatch/.worktrees/issue10985-mistral-stream-responses-messages ~/scratch/10985/harness/run.sh after-direct
+model:    mistral/mistral-5-flash; replay = mistralReasoningScript() (tool cases: Mistral tool_calls stream)
+
+
+== messages-stream failed connection (credential base_url refuses connections)
+http 502
+body: {"type":"error","error":{"type":"api_error","message":"the gateway could not connect to the provider"}}
+(no debug proxy in this run: the gateway dials the refusing address itself)
