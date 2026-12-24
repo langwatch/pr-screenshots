@@ -1,0 +1,12 @@
+===== webhook / output / trace 5  POST /hook/output
+{"trace":"t4-output-5","Question":"[REDACTED]","Answer":"[REDACTED]","Plan":"[REDACTED]","User":"ada-lovelace","Never set":"[REDACTED]"}
+
+===== webhook / output / trace json  POST /hook/output
+{"trace":"t4-output-json","Question":"[REDACTED]","Answer":"[REDACTED]","Plan":"[REDACTED]","User":"ada-lovelace","Never set":"[REDACTED]"}
+
+===== webhook / output / trace digits  POST /hook/output
+{"trace":"t4-output-digits","Question":"[REDACTED]","Answer":"[REDACTED]","Plan":"[REDACTED]","User":"ada-lovelace","Never set":"[REDACTED]"}
+
+===== webhook / none / trace 5  POST /hook/none
+{"trace":"t4-none-5","Question":"Where is my blue teapot? INWORD-none-5","Answer":"It arrives on Friday. OUTWORD-none-5","Plan":"gold customer METAWORD-none-5","User":"ada-lovelace","Never set":""}
+
