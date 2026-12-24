@@ -1,6 +1,6 @@
-# issue 10989 repro (after) 2026-12-23T22:33:25Z
-# machine: Linux 7.0.0-48-generic x86_64, go1.27.5, free disk 536G, free mem 16G
-# binary: /home/ubuntu/scratch/10989/gw-after (7b7102300ed (issue10989/alias-idempotency-refusal))
+# issue 10989 repro (after) 2026-12-24T00:02:46Z
+# machine: Linux 7.0.0-48-generic x86_64, go1.27.5, free disk 530G, free mem 16G
+# binary: /home/ubuntu/scratch/10989/gw-after (25c51f1 (PR head))
 # doc followed: services/aigateway/README.md (service aigateway); fake control plane + fake upstream on loopback, dummy keys
 full name                    /v1/chat/completions langwatch/evals-preview  stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
 alias my-judge (1st)         /v1/chat/completions my-judge                 stream=false -> HTTP 400, forwarded upstream: 0  "code":"operation_unsupported" "message":"Idempotency-Key is not supported on LangWatch models yet: ev 
