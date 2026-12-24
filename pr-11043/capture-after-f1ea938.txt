@@ -1,0 +1,31 @@
+case                               http text                                         usage i/o  finish       tools / error
+chat-nonstream-stock               200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      stop         
+chat-stream-stock                  200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      stop         
+chat-nonstream-baseurl             200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      stop         
+chat-stream-baseurl                200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      stop         
+chat-stream-stock-tools            200  ""                                           80/12      tool_calls   get_weather({"city": "Paris"})
+responses-nonstream-stock          200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      completed    
+responses-stream-stock             200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      completed    
+responses-nonstream-baseurl        200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      completed    
+responses-stream-baseurl           200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      completed    
+responses-stream-stock-tools       200  ""                                           80/12      completed    get_weather({"city": "Paris"})
+messages-nonstream-stock           200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      end_turn     
+messages-stream-stock              200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      end_turn     
+messages-nonstream-baseurl         200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      end_turn     
+messages-stream-baseurl            200  "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT"     45/30      end_turn     
+messages-stream-stock-tools        200  ""                                           80/12      tool_use     get_weather({"city": "Paris"})
+
+== messages-stream failed connection (credential base_url refuses connections)
+http 502
+body: {"type":"error","error":{"type":"api_error","message":"the gateway could not connect to the provider"}}
+
+== messages-stream caller hangs up after 2s while Mistral has not answered
+curl: (28) Operation timed out after 2006 milliseconds with 0 bytes received
+replay: 1 upstream request(s) released when the caller left
+gateway log for that request:
+
+gateway log, failed /v1/messages calls (fields only):
+{"msg": "gateway_request_failed", "fault": "provider", "code": "upstream_error", "status": 502}
+{"msg": "request_completed", "path": "/v1/messages", "status": 502}
+{"msg": "gateway_request_failed", "fault": "customer", "code": "request_abandoned"}
+{"msg": "request_completed", "path": "/v1/messages", "status": 499, "error_code": "request_abandoned"}
