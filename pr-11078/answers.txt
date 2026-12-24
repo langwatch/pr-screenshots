@@ -1,0 +1,19 @@
+Answers from the app on a local stack with made-up data, asked from the member's signed-in browser.
+Tokens and ids are left out, marked "...".
+
+A role with project:view and traces:share
+
+POST /api/trpc/share.createShare -> HTTP 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"share.createShare", ... "meta":{"permission":"traces:view","scopeType":"project","denialReason":"no-grant","role":"MEMBER"}, ...}}}
+GET /api/trpc/share.listForResource (trace) -> HTTP 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"share.listForResource", ... "meta":{"permission":"traces:view", ...}, ...}}}
+GET /api/trpc/share.listForResource (thread) -> HTTP 403
+{"error":{"message":"permission_denied","code":-32003,"data":{"code":"FORBIDDEN","httpStatus":403,"path":"share.listForResource", ... "meta":{"permission":"traces:view", ...}, ...}}}
+Rows in the share links table: unchanged
+
+The role with traces:view added
+
+POST /api/trpc/share.createShare -> HTTP 200
+{"result":{"data":{"id":"...","token":"...","resourceType":"TRACE","resourceId":"...", ...}}}
+GET /api/trpc/share.listForResource (trace) -> HTTP 200, three links
+Rows in the share links table: one more
