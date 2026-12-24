@@ -1,0 +1,16 @@
+label:    main-direct
+date:     2026-12-24T10:03:21Z
+machine:  Linux em-scaleway 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+go:       go version go1.27.5 linux/amd64 (toolchain the gateway was built with)
+disk:     528G free of 933G on /
+source:   ~/scratch/10985/src-main
+src HEAD: 66df633dac312eb198a3179526f58daaad7d5fb6 (git archive export)
+worktree: ~/workspace/langwatch/langwatch/.worktrees/issue10985-mistral-stream-responses-messages HEAD f1ea938393fae7df47c4db32b225f9bab2264dc8
+command:  SRC=~/scratch/10985/src-main ~/scratch/10985/harness/run.sh main-direct
+model:    mistral/mistral-5-flash; replay = mistralReasoningScript() (tool cases: Mistral tool_calls stream)
+
+
+== messages-stream failed connection (credential base_url refuses connections)
+http 502
+body: {"type":"error","error":{"type":"api_error","message":"failed to execute HTTP request to provider API"}}
+(no debug proxy in this run: the gateway dials the refusing address itself)
