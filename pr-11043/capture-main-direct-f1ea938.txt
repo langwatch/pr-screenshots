@@ -1,6 +1,6 @@
 label:    main-direct
 date:     2026-12-24T10:03:21Z
-machine:  Linux em-scaleway 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+machine:  Linux x86_64 (local test machine)
 go:       go version go1.27.5 linux/amd64 (toolchain the gateway was built with)
 disk:     528G free of 933G on /
 source:   ~/scratch/10985/src-main
