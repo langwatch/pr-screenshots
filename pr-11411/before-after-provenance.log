@@ -1,0 +1,37 @@
+# provenance run 2026-12-27T23:05:53Z
+## BEFORE: the four files are origin/main's at 2026-12-27T23:05:53Z
+HEAD e51572fa8a9b2c31d6b2ffdd4fa645763667ea35  origin/main e8c061028eae23c870844875e3ee90b6578db27d
+modules/evaluation/process/src/rules/evaluator-settings.rules.ts  worktree=6bd193d46cc1  origin/main=6bd193d46cc1  HEAD=e16e094bad93
+modules/evaluation/process/src/transport/evaluations-legacy.rest.ts  worktree=60c4cfc3c43e  origin/main=60c4cfc3c43e  HEAD=411f5bfcdbd1
+modules/evaluation/process/src/rules/evaluation-llm-judge.rules.ts  worktree=f816d79f3f3d  origin/main=f816d79f3f3d  HEAD=783a03de7ad2
+modules/evaluation/process/src/features/execution/services/evaluation-langevals-run.service.ts  worktree=dbdbbd5c3395  origin/main=dbdbbd5c3395  HEAD=37ed985ff310
+  api        bounced :44543, the launcher brings it back
+api ready 2026-12-27T23:06:37Z
+evaluations: 200 {"status": "processed", "score": 0, "passed": false, "label": null, "details": "The cost view adds", "cost": {"currency": "USD", "amount": 2.91e-05}}
+guardrails: 200 {"status": "processed", "score": 0, "passed": false, "label": null, "details": "The cost view adds", "cost": {"currency": "USD", "amount": 2.91e-05}}
+=== call 1  model=gpt-6-luna  path=/v1/chat/completions
+  system    You are the judge. The user's message repeats the instructions below with the content filled in: judge that content. /  / You grade support replies. Return false when the reply is rude or dismissive. /  / Exa
+  user      # Input / Where is my order 1234? /  / # Task / You grade support replies. Return false when the reply is rude or dismissive. /  / Example reply: Read the manual. /  / false /  / Reply to judge: Just wait like everyone e
+=== call 2  model=gpt-6-luna  path=/v1/chat/completions
+  system    You are the judge. The user's message repeats the instructions below with the content filled in: judge that content. /  / You grade support replies. Return false when the reply is rude or dismissive. /  / Exa
+  user      # Input / Where is my order 1234? /  / # Task / You grade support replies. Return false when the reply is rude or dismissive. /  / Example reply: Read the manual. /  / false /  / Reply to judge: Just wait like everyone e
+## AFTER: the four files are this branch's HEAD at 2026-12-27T23:06:41Z
+HEAD e51572fa8a9b2c31d6b2ffdd4fa645763667ea35  origin/main e8c061028eae23c870844875e3ee90b6578db27d
+modules/evaluation/process/src/rules/evaluator-settings.rules.ts  worktree=e16e094bad93  origin/main=6bd193d46cc1  HEAD=e16e094bad93
+modules/evaluation/process/src/transport/evaluations-legacy.rest.ts  worktree=411f5bfcdbd1  origin/main=60c4cfc3c43e  HEAD=411f5bfcdbd1
+modules/evaluation/process/src/rules/evaluation-llm-judge.rules.ts  worktree=783a03de7ad2  origin/main=f816d79f3f3d  HEAD=783a03de7ad2
+modules/evaluation/process/src/features/execution/services/evaluation-langevals-run.service.ts  worktree=37ed985ff310  origin/main=dbdbbd5c3395  HEAD=37ed985ff310
+  api        bounced :44543, the launcher brings it back
+api ready 2026-12-27T23:07:25Z
+evaluations: 200 {"status": "processed", "score": 0, "passed": false, "label": null, "details": "A good answer names the", "cost": {"currency": "USD", "amount": 2.57999999999999
+guardrails: 200 {"status": "processed", "score": 0, "passed": false, "label": null, "details": "A good answer names the", "cost": {"currency": "USD", "amount": 2.57999999999999
+=== call 3  model=gpt-6-luna  path=/v1/chat/completions
+  system    You grade support replies. Return false when the reply is rude or dismissive. /  / Answer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return.
+  user      Example reply: Read the manual.
+  assistant false
+  user      # Input / Where is my order 1234? /  / Reply to judge: Just wait like everyone else.
+=== call 4  model=gpt-6-luna  path=/v1/chat/completions
+  system    You grade support replies. Return false when the reply is rude or dismissive. /  / Answer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return.
+  user      Example reply: Read the manual.
+  assistant false
+  user      # Input / Where is my order 1234? /  / Reply to judge: Just wait like everyone else.
