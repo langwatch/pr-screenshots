@@ -1,3 +1,5 @@
+Gateway binary from main vs from this branch at 5ea06864aed72a173054854ec58969dad8d395c4, against a local stand-in provider. No real model was called.
+
 | Provider | Route | Case | Before (main) | After (branch) | Whole body same (normalised) |
 |---|---|---|---|---|---|
 | OpenAI | /v1/chat/completions | whole | 200, [DONE], 0.1s, spend success 20/5 | 200, [DONE], 0.1s, spend success 20/5 | identical |
