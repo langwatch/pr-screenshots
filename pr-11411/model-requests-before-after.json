@@ -1,0 +1,154 @@
+{
+  "note": "Model requests the local fake model (llmsim) received from a local stack. Judge: system message, user example, assistant answer 'false', user message 'Reply to judge: {{output}}'.",
+  "test_it": {
+    "model": "gpt-6-luna",
+    "messages": [
+      {
+        "content": "You grade support replies. Return false when the reply is rude or dismissive.\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+        "role": "system"
+      },
+      {
+        "content": "Example reply: Read the manual.",
+        "role": "user"
+      },
+      {
+        "content": "false",
+        "role": "assistant"
+      },
+      {
+        "content": "# Input\nWhere is my order 1234?\n\nReply to judge: It ships tomorrow, here is the tracking link.",
+        "role": "user"
+      }
+    ]
+  },
+  "evaluate_api": {
+    "before_main": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You are the judge. The user's message repeats the instructions below with the content filled in: judge that content.\n\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: the output below\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Task\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    },
+    "after_fix": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You grade support replies. Return false when the reply is rude or dismissive.\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "Example reply: Read the manual.",
+          "role": "user"
+        },
+        {
+          "content": "false",
+          "role": "assistant"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\nReply to judge: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    }
+  },
+  "guardrail": {
+    "before_main": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You are the judge. The user's message repeats the instructions below with the content filled in: judge that content.\n\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: the output below\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Task\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    },
+    "after_fix": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You grade support replies. Return false when the reply is rude or dismissive.\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "Example reply: Read the manual.",
+          "role": "user"
+        },
+        {
+          "content": "false",
+          "role": "assistant"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\nReply to judge: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    }
+  },
+  "prompt_only_judge": {
+    "before_main": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You are the judge. The user's message repeats the instructions below with the content filled in: judge that content.\n\nReturn false when the reply is rude. Reply: the output below\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Task\nReturn false when the reply is rude. Reply: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    },
+    "after_fix": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You are the judge. The user's message repeats the instructions below with the content filled in: judge that content.\n\nReturn false when the reply is rude. Reply: the output below\n\nAnswer by calling the tool, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Task\nReturn false when the reply is rude. Reply: Just wait like everyone else.",
+          "role": "user"
+        }
+      ]
+    },
+    "identical": true
+  },
+  "flag_off_via_langevals": {
+    "before_main": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: {{output}}\n\nAnswer by calling the `evaluation` function, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Output\nJust wait like everyone else.\n\n# Task\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: {{output}}",
+          "role": "user"
+        }
+      ]
+    },
+    "after_fix": {
+      "model": "gpt-6-luna",
+      "messages": [
+        {
+          "content": "You grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: {{output}}\n\nAnswer by calling the `evaluation` function, setting `result` to exactly the true or false value the instructions above ask you to return. If they say when to return false, return false in that case and true in every other case. If they say when to return true, return true in that case and false in every other case. `result` is not a rating of the output, never invert it.",
+          "role": "system"
+        },
+        {
+          "content": "# Input\nWhere is my order 1234?\n\n# Output\nJust wait like everyone else.\n\n# Task\nYou grade support replies. Return false when the reply is rude or dismissive.\n\nExample reply: Read the manual.\n\nfalse\n\nReply to judge: {{output}}",
+          "role": "user"
+        }
+      ]
+    },
+    "identical": true
+  }
+}
