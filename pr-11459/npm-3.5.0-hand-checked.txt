@@ -1,0 +1,8 @@
+$ langwatch test-suite run suite_abc123 --target http:agent_abc123 --note "release 1"
+Error: fetch failed
+$ langwatch query "SELECT 1" --param start_at="2026-09-11 00:00:00" --param end_at="2026-09-18 00:00:00"
+Failed to run statement: fetch failed
+$ langwatch query --projects p1 "SELECT TraceId FROM traces"
+Failed to run statement: fetch failed
+$ langwatch query "SELECT 1" --projects p1 --start 2026-12-01 --end 2026-12-02
+Failed to run statement: fetch failed
