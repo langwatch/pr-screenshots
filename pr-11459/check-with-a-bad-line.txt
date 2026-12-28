@@ -1,0 +1,16 @@
+$ docscheck -root <branch tree + one line: madeup>
+docs has 1 problem.
+
+unknown-command: docs/coding-agents/usage-analytics.mdx:122
+  `langwatch monitor explode mon_1`: The CLI has no command `langwatch monitor explode`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+exit 1
+
+$ docscheck -root <branch tree + one line: unreleased>
+docs has 1 problem.
+
+unreleased-command: docs/coding-agents/usage-analytics.mdx:122
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+exit 1
+
