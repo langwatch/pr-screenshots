@@ -1,4 +1,4 @@
-$ docscheck -root <main 096b2ae00e0 docs+skills, with this branch's lists>
+$ docscheck -root <main 096b2ae00e0 docs+skills, with this branch's lists>  (checker built from 625b7da)
 docs has 80 problems.
 
 unknown-command: docs/ai-governance/cli.mdx:108
