@@ -191,19 +191,20 @@ docs/ai-governance/cli.mdx	23	langwatch governance ingestion-templates admin-lis
 docs/ai-governance/cli.mdx	30	langwatch governance --help	ok	exit 0: Usage: langwatch governance [options] [command]	
 docs/ai-governance/cli.mdx	36	langwatch governance --help	ok	exit 0: Usage: langwatch governance [options] [command]	
 docs/ai-governance/cli.mdx	44	langwatch governance ingestion-templates --help	ok	exit 0: Usage: langwatch governance ingestion-templates [options] [command]	
-docs/ai-governance/cli.mdx	58	langwatch projects list	ok	parsed; reached the (dead) endpoint	
+docs/ai-governance/cli.mdx	58	langwatch login --device	ok	help only (network or local side effects)	
+docs/ai-governance/cli.mdx	58	langwatch login --device	ok	help only (network or local side effects)	
 docs/ai-governance/cli.mdx	58	langwatch login	ok	help only (network or local side effects)	
-docs/ai-governance/cli.mdx	61	langwatch login	ok	help only (network or local side effects)	
+docs/ai-governance/cli.mdx	61	langwatch login --device	ok	help only (network or local side effects)	
 docs/ai-governance/cli.mdx	64	langwatch governance ingestion-templates admin-list	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	74	langwatch governance ingestion-templates admin-list	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	77	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	79	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	86	langwatch governance <resource> <verb>	ok	unknown command 'x'	
-docs/ai-governance/cli.mdx	111	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	115	langwatch governance ingestion-templates clone-from-platform <platform-claude-code-id> --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	118	langwatch governance ingestion-templates update-ottl-rules <new-template-id>  --ottl-rules "$(cat ./acme-claude-code.ottl)" --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	122	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
-docs/ai-governance/cli.mdx	131	langwatch ingest …	ok	unknown command '…'	
+docs/ai-governance/cli.mdx	73	langwatch governance ingestion-templates admin-list	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	76	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	78	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	85	langwatch governance <resource> <verb>	ok	unknown command 'x'	
+docs/ai-governance/cli.mdx	110	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	114	langwatch governance ingestion-templates clone-from-platform <platform-claude-code-id> --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	117	langwatch governance ingestion-templates update-ottl-rules <new-template-id>  --ottl-rules "$(cat ./acme-claude-code.ottl)" --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	121	langwatch governance ingestion-templates admin-list --json	ok	exit 1: Not logged in. Run `langwatch login --device` first.	
+docs/ai-governance/cli.mdx	130	langwatch ingest …	ok	unknown command '…'	
 docs/ai-governance/control-plane.mdx	142	langwatch app.langwatch.ai           api.anthropic.com	ok	unknown command 'app.langwatch.ai'	
 docs/ai-governance/control-plane.mdx	147	langwatch claude  ──exec(anthropic_url)─▶  gateway.langwatch.ai	ok	help only (network or local side effects)	
 docs/ai-governance/control-plane.mdx	276	langwatch login --device	ok	help only (network or local side effects)	
@@ -643,6 +644,7 @@ docs/datasets/programmatic-access.mdx	627	platform_list_dataset_records	ok
 docs/evaluations/evaluators/saved-evaluators.mdx	54	langwatch evaluator create "Contains answer" --code ./evaluator.py --input output --input expected_output	ok	exit 1: Error: Could not read the code file "./evaluator.py"	
 docs/evaluations/experiments/ci-cd.mdx	215	langwatch experiment run my-experiment --wait --fail-on-evaluator-failures	ok	parsed; reached the (dead) endpoint	
 docs/evaluations/online-evaluation/cli-and-mcp.mdx	10	platform_get_monitor_results	not in published MCP server		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/evaluations/online-evaluation/cli-and-mcp.mdx	10	platform_list_monitors	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/evaluations/online-evaluation/cli-and-mcp.mdx	15	langwatch monitor templates	unknown command: monitor templates	help	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/evaluations/online-evaluation/cli-and-mcp.mdx	15	langwatch monitor apply-template	unknown command: monitor apply-template	help	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/evaluations/online-evaluation/cli-and-mcp.mdx	15	platform_list_monitor_templates	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
@@ -1096,6 +1098,7 @@ docs/integration/mcp.mdx	444	platform_get_prompt	ok
 docs/integration/mcp.mdx	445	platform_create_prompt	ok		
 docs/integration/mcp.mdx	446	platform_update_prompt	ok		
 docs/integration/mcp.mdx	450	platform_get_monitor_results	not in published MCP server		@langwatch/mcp-server 3.6.0
+docs/integration/mcp.mdx	450	platform_list_monitors	ok		@langwatch/mcp-server 3.6.0
 docs/integration/mcp.mdx	454	platform_list_evaluators	ok		@langwatch/mcp-server 3.6.0
 docs/integration/mcp.mdx	455	platform_get_evaluator	ok		@langwatch/mcp-server 3.6.0
 docs/integration/mcp.mdx	456	platform_create_evaluator	ok		@langwatch/mcp-server 3.6.0
@@ -1299,7 +1302,9 @@ docs/skills/directory.mdx	518	langwatch experiment run <slug>	ok	parsed; reached
 docs/skills/directory.mdx	519	langwatch experiment run <slug> --repeat <n> --wait	ok	exit 1: Error: --repeat takes a whole number from 1 to 5, not "x".	
 docs/skills/directory.mdx	614	langwatch docs ...	ok	help only (network or local side effects)	
 docs/skills/directory.mdx	614	langwatch scenario-docs ...	ok	help only (network or local side effects)	
-docs/skills/directory.mdx	618	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	618	langwatch monitor --help	ok	exit 0: Usage: langwatch monitor [options] [command]	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	618	langwatch monitor create --help	ok	exit 0: Usage: langwatch monitor create [options] <name>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	618	langwatch evaluator update --help	ok	exit 0: Usage: langwatch evaluator update [options] <idOrSlug>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	658	langwatch docs <path>	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	661	langwatch docs	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	662	langwatch docs integration/python/guide	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
@@ -1594,7 +1599,9 @@ docs/skills/directory.mdx	4493	langwatch experiment list --format json	ok	parsed
 docs/skills/directory.mdx	4496	langwatch experiment --help	ok	exit 0: Usage: langwatch experiment [options] [command]	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	4500	langwatch experiment run <slug>	ok	parsed; reached the (dead) endpoint	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	4501	langwatch experiment run <slug> --repeat <n> --wait	ok	exit 1: Error: --repeat takes a whole number from 1 to 5, not "x".	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
-docs/skills/directory.mdx	4546	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	4546	langwatch monitor --help	ok	exit 0: Usage: langwatch monitor [options] [command]	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	4546	langwatch monitor create --help	ok	exit 0: Usage: langwatch monitor create [options] <name>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+docs/skills/directory.mdx	4546	langwatch evaluator update --help	ok	exit 0: Usage: langwatch evaluator update [options] <idOrSlug>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	4586	langwatch docs evaluations/online-evaluation/overview	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	4587	langwatch docs evaluations/online-evaluation/cli-and-mcp	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 docs/skills/directory.mdx	4588	langwatch docs evaluations/guardrails/overview	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0; langwatch 3.6.0; @langwatch/mcp-server 3.6.0
@@ -1818,6 +1825,7 @@ docs/skills/directory.mdx	6700	langwatch help-tree	ok	exit 0: langwatch
 docs/skills/directory.mdx	6758	langwatch docs ...	ok	help only (network or local side effects)	
 docs/skills/directory.mdx	6758	langwatch scenario-docs ...	ok	help only (network or local side effects)	
 docs/skills/directory.mdx	6762	langwatch experiment results	ok	exit 1: error: missing required argument 'experiment'	langwatch 3.6.0
+docs/skills/directory.mdx	6762	langwatch experiment results --help	ok	exit 0: Usage: langwatch experiment results [options] <experiment>	langwatch 3.6.0
 docs/skills/directory.mdx	6762	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0
 docs/skills/directory.mdx	6768	langwatch docs <path>	ok	help only (network or local side effects)	langwatch 3.6.0
 docs/skills/directory.mdx	6771	langwatch docs	ok	help only (network or local side effects)	langwatch 3.6.0
@@ -2279,7 +2287,9 @@ skills/level-up/SKILL.mdx	96	langwatch scenario-docs agent-integration	ok	help o
 skills/level-up/SKILL.mdx	113	langwatch docs ...	ok	help only (network or local side effects)	
 skills/level-up/SKILL.mdx	113	langwatch scenario-docs ...	ok	help only (network or local side effects)	
 skills/online-evaluations/SKILL.mdx	15	platform_get_monitor_results	not in published MCP server		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
-skills/online-evaluations/SKILL.mdx	15	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	langwatch monitor --help	ok	exit 0: Usage: langwatch monitor [options] [command]	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	langwatch monitor create --help	ok	exit 0: Usage: langwatch monitor create [options] <name>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	langwatch evaluator update --help	ok	exit 0: Usage: langwatch evaluator update [options] <idOrSlug>	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	15	platform_list_monitor_templates	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	15	platform_apply_monitor_template	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	15	platform_restore_evaluator_version	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
@@ -2334,6 +2344,7 @@ skills/online-evaluations/SKILL.mdx	233	langwatch monitor topics <monitorId>	unk
 skills/online-evaluations/SKILL.mdx	237	platform_get_monitor_results	not in published MCP server		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	244	langwatch monitor check-query	ok	parsed; reached the (dead) endpoint	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/prompt-optimization/SKILL.mdx	12	langwatch experiment results	ok	exit 1: error: missing required argument 'experiment'	langwatch 3.6.0
+skills/prompt-optimization/SKILL.mdx	12	langwatch experiment results --help	ok	exit 0: Usage: langwatch experiment results [options] <experiment>	langwatch 3.6.0
 skills/prompt-optimization/SKILL.mdx	12	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0
 skills/prompt-optimization/SKILL.mdx	16	langwatch ui call	ok	help only (network or local side effects)	langwatch 3.6.0
 skills/prompt-optimization/SKILL.mdx	34	langwatch workbench get-state <experiment-slug>	ok	exit 1: ui call needs LANGY_CONVERSATION_ID in the environment. It is set for agent work	langwatch 3.6.0
@@ -2429,6 +2440,7 @@ skills/recipes/debug-with-langwatch/SKILL.mdx	78	langwatch analytics query -m tr
 skills/recipes/debug-with-langwatch/SKILL.mdx	93	langwatch commands -o json	ok	exit 0: {	
 skills/recipes/debug-with-langwatch/SKILL.mdx	94	langwatch help-tree	ok	exit 0: langwatch	
 skills/recipes/eval-triage/SKILL.mdx	15	langwatch experiment results	ok	exit 1: error: missing required argument 'experiment'	langwatch 3.6.0
+skills/recipes/eval-triage/SKILL.mdx	15	langwatch experiment results --help	ok	exit 0: Usage: langwatch experiment results [options] <experiment>	langwatch 3.6.0
 skills/recipes/eval-triage/SKILL.mdx	15	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0
 skills/recipes/eval-triage/SKILL.mdx	26	langwatch experiment list --limit 20 -o json	ok	parsed; reached the (dead) endpoint	langwatch 3.6.0
 skills/recipes/eval-triage/SKILL.mdx	27	langwatch experiment list-runs <slug> -o json	ok	parsed; reached the (dead) endpoint	langwatch 3.6.0
