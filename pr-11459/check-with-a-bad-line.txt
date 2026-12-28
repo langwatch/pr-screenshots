@@ -1,4 +1,4 @@
-$ docscheck -root <branch d8d8e8c tree + one line: madeup>
+$ docscheck -root <branch 9e137bc tree + one line: madeup>
 docs has 1 problem.
 
 unknown-command: docs/coding-agents/usage-analytics.mdx:122
@@ -6,7 +6,7 @@ unknown-command: docs/coding-agents/usage-analytics.mdx:122
   fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
 exit 1
 
-$ docscheck -root <branch d8d8e8c tree + one line: unreleased>
+$ docscheck -root <branch 9e137bc tree + one line: unreleased>
 docs has 1 problem.
 
 unreleased-command: docs/coding-agents/usage-analytics.mdx:122
