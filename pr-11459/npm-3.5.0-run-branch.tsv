@@ -1,5 +1,5 @@
 page	line	command or tool	against published	run	version line over it
-docs/agent-testing/authenticated-agents.mdx	54	langwatch secret create AUTH0_CLIENT_ID --value "<your client id>"	ok	exit 1: Error: A project must be selected for secret operations	
+docs/agent-testing/authenticated-agents.mdx	54	langwatch secret create AUTH0_CLIENT_ID --value "<your client id>"	ok	exit 1: Using API key from LANGWATCH_API_KEY. Switch: langwatch login --project | --devi	
 docs/agent-testing/authenticated-agents.mdx	55	langwatch secret create AUTH0_TOKEN_URL --value "https://your-tenant.us.auth0.com/oauth/token"	ok	exit 1: Error: A project must be selected for secret operations	
 docs/agent-testing/authenticated-agents.mdx	56	langwatch secret create AUTH0_AUDIENCE --value "https://api.your-company.internal"	ok	exit 1: Error: A project must be selected for secret operations	
 docs/agent-testing/authenticated-agents.mdx	57	langwatch secret create AUTH0_API_URL --value "https://api.your-company.internal/chat"	ok	exit 1: Error: A project must be selected for secret operations	
@@ -857,7 +857,7 @@ docs/integration/cli.mdx	185	langwatch docs integration/python/langgraph	ok	help
 docs/integration/cli.mdx	191	langwatch scenario-docs	ok	help only (network or local side effects)	
 docs/integration/cli.mdx	192	langwatch scenario-docs advanced/red-teaming	ok	help only (network or local side effects)	
 docs/integration/cli.mdx	209	langwatch prompt init	ok	help only (network or local side effects)	
-docs/integration/cli.mdx	210	langwatch prompt create my-agent	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/integration/cli.mdx	210	langwatch prompt create my-agent	ok	exit 0: ✓ Created ./prompts.json	
 docs/integration/cli.mdx	211	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/integration/cli.mdx	212	langwatch prompt list	ok	parsed; reached the (dead) endpoint	
 docs/integration/cli.mdx	242	langwatch prompt tag assign my-agent production	ok	parsed; reached the (dead) endpoint	
@@ -1196,7 +1196,7 @@ docs/platform/roles-and-access.mdx	60	langwatch role-bindings	ok	exit 1: Usage: 
 docs/prompt-management/cli.mdx	10	langwatch prompt	ok	exit 1: Usage: langwatch prompt [options] [command]	
 docs/prompt-management/cli.mdx	23	langwatch login	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	33	langwatch prompt init	ok	help only (network or local side effects)	
-docs/prompt-management/cli.mdx	50	langwatch prompt create my-summarizer	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/prompt-management/cli.mdx	50	langwatch prompt create my-summarizer	ok	exit 0: ✓ Created prompt file: ./prompts/my-summarizer.prompt.yaml	
 docs/prompt-management/cli.mdx	56	langwatch prompt add agent/customer-service	ok	parsed; reached the (dead) endpoint	
 docs/prompt-management/cli.mdx	75	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	288	langwatch prompt init	ok	help only (network or local side effects)	
@@ -1205,10 +1205,10 @@ docs/prompt-management/cli.mdx	296	langwatch prompt add <spec> [localFile]	ok	ex
 docs/prompt-management/cli.mdx	302	langwatch prompt add shared/guidelines@latest	ok	parsed; reached the (dead) endpoint	
 docs/prompt-management/cli.mdx	305	langwatch prompt add agent/support@5	ok	parsed; reached the (dead) endpoint	
 docs/prompt-management/cli.mdx	308	langwatch prompt add my-prompt ./prompts/my-prompt.prompt.yaml	ok	exit 1: Error: Local file not found: ./prompts/my-prompt.prompt.yaml	
-docs/prompt-management/cli.mdx	322	langwatch prompt remove <name>	ok	exit 0: - Removing x...	
+docs/prompt-management/cli.mdx	322	langwatch prompt remove <name>	ok	exit 1: Error: Prompt "x" not found in dependencies	
 docs/prompt-management/cli.mdx	327	langwatch prompt remove agent/support	ok	exit 1: Error: Prompt "agent/support" not found in dependencies	
 docs/prompt-management/cli.mdx	337	langwatch prompt create <name>	ok	exit 0: ✓ Created prompt file: ./prompts/x.prompt.yaml	
-docs/prompt-management/cli.mdx	342	langwatch prompt create my-new-prompt	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/prompt-management/cli.mdx	342	langwatch prompt create my-new-prompt	ok	exit 0: ✓ Created prompt file: ./prompts/my-new-prompt.prompt.yaml	
 docs/prompt-management/cli.mdx	351	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	356	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	381	langwatch prompt pull	ok	help only (network or local side effects)	
@@ -1222,11 +1222,11 @@ docs/prompt-management/cli.mdx	468	langwatch prompt pull	ok	help only (network o
 docs/prompt-management/cli.mdx	474	langwatch prompt add company/brand-guidelines@latest	ok	parsed; reached the (dead) endpoint	
 docs/prompt-management/cli.mdx	475	langwatch prompt add legal/privacy-policy@^2	ok	parsed; reached the (dead) endpoint	
 docs/prompt-management/cli.mdx	478	langwatch prompt sync	ok	help only (network or local side effects)	
-docs/prompt-management/cli.mdx	485	langwatch prompt create feature/user-onboarding	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/prompt-management/cli.mdx	485	langwatch prompt create feature/user-onboarding	ok	exit 0: ✓ Created prompt file: ./prompts/feature/user-onboarding.prompt.yaml	
 docs/prompt-management/cli.mdx	491	langwatch prompt push	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	512	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/prompt-management/cli.mdx	522	langwatch prompt sync	ok	help only (network or local side effects)	
-docs/prompt-management/cli.mdx	529	langwatch prompt create features/new-capability	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/prompt-management/cli.mdx	529	langwatch prompt create features/new-capability	ok	exit 0: ✓ Created prompt file: ./prompts/features/new-capability.prompt.yaml	
 docs/prompt-management/cli.mdx	533	langwatch prompt sync	ok	help only (network or local side effects)	
 docs/prompt-management/features/advanced/guaranteed-availability.mdx	26	langwatch login	ok	help only (network or local side effects)	
 docs/prompt-management/features/advanced/guaranteed-availability.mdx	29	langwatch prompt init	ok	help only (network or local side effects)	
@@ -1237,7 +1237,7 @@ docs/prompt-management/features/advanced/guaranteed-availability.mdx	59	langwatc
 docs/prompt-management/features/advanced/guaranteed-availability.mdx	168	langwatch prompt pull	ok	help only (network or local side effects)	
 docs/prompt-management/features/essential/github-integration.mdx	25	langwatch login	ok	help only (network or local side effects)	
 docs/prompt-management/features/essential/github-integration.mdx	28	langwatch prompt init	ok	help only (network or local side effects)	
-docs/prompt-management/features/essential/github-integration.mdx	58	langwatch prompt create features/user-onboarding	ok	exit 1: Error: Prompt file already exists at <fake home>/prompts	
+docs/prompt-management/features/essential/github-integration.mdx	58	langwatch prompt create features/user-onboarding	ok	exit 0: ✓ Created prompt file: ./prompts/features/user-onboarding.prompt.yaml	
 docs/prompt-management/features/essential/github-integration.mdx	64	langwatch prompt push	ok	help only (network or local side effects)	
 docs/prompt-management/features/essential/tags.mdx	72	platform_get_prompt	ok		
 docs/prompt-management/features/essential/tags.mdx	112	platform_create_prompt_tag	ok		
@@ -2280,6 +2280,13 @@ skills/level-up/SKILL.mdx	113	langwatch docs ...	ok	help only (network or local 
 skills/level-up/SKILL.mdx	113	langwatch scenario-docs ...	ok	help only (network or local side effects)	
 skills/online-evaluations/SKILL.mdx	15	platform_get_monitor_results	not in published MCP server		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	15	langwatch --version	ok	exit 0: 3.5.0	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_list_monitor_templates	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_apply_monitor_template	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_restore_evaluator_version	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_create_evaluator	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_update_evaluator	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_create_monitor	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
+skills/online-evaluations/SKILL.mdx	15	platform_update_monitor	ok		langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	55	langwatch docs evaluations/online-evaluation/overview	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	56	langwatch docs evaluations/online-evaluation/cli-and-mcp	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
 skills/online-evaluations/SKILL.mdx	57	langwatch docs evaluations/guardrails/overview	ok	help only (network or local side effects)	langwatch 3.6.0; @langwatch/mcp-server 3.6.0
