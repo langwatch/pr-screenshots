@@ -1,0 +1,323 @@
+$ docscheck -root <main 096b2ae00e0 docs+skills, with this branch's lists>
+docs has 80 problems.
+
+unknown-command: docs/ai-governance/cli.mdx:108
+  `langwatch governance audit-log query --filter 'surface=cli' --since '24h ago'`: The CLI has no command `langwatch governance audit-log`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:121
+  `langwatch governance ingestion-templates clone-from-platform --source-template-id <platform-claude-code-id> --json`: `langwatch governance ingestion-templates clone-from-platform` has no --source-template-id.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:126
+  `langwatch governance ingestion-templates update-ottl-rules <new-template-id> --rules-file ./acme-claude-code.ottl --json`: `langwatch governance ingestion-templates update-ottl-rules` has no --rules-file.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:130
+  `langwatch governance ingestion-templates list --json`: The CLI has no command `langwatch governance ingestion-templates list`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:23
+  `langwatch governance anomaly-rules list`: The CLI has no command `langwatch governance anomaly-rules`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:67
+  `langwatch governance virtual-keys list`: The CLI has no command `langwatch governance virtual-keys`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:77
+  `langwatch governance ingestion-templates list`: The CLI has no command `langwatch governance ingestion-templates list`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:80
+  `langwatch governance ingestion-templates list --json`: The CLI has no command `langwatch governance ingestion-templates list`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/cli.mdx:82
+  `langwatch governance ingestion-templates list --json`: The CLI has no command `langwatch governance ingestion-templates list`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/ai-governance/control-plane.mdx:278
+  `langwatch me`: The CLI has no command `langwatch me`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/coding-agents/usage-analytics.mdx:101
+  `langwatch trace search --period 7d`: `langwatch trace search` has no --period.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:106
+  `langwatch sync`: The CLI has no command `langwatch sync`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:162
+  `langwatch eval`: The CLI has no command `langwatch eval`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:80
+  `langwatch sync`: The CLI has no command `langwatch sync`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:80
+  `langwatch eval`: The CLI has no command `langwatch eval`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:970
+  `langwatch evaluation --help`: The CLI has no command `langwatch evaluation`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/typescript/agent-reference.mdx:34
+  `langwatch zod`: The CLI has no command `langwatch zod`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/skills/directory.mdx:1830
+  `langwatch simulation`: The CLI has no command `langwatch simulation`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/skills/directory.mdx:5509
+  `langwatch simulation`: The CLI has no command `langwatch simulation`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/skills/directory.mdx:8135
+  `langwatch project ...`: The CLI has no command `langwatch project`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/skills/pms-and-domain-experts.mdx:994
+  `langwatch simulation`: The CLI has no command `langwatch simulation`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: skills/recipes/dashboard-widgets/SKILL.mdx:28
+  `langwatch project ...`: The CLI has no command `langwatch project`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: skills/scenarios/SKILL.mdx:739
+  `langwatch simulation`: The CLI has no command `langwatch simulation`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:108
+  --only-when of `langwatch monitor check-query` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:11
+  `langwatch monitor templates` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:11
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:111
+  --only-when of `langwatch monitor update` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:16
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:17
+  `langwatch evaluator restore` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:187
+  --decision-asks of `langwatch evaluator update` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:222
+  `langwatch evaluator restore` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:231
+  --results of `langwatch monitor list` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:232
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:233
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:63
+  --disabled of `langwatch monitor create` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:94
+  `langwatch monitor templates` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:97
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/evaluations/online-evaluation/cli-and-mcp.mdx:98
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/integration/cli.mdx:629
+  --results of `langwatch monitor list` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/integration/cli.mdx:630
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4629
+  `langwatch monitor templates` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4629
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4698
+  `langwatch evaluator restore` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4734
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4755
+  --results of `langwatch monitor list` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4756
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4757
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4760
+  `langwatch monitor batches` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:4760
+  `langwatch monitor topics` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:6805
+  --exclude-index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:6806
+  --exclude-index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:747
+  `langwatch monitor templates` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:747
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:816
+  `langwatch evaluator restore` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:852
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:873
+  --results of `langwatch monitor list` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:874
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:875
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:878
+  `langwatch monitor batches` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: docs/skills/directory.mdx:878
+  `langwatch monitor topics` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:100
+  `langwatch monitor templates` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:100
+  `langwatch monitor apply-template` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:169
+  `langwatch evaluator restore` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:205
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:226
+  --results of `langwatch monitor list` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:227
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:228
+  `langwatch monitor results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:231
+  `langwatch monitor batches` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/online-evaluations/SKILL.mdx:231
+  `langwatch monitor topics` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/prompt-optimization/SKILL.mdx:77
+  --target of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/prompt-optimization/SKILL.mdx:77
+  --target, --exclude-index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/prompt-optimization/SKILL.mdx:94
+  --target, --index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/recipes/eval-triage/SKILL.mdx:48
+  --exclude-index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-command: skills/recipes/eval-triage/SKILL.mdx:49
+  --exclude-index of `langwatch experiment results` is not in `langwatch` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `langwatch` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: docs/evaluations/online-evaluation/cli-and-mcp.mdx:16
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: docs/evaluations/online-evaluation/cli-and-mcp.mdx:238
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: docs/integration/mcp.mdx:459
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: docs/skills/directory.mdx:4764
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: docs/skills/directory.mdx:882
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+
+unreleased-tool: skills/online-evaluations/SKILL.mdx:235
+  The tool `platform_get_monitor_results` is not in `@langwatch/mcp-server` 3.5.0, the version on npm.
+  fix: Put it under a line that names the version it needs, such as "needs `@langwatch/mcp-server` <next version> or later", or take it off the page until that version is released.
+exit 1
