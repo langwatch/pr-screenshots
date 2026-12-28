@@ -1,5 +1,5 @@
-$ docscheck -root <main 096b2ae00e0 docs+skills, with this branch's lists>  (checker built from 625b7da)
-docs has 80 problems.
+$ docscheck -root <main 096b2ae00e0 docs+skills, with this branch's lists>  (checker built from d8d8e8c)
+docs has 81 problems.
 
 unknown-command: docs/ai-governance/cli.mdx:108
   `langwatch governance audit-log query --filter 'surface=cli' --since '24h ago'`: The CLI has no command `langwatch governance audit-log`.
@@ -47,6 +47,10 @@ unknown-command: docs/coding-agents/usage-analytics.mdx:101
 
 unknown-command: docs/integration/cli.mdx:106
   `langwatch sync`: The CLI has no command `langwatch sync`.
+  fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
+
+unknown-command: docs/integration/cli.mdx:1241
+  `langwatch trace list`: The CLI has no command `langwatch trace list`.
   fix: Write the command as `langwatch <command> --help` lists it (sdks/typescript/src/cli/program.ts), or take it off the page.
 
 unknown-command: docs/integration/cli.mdx:162
