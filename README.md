@@ -25,15 +25,18 @@ Mirror the source-repo path under each PR's own folder so URLs in the source PR 
 
 ## Adding screenshots for a new PR
 
+This repository is public, and removed files stay reachable in its history. Only upload pictures taken with a test account, or signed out on a public page. Use the upload command, which checks that and then uploads:
+
 ```bash
-gh repo clone langwatch/pr-screenshots
-cd pr-screenshots
-mkdir -p pr-<number>/<your-path>
-cp /path/to/screenshot.png pr-<number>/<your-path>/
-git add pr-<number>
-git commit -m "pr-<number>: <short description>"
-git push origin main
+curl -fsSL https://raw.githubusercontent.com/langwatch/pr-screenshots/main/upload.sh -o upload.sh && chmod +x upload.sh
+./upload.sh --page http://localhost:5560/settings --account admin@acme1.test --to pr-<number>/<your-path> screenshot.png
 ```
+
+- `--page`: the address of the page in the picture. Local addresses, LangWatch and Laze are accepted.
+- `--account`: the email signed in, or `none`. Test accounts end in `@example.com`, `.test` or `.localhost`.
+- `--check`: checks without uploading.
+
+It needs `gh` and `jq`, and no clone of this repository. It can't see what is in a picture, so look at each one before you upload it.
 
 Then in your source-repo PR description:
 
